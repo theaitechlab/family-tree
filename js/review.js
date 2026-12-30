@@ -6,11 +6,13 @@ const LABEL = { name: 'Name', g: 'Gender', born: 'Year of birth', deceased: 'Pas
 const ADD = { spouse: 'Add spouse', child: 'Add offspring', parent: 'Add parent' };
 const show = (k, v) => v == null || v === '' ? '—' : k === 'g' ? (v === 'm' ? 'Male' : 'Female') : k === 'deceased' ? (v ? 'Yes' : 'No') : esc(v);
 const cell = 'style="text-align:left;vertical-align:top;padding:6px 8px 6px 0;white-space:pre-line;overflow-wrap:anywhere"';
+/* the label column: break between words only, so "Bio" stays whole */
+const head = 'style="text-align:left;vertical-align:top;padding:6px 8px 6px 0"';
 
 function card(c) {
   const edit = c.kind === 'edit';
   const rows = Object.keys(LABEL).filter(k => k in c.data).map(k =>
-    `<tr><th ${cell}>${LABEL[k]}</th>${edit ? `<td ${cell}>${show(k, c.now?.[k])}</td>` : ''}<td ${cell}><b>${show(k, c.data[k])}</b></td></tr>`).join('');
+    `<tr><th ${head}>${LABEL[k]}</th>${edit ? `<td ${cell}>${show(k, c.now?.[k])}</td>` : ''}<td ${cell}><b>${show(k, c.data[k])}</b></td></tr>`).join('');
   const warn = !c.now ? 'This person was deleted. You can only reject this.'
     : [c.changed && 'This person was changed after this was sent. Check before approving.', c.duplicate && 'Someone with this name is already in the tree. Check before approving.'].filter(Boolean).join(' ');
   return `<div class="fld" data-card="${esc(c.id)}">
