@@ -26,6 +26,8 @@ The website owner can change every limit without changing code, as a default, fo
 | Additions per admin per day | 20 |
 | Deletions per admin per day | 5 |
 
+A tree owner can set lower daily admin limits for their own tree, in "Admins", never higher than the website owner's. An empty box means the website owner's limit.
+
 The Worker enforces all limits. The page only shows them.
 
 ## Settings

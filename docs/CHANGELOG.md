@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The tree owner can set lower daily limits for admins, in “Admins”. Needs the new `adds_per_day` and `deletes_per_day` columns in `trees`.
 - “Upload tree” in Settings for the tree owner. It replaces everyone in the tree with the file, after a warning and the tree name.
 - Person page: “Add family member” and “Edit details” buttons sit below the tree. “Add family member” shows spouse, offspring and parent. “Edit details” opens the details, with “Delete”.
 - Website owner page: search trees by name or email, default settings at the top, and a tree limit for one owner. Needs the new `tree_limit` column.
