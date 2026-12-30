@@ -4,10 +4,10 @@ main = "index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
-SITE_ORIGIN = "https://i2teklabs.github.io"
-CLIENT_ID = "185610577325-35nd6tl89rhihgmah59bc160p5v8j49i.apps.googleusercontent.com"
+SITE_ORIGIN = "https://theaitechlab.github.io"
+CLIENT_ID = "951415203663-8jbp41fi0c585rm13s6csbigkqob7sr0.apps.googleusercontent.com"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "family-tree"
-database_id = "4496b2ab-a19c-4884-950e-d06fb8b293b1"
+database_id = "781540ad-7bea-4fd8-b9ab-234367962c37"
