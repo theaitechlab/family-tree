@@ -395,3 +395,8 @@ dialog#menu .menuitems>button:nth-child(even of :not([hidden])),dialog#menu .men
 /* "Save as an app" steps */
 #installDlg li{margin-bottom:10px}
 #installDlg ol{padding-left:22px}
+
+/* the two tabs in "Share your tree" */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:14px;border-radius:16px;background:var(--line)}
+.tabs button{min-height:44px;padding:6px 8px;border-radius:12px;font-weight:600}
+.tabs button[aria-pressed="true"]{background:var(--paper);color:var(--deep-2);box-shadow:0 1px 4px rgba(46,26,18,.2)}

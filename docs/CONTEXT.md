@@ -14,6 +14,8 @@ Suggest-changes links (sending and review screen) are built and switched on, not
 
 “Save as an app” is built, not yet checked on the live site or on real phones; it changes the page files and adds `icons/`, not the Worker.
 
+The two tabs in the share box are built, not yet checked on the live site; they change the page files only, not the Worker.
+
 ## Stages
 
 1. Plan and documents (done).
