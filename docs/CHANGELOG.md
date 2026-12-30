@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Text boxes look like the search box, with even spacing.
 - Person page works like the old site: one “Edit” button opens the sub-options. “Delete” sits beside “Cancel” and “Save” in “Edit details”.
 - “Share on WhatsApp” on each person’s page. It uses the tree’s share link.
 - Removed “Make home person” from the person page. The home person is chosen in Settings.

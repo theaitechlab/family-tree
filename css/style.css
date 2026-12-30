@@ -370,3 +370,18 @@ dialog#menu .menuitems>button:nth-child(even of :not([hidden])),dialog#menu .men
 #editor label.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
 #editor label.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:#C44A16}
 .spbox{margin-bottom:8px}
+
+/* ---------- text boxes look like the search box; one spacing rhythm in boxes ---------- */
+#editor input:not([type=checkbox]):not([type=radio]):not([type=file]),#editor select,#editor textarea,#setup input[type=text] {display:block;width:100%;min-height:48px;margin:0;padding:0 14px;font:inherit;font-size:1rem;font-weight:400;color:inherit;background:var(--paper,#fff);border:1.5px solid var(--line,#ead5c5);border-radius:14px}
+#editor textarea{min-height:120px;padding:12px 14px;line-height:1.5;resize:vertical}
+#editor input:focus,#editor select:focus,#editor textarea:focus{outline:0;border-color:var(--deep-2);box-shadow:none}
+#editor .dbody p,#editor .dbody .fld,#editor .dbody ul{margin:0 0 16px;padding:0}
+#editor .dbody>:last-child,#editor .dbody>p:last-child{margin-bottom:0}
+#editor .dbody p:empty,#editor .dbody ul:empty{display:none}
+#editor .dbody label:not(.chk):not(.seg label){display:block;font-weight:600;font-size:.92rem}
+#editor .dbody label>input,#editor .dbody label>select,#editor .dbody label+input{margin-top:6px}
+#editor .dbody p:has(>.btn){display:flex;flex-wrap:wrap;gap:10px}
+#editor .dbody p>.btn{flex:1 1 140px}
+#editor .dbody ul{list-style:none;display:grid;gap:10px}
+#editor .dbody li{display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+#editor .dbody>#setForm{margin-bottom:16px}
