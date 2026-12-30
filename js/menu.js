@@ -1,5 +1,5 @@
-/* the ⋮ menu: my trees, recently added people, find myself, suggestions, settings */
-import { api } from './api.js';
+/* the ⋮ menu: my trees, recently added people, find myself, suggestions, settings, sign out */
+import { api, session } from './api.js';
 import { P, BY, listRel } from './view.js';
 
 const $id = id => document.getElementById(id);
@@ -75,17 +75,23 @@ async function showSuggestions(c) {
   try { draw((await api('/tree/suggestions')).suggestions); } catch (e) { body.textContent = e.message; }
 }
 
+async function signOut() {
+  try { await api('/auth/signout', {}); } catch (e) {}
+  session.set('');
+  location.assign('./');
+}
+
 /* c: { key, treeId, personId, recent, toast, settings }. settings is set for the tree owner only; viewers have a key. */
 export function openMenu(c) {
   const menu = $id('menu');
-  $id('menuItems').innerHTML = [!c.key && ['trees', 'My trees'], ['recent', 'Recently added people'], ['me', 'Find myself'], c.key ? ['suggest', 'Make a suggestion'] : ['inbox', 'Suggestions'], c.settings && ['settings', 'Settings']]
+  $id('menuItems').innerHTML = [!c.key && ['trees', 'My trees'], ['recent', 'Recently added people'], ['me', 'Find myself'], c.key ? ['suggest', 'Make a suggestion'] : ['inbox', 'Suggestions'], c.settings && ['settings', 'Settings'], !c.key && ['out', 'Sign out']]
     .filter(Boolean)
     .map(([a, l]) => `<button class="btn ghost" type="button" data-menu-item="${a}">${l}</button>`).join('');
   $id('menuItems').onclick = e => {
     const a = e.target.dataset.menuItem;
     if (!a) return;
     menu.close();
-    ({ trees: () => location.assign('trees.html'), settings: c.settings, recent: showRecent, me: findMyself, suggest: makeSuggestion, inbox: showSuggestions })[a](c);
+    ({ trees: () => location.assign('trees.html'), settings: c.settings, recent: showRecent, me: findMyself, suggest: makeSuggestion, inbox: showSuggestions, out: signOut })[a](c);
   };
   $id('menuClose').onclick = () => menu.close();
   menu.showModal();

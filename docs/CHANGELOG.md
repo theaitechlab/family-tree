@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Tree page: “Sign out” is the last item in the ⋮ menu for the owner and admins.
 - Tree page: “My trees” and “Settings” moved into the ⋮ menu. The home button has a house icon.
 - The site is now called “Chinar Family Tree”.
 - The website owner goes straight to the website owner page after sign-in, and can’t create trees.
