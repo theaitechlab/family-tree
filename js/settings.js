@@ -1,6 +1,6 @@
 /* the "Settings" box: name, home person, parents, share link, admins, download and delete. Owner only. */
 import { api } from './api.js';
-import { listRel } from './view.js';
+import { BY, renderList } from './view.js';
 import { openShare } from './share.js';
 import { openAdmins } from './admins.js';
 
@@ -24,13 +24,12 @@ async function download() {
 
 /* tree: { name, allowParents }, people: everyone, home: the current home person's id */
 export function openSettings({ tree, people, home }, saved) {
-  const options = [...people].sort((a, b) => a.name.localeCompare(b.name)).map(p =>
-    `<option value="${esc(p.id)}"${p.id === home ? ' selected' : ''}>${esc(p.name)}${listRel(p) ? ' (' + esc(listRel(p)) + ')' : ''}</option>`).join('');
+  let chosen = null;                             /* a new home person, not yet saved */
   dlg.innerHTML = `<div class="dhead"><h2 id="edTitle">Settings</h2><button class="dclose" type="button" data-set="close" aria-label="Close">×</button></div>
     <div class="dbody">
       <form id="setForm" novalidate style="display:block;max-height:none">
         <div class="fld"><label for="sName">Tree name</label><input id="sName" type="text" maxlength="80" autocomplete="off" value="${esc(tree.name)}"></div>
-        ${people.length ? `<div class="fld"><label for="sHome">Home person</label><select id="sHome">${options}</select><small>The tree opens on this person.</small></div>` : ''}
+        ${people.length ? `<div class="fld"><label for="sHome">Home person</label><input id="sHome" type="search" placeholder="${esc(BY[home]?.name || 'Search by name')}" autocomplete="off"><div id="sHomeList" class="homelist"></div><small id="sHomeNote">The tree opens on this person. Type a name to change it.</small></div>` : ''}
         <div class="fld"><label class="chk"><input type="checkbox" id="sParents"${tree.allowParents ? ' checked' : ''}> Allow adding parents</label></div>
         <button class="btn primary wide" type="submit">Save settings</button>
       </form>
@@ -63,10 +62,26 @@ export function openSettings({ tree, people, home }, saved) {
     finally { busy = false; buttons.forEach(x => { x.disabled = false; }); }
   };
 
+  const q = $('#sHome'), found = $('#sHomeList');
+  if (q) {
+    q.oninput = () => { found.innerHTML = q.value.trim() ? renderList(chosen || home, q.value) : ''; };
+    q.onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+    found.onclick = e => {
+      const row = e.target.closest('[data-id]');
+      if (!row) return;
+      e.stopPropagation();                       /* don't open that person's page */
+      chosen = row.dataset.id;
+      q.value = '';
+      q.placeholder = BY[chosen].name;
+      found.innerHTML = '';
+      $('#sHomeNote').textContent = 'Tap “Save settings” to keep ' + BY[chosen].name + ' as the home person.';
+    };
+  }
+
   $('#setForm').onsubmit = e => {
     e.preventDefault();
     run($('#sErr'), async () => {
-      const name = $('#sName').value.trim(), picked = $('#sHome')?.value;
+      const name = $('#sName').value.trim(), picked = chosen;
       if (!name) throw new Error('Enter a name for the tree.');
       await api('/tree/settings', { name, allowParents: $('#sParents').checked, home: picked && picked !== home ? picked : null });
       dlg.close();

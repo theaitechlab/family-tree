@@ -387,3 +387,6 @@ dialog#menu .menuitems>button:nth-child(even of :not([hidden])),dialog#menu .men
 #editor .dbody>#setForm{margin-bottom:16px}
 .picks{display:grid;gap:10px;margin:0 0 16px}
 .picks small{font-weight:400;color:var(--soft)}
+.homelist{max-height:260px;overflow-y:auto}
+.homelist:not(:empty){margin-top:8px}
+#editor input::placeholder{color:var(--soft);opacity:.7}
