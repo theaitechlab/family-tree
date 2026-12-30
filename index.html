@@ -7,11 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/welcome.css">
 </head>
-<body>
-<header><h1>My Family Tree</h1></header>
+<body class="hero">
 <main>
+  <svg class="leaf" viewBox="0 0 200 220" role="img" aria-label="Autumn chinar leaf">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7B733"/><stop offset=".55" stop-color="#EE6A1E"/><stop offset="1" stop-color="#C23A12"/></linearGradient></defs>
+    <path d="M100 8C108 30 112 42 122 52 134 44 146 38 160 30 158 52 156 66 150 82 166 80 180 78 194 76 186 92 176 102 164 112 172 122 180 128 190 134 170 140 156 142 140 140 142 150 144 160 146 172 130 168 116 160 104 150L104 196C104 206 100 214 96 214 96 206 96 200 96 196L96 150C84 160 70 168 54 172 56 160 58 150 60 140 44 142 30 140 10 134 20 128 28 122 36 112 24 102 14 92 6 76 20 78 34 80 50 82 44 66 42 52 40 30 54 38 66 44 78 52 88 42 92 30 100 8Z" fill="url(#g)"/>
+    <g stroke="#8F2A0B" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"><path d="M100 196V60"/><path d="M100 150L52 104"/><path d="M100 150L148 104"/><path d="M100 120L66 70"/><path d="M100 120L134 70"/></g>
+  </svg>
+  <h1>My Family Tree</h1>
+  <p class="sub">Keep your family’s story in one place</p>
+  <p class="about">Add your relatives, see how everyone is connected and share the tree with your family.</p>
   <section id="out" hidden>
-    <p>Create your family tree and share it with your family.</p>
+    <p class="invite"><b>Start your tree</b>Sign in with Gmail to create it.</p>
     <div id="gBtn"></div>
   </section>
   <section id="in" hidden>

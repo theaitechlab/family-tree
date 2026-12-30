@@ -22,6 +22,11 @@ async function load() {
         return li;
       }
       text.textContent = `${t.name} (${t.people} ${t.people === 1 ? 'person' : 'people'})${role}`;
+      if (t.description) {
+        const about = document.createElement('small');
+        about.textContent = t.description;
+        text.append(about);
+      }
       a.href = open(t.id);
       a.textContent = 'Open';
       li.append(text, a);
@@ -36,7 +41,7 @@ $('create').onsubmit = async e => {
   e.preventDefault();
   const button = e.target.querySelector('button');
   button.disabled = true;
-  try { location.assign(open((await api('/tree', { name: $('name').value, allowParents: $('parents').checked })).id)); }
+  try { location.assign(open((await api('/tree', { name: $('name').value, description: $('about').value })).id)); }
   catch (x) { button.disabled = false; fail(x); }
 };
 load();

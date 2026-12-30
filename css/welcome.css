@@ -11,3 +11,17 @@ button{min-height:48px;padding:0 28px;border:0;border-radius:99px;background:var
 input:not([type=checkbox]):not([type=radio]):not([type=file]),select {display:block;width:100%;min-height:48px;margin:0;padding:0 14px;font:inherit;font-size:1rem;font-weight:400;color:inherit;background:var(--paper,#fff);border:1.5px solid var(--line,#ead5c5);border-radius:14px}
 input:focus,select:focus{outline:0;border-color:#c44716}
 label+input,label+select{margin-top:6px}
+
+/* home and My trees: the autumn look */
+.hero{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#D2581A 0%,#A53410 55%,#7C230A 100%) fixed #A53410}
+.hero main{width:100%;max-width:560px}
+.hero .leaf{width:min(38vw,156px);height:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 14px 22px rgba(60,15,0,.35))}
+.hero h1{font-size:clamp(2rem,8.5vw,3.2rem);line-height:1.05}
+.hero .sub{margin:8px 0;font-weight:500;color:#FFE3B8}
+.hero .invite{padding:15px 18px;border-radius:18px;background:rgba(255,255,255,.14)}
+.hero .invite b{display:block;font:700 1.1rem 'Bricolage Grotesque',sans-serif}
+.hero a{color:#fff}
+.hero form label{display:block;text-align:left;font-weight:600}
+.hero input,.hero textarea{color:#2E1A12}
+.hero textarea{display:block;width:100%;min-height:110px;margin-top:6px;padding:12px 14px;font:inherit;font-size:1rem;background:#fff;border:1.5px solid #EBD6C6;border-radius:14px;resize:vertical}
+.hero button{background:#fff;color:#A53410;font-weight:700}
