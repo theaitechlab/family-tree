@@ -21,15 +21,28 @@ function route() {
   $('list').innerHTML = renderList(id, $('q').value);
   $('count').textContent = `${P.length} people · ${P.filter(p => !gone(p)).length} living`;
   if (!id) return;
-  $('detail').innerHTML = renderPerson(BY[id], id === tree.home, tree.allowParents);
-  $('crumb').textContent = BY[id].name;
+  $('detail').innerHTML = renderPerson(BY[id]);
+  $('crumb').innerHTML = '<b></b>';
+  $('crumb').firstChild.textContent = BY[id].name;
   $('detail').scrollTop = 0; scrollTo(0, 0);
   if (key) $('detail').querySelector('.actions').remove();
-  else if (!tree.owner) $('detail').querySelector('[data-home]')?.remove();
   alignKids();
   const box = $('ftwrap'), me = box.querySelector('.me').getBoundingClientRect(), b = box.getBoundingClientRect();
   box.scrollLeft += me.left + me.width / 2 - (b.left + b.width / 2);
 }
+
+/* the Edit button opens the sub-options, as on the old site */
+function openEditMenu(p) {
+  const item = (attr, label) => `<button class="btn ghost" type="button" ${attr}>${label}</button>`;
+  $('emTitle').textContent = 'Edit ' + p.name;
+  $('emItems').innerHTML = item('data-act="edit"', 'Edit details')
+    + item('data-add="spouse"', p.spouses.length ? 'Add another spouse' : 'Add spouse')
+    + item('data-add="child"', 'Add offspring')
+    + (tree.allowParents && p.parents.length < 2 ? item('data-add="parent"', 'Add parent') : '')
+    + (tree.owner && p.id !== tree.home ? item(`data-home="${p.id}"`, 'Make home person') : '');
+  $('editMenu').showModal();
+}
+$('emClose').onclick = () => $('editMenu').close();
 
 async function load() {
   if (!key && !session.get()) return location.replace('./');
@@ -70,6 +83,8 @@ $('file').onchange = async e => {
   } catch (x) { say(x.message); }
 };
 document.addEventListener('click', async e => {
+  if (e.target.closest('[data-menu]')) { openEditMenu(BY[curId() || homeId()]); return; }
+  if (e.target.closest('#emItems button')) $('editMenu').close();
   const h = e.target.closest('[data-home]');
   if (h) {
     try { await api('/tree/home', { id: h.dataset.home }); tree.home = h.dataset.home; route(); toast('Home person saved.'); }
@@ -81,11 +96,11 @@ document.addEventListener('click', async e => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act) {
     const p = BY[curId() || homeId()];
-    ({ edit: openEdit, del: openDelete })[act](p, async message => {
-      if (act === 'del') history.replaceState(null, '', '#/');
-      await load();
-      toast(message);
-    });
+    const after = async message => { await load(); toast(message); };
+    if (act === 'edit') openEdit(p, after, () => openDelete(p, async message => {
+      history.replaceState(null, '', '#/');
+      await after(message);
+    }));
     return;
   }
   const t = e.target.closest('[data-id]');

@@ -5,7 +5,7 @@ import { P, BY, listRel } from './view.js';
 const dlg = document.getElementById('editor');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const year = v => v.trim() === '' ? null : Number(v);
-const radio = (name, value, label, on) => `<label class="chk"><input type="radio" name="${name}" value="${value}"${on ? ' checked' : ''}> ${label}</label>`;
+const radio = (name, value, label, on) => `<input type="radio" name="${name}" id="${name}-${value}" value="${value}"${on ? ' checked' : ''}><label for="${name}-${value}">${label}</label>`;
 let busy = false;
 dlg.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
 
@@ -35,13 +35,14 @@ function open(title, body, button, save, done) {
   return form;
 }
 
-export function openEdit(p, done) {
+export function openEdit(p, done, onDelete) {
   const body = `<div class="fld"><label for="eName">Full name</label><input id="eName" type="text" maxlength="120" autocomplete="off" value="${esc(p.name)}"></div>
-    <div class="fld"><span class="lbl">Gender</span>${radio('g', 'm', 'Male', p.g === 'm')}${radio('g', 'f', 'Female', p.g === 'f')}</div>
+    <div class="fld"><span class="lbl">Gender</span><div class="seg" role="radiogroup" aria-label="Gender">${radio('g', 'm', 'Male', p.g === 'm')}${radio('g', 'f', 'Female', p.g === 'f')}</div></div>
     <div class="fld"><label for="eBorn">Year of birth (optional)</label><input id="eBorn" type="number" inputmode="numeric" value="${p.born ?? ''}"></div>
-    <div class="fld"><span class="lbl">Living or passed away</span>${radio('st', 'live', 'Living', !p.deceased)}${radio('st', 'gone', 'Passed away', p.deceased)}</div>
+    <div class="fld"><span class="lbl">Living or passed away</span><div class="seg" role="radiogroup" aria-label="Living or passed away">${radio('st', 'live', 'Living', !p.deceased)}${radio('st', 'gone', 'Passed away', p.deceased)}</div></div>
     <div class="fld" id="eDiedWrap"${p.deceased ? '' : ' hidden'}><label for="eDied">Year of death (optional)</label><input id="eDied" type="number" inputmode="numeric" value="${p.died ?? ''}"></div>
-    <div class="fld"><label for="eBio">Bio (optional)</label><textarea id="eBio" maxlength="4000">${esc(p.bio)}</textarea></div>`;
+    <div class="fld"><label for="eBio">Bio (optional)</label><textarea id="eBio" maxlength="4000">${esc(p.bio)}</textarea></div>
+    <button class="btn danger" type="button" id="del">Delete</button>`;
   const form = open('Edit details', body, '<button class="btn primary" type="submit">Save</button>', async f => {
     const $ = s => f.querySelector(s), picked = n => $(`input[name=${n}]:checked`)?.value;
     if (!$('#eName').value.trim()) throw new Error('Enter a name.');
@@ -51,6 +52,7 @@ export function openEdit(p, done) {
       deceased, died: deceased ? year($('#eDied').value) : null, bio: $('#eBio').value });
     return 'Changes saved.';
   }, done);
+  form.querySelector('#del').onclick = () => { if (!busy) { dlg.close(); onDelete(); } };
   form.onchange = () => { form.querySelector('#eDiedWrap').hidden = form.querySelector('input[name=st]:checked').value !== 'gone'; };
 }
 

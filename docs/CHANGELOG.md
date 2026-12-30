@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Person page works like the old site: one “Edit” button opens the sub-options. “Delete” is inside “Edit details”.
+
 - “Add son or daughter” is now “Add offspring”.
 - Removed “Link someone already in the tree”.
 - “Settings” for the tree owner: tree name, home person, “Allow adding parents”, share link, admins, download tree and delete tree. It replaces the “Share” button.
