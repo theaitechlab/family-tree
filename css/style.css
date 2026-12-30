@@ -227,17 +227,18 @@ dialog form{display:flex;flex-direction:column;max-height:92dvh}
 #toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:500;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- edit button and menu (v2.4.0) ---------- */
+/* ---------- add and edit buttons, and the add menu ---------- */
 .actions{display:flex;flex-direction:column;gap:10px;margin:6px 0 40px}
 .actions>div{margin:0}
 .btn.daily{background:var(--chinar);color:#fff}
 .btn.daily:hover{background:#A53410}
-.editbar{margin:6px 0 10px}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 28px}
+.addrow .btn{flex:0 0 auto;padding:0 18px}
+.addrow .btn.primary{flex:1 0 auto}
 .sharebar{margin:0}
 .sharebar .btn{width:100%;text-decoration:none}
-.editbar .btn{width:100%}
-#emItems{display:flex;flex-direction:column;gap:10px;padding:4px 20px 22px}
-#emItems .btn{width:100%;min-height:54px;justify-content:center}
+#amItems{display:flex;flex-direction:column;gap:10px;padding:4px 20px 22px}
+#amItems .btn{width:100%;min-height:54px;justify-content:center}
 .bio{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
 .pk-hint{padding:0 20px 8px;margin:0;font-size:.88rem;color:var(--soft)}
 .pk-hint:empty{display:none}

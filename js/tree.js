@@ -50,24 +50,23 @@ function route() {
   $('crumb').innerHTML = '<b></b>';
   $('crumb').firstChild.textContent = BY[id].name;
   $('detail').scrollTop = 0; scrollTo(0, 0);
-  if (key) $('detail').querySelector('.editbar').remove();
+  if (key) $('detail').querySelector('.addrow').remove();
   showShare(BY[id]);
   alignKids();
   const box = $('ftwrap'), me = box.querySelector('.me').getBoundingClientRect(), b = box.getBoundingClientRect();
   box.scrollLeft += me.left + me.width / 2 - (b.left + b.width / 2);
 }
 
-/* the Edit button opens the sub-options, as on the old site */
-function openEditMenu(p) {
-  const item = (attr, label) => `<button class="btn ghost" type="button" ${attr}>${label}</button>`;
-  $('emTitle').textContent = 'Edit ' + p.name;
-  $('emItems').innerHTML = item('data-act="edit"', 'Edit details')
-    + item('data-add="spouse"', p.spouses.length ? 'Add another spouse' : 'Add spouse')
-    + item('data-add="child"', 'Add offspring')
-    + (tree.allowParents && p.parents.length < 2 ? item('data-add="parent"', 'Add parent') : '');
-  $('editMenu').showModal();
+/* "Add family member" shows who can be added */
+function openAddMenu(p) {
+  const item = (rel, label) => `<button class="btn ghost" type="button" data-add="${rel}">${label}</button>`;
+  $('amTitle').textContent = 'Add family member to ' + p.name;
+  $('amItems').innerHTML = item('spouse', p.spouses.length ? 'Add another spouse' : 'Add spouse')
+    + item('child', 'Add offspring')
+    + (tree.allowParents && p.parents.length < 2 ? item('parent', 'Add parent') : '');
+  $('addMenu').showModal();
 }
-$('emClose').onclick = () => $('editMenu').close();
+$('amClose').onclick = () => $('addMenu').close();
 
 async function load() {
   if (!key && !session.get()) return location.replace('./');
@@ -111,8 +110,8 @@ $('file').onchange = async e => {
 };
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-share]:not([href])')) { openShare(); return; }
-  if (e.target.closest('[data-menu]')) { openEditMenu(BY[curId() || homeId()]); return; }
-  if (e.target.closest('#emItems button')) $('editMenu').close();
+  if (e.target.closest('[data-add-menu]')) { openAddMenu(BY[curId() || homeId()]); return; }
+  if (e.target.closest('#amItems button')) $('addMenu').close();
   const add = e.target.closest('[data-add]');
   if (add) { openAdd(add.dataset.add, BY[curId() || homeId()], async (id, name) => { await load(); toast(name + ' added.'); }); return; }
   const act = e.target.closest('[data-act]')?.dataset.act;
