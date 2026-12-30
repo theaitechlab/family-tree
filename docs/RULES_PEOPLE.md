@@ -16,7 +16,7 @@ Detail for adding, editing, deleting and linking people. `PROJECT_RULES.md` come
 | Son or daughter | From a person's page | That person, and the chosen other parent |
 | Parent | "Allow adding parents" is on and the person has fewer than two | The person, and the ticked brothers and sisters |
 
-- On a person's page, “Add family member” shows who can be added. “Edit” opens the details, with “Delete”.
+- On a person's page, “Add family member” shows who can be added. “Edit details” opens the details, with “Delete”.
 - Importing a data file is the other way to start an empty tree.
 - A son or daughter's other parent must be a current or former spouse, or "Not listed".
 - A husband and wife are a man and a woman.

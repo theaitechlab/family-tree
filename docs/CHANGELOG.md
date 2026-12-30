@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Person page: “Add family member” and “Edit” buttons sit below the tree. “Add family member” shows spouse, offspring and parent. “Edit” opens the details, with “Delete”.
+- Person page: “Add family member” and “Edit details” buttons sit below the tree. “Add family member” shows spouse, offspring and parent. “Edit details” opens the details, with “Delete”.
 - Website owner page: search trees by name or email, default settings at the top, and a tree limit for one owner. Needs the new `tree_limit` column.
 - A new admin needs a name and a Gmail address. Needs the new `name` column in `admins`.
 - New look for the home page and “My trees”, with the chinar leaf.

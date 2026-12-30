@@ -233,8 +233,7 @@ dialog form{display:flex;flex-direction:column;max-height:92dvh}
 .btn.daily{background:var(--chinar);color:#fff}
 .btn.daily:hover{background:#A53410}
 .addrow{display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 28px}
-.addrow .btn{flex:0 0 auto;padding:0 18px}
-.addrow .btn.primary{flex:1 0 auto}
+.addrow .btn{flex:1 1 auto;padding:0 10px;white-space:nowrap}
 .sharebar{margin:0}
 .sharebar .btn{width:100%;text-decoration:none}
 #amItems{display:flex;flex-direction:column;gap:10px;padding:4px 20px 22px}
