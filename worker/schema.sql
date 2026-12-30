@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS users (email TEXT PRIMARY KEY, name TEXT, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS users (email TEXT PRIMARY KEY, name TEXT, created INTEGER NOT NULL, tree_limit INTEGER);
 CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, email TEXT NOT NULL, exp INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS limits (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
 INSERT OR IGNORE INTO limits (name, value) VALUES ('trees_per_account', 1), ('people_per_tree', 100);

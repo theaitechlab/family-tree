@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Website owner page: search trees by name or email, default settings at the top, and a tree limit for one owner. Needs the new `tree_limit` column.
 - A new admin needs a name and a Gmail address. Needs the new `name` column in `admins`.
 - New look for the home page and “My trees”, with the chinar leaf.
 - A new tree has a name and a description. “Allow adding parents” is only in Settings (on by default). Needs the new `description` column.

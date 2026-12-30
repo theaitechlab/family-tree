@@ -17,7 +17,7 @@ A site where anyone can sign in with Gmail and create a family tree, without ask
 
 ## Limits
 
-The website owner can change every limit without changing code, as a default or for one tree.
+The website owner can change every limit without changing code, as a default, for one tree (people) or for one account (trees).
 
 | Limit | Start value |
 |---|---|

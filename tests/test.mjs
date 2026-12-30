@@ -24,11 +24,11 @@ const batch = async list => {
 };
 const env = { DB: { prepare: stmt, batch }, SITE_ORIGIN: 'x' };
 for (const u of ['a', 'b']) {
-  db.prepare('INSERT INTO users VALUES (?, ?, 0)').run(u, u);
+  db.prepare('INSERT INTO users (email, name, created) VALUES (?, ?, 0)').run(u, u);
   db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update(u).digest('hex'), u, Date.now() + 1e6);
 }
 env.OWNER_EMAIL = 'boss';
-db.prepare("INSERT INTO users VALUES ('boss', 'boss', 0)").run();
+db.prepare("INSERT INTO users (email, name, created) VALUES ('boss', 'boss', 0)").run();
 db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update('boss').digest('hex'), 'boss', Date.now() + 1e6);
 const call = async (who, path, body) => {
   /* unless the test names a tree, use the caller's own */
@@ -241,7 +241,7 @@ const page = await call('boss', '/owner');
 assert.equal(page.status, 200);
 assert.equal(page.trees.length, 2);
 const treeA = () => call('boss', '/owner').then(r => r.trees.find(t => t.id === tid));
-assert.deepEqual(Object.keys(await treeA()).sort(), ['email', 'id', 'name', 'people', 'peopleLimit', 'suspended']);
+assert.deepEqual(Object.keys(await treeA()).sort(), ['email', 'id', 'name', 'people', 'peopleLimit', 'suspended', 'treeLimit']);
 assert.equal((await treeA()).email, 'a');
 assert.equal((await treeA()).people, await count('a'));
 for (const r of db.prepare('SELECT data FROM people').all()) {
@@ -354,4 +354,8 @@ const s1 = (body) => call('a', '/tree/admins?t=s1', { action: 'add', ...body });
 assert.equal((await s1({ email: 'c@x.com' })).status, 400);
 assert.equal((await s1({ name: 'C' })).status, 400);
 assert.deepEqual((await s1({ name: 'C', email: 'c@x.com' })).admins, [{ name: 'C', email: 'c@x.com' }]);
+/* one account can be allowed more trees */
+assert.equal((await call('a', '/trees')).canCreate, false);
+assert.equal((await call('boss', '/owner/tree', { id: 's1', treeLimit: 5 })).trees.find(t => t.id === 's1').treeLimit, 5);
+assert.equal((await call('a', '/trees')).canCreate, true);
 console.log('All tests passed.');
