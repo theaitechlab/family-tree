@@ -75,7 +75,7 @@ The Worker enforces all limits. The page only shows them.
 - On approval, all the usual rules and limits apply. An approved addition counts towards that admin's daily limit.
 - Warn before approving if the person was changed or deleted in the meantime, or if a person with the same name was already added.
 - Uploading a tree clears waiting changes.
-- The suggest-changes link stays switched off (`SUGGEST_LINKS` in `js/config.js`) until the review screen works.
+- `SUGGEST_LINKS` in `js/config.js` shows or hides the suggest-changes link in Settings.
 
 ## People
 

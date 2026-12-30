@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Suggest-changes links, part 2: “Review changes” in the ⋮ menu shows old and new values, then “Approve” or “Reject”. The suggest-changes link is now switched on.
 - Suggest-changes links, part 1: a second link per tree and a form to send changes. Switched off until the review screen is built. Needs the new `edit_links` and `changes` tables.
 - Tree page: “Sign out” is the last item in the ⋮ menu for the owner and admins.
 - Tree page: “My trees” and “Settings” moved into the ⋮ menu. The home button has a house icon.

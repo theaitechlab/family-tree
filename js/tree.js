@@ -140,7 +140,7 @@ const settings = () => openSettings({ tree, people, home: people.length ? treeHo
 $('setSetup').onclick = settings;
 $('back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
 $('home').onclick = () => { location.hash = '#/p/' + homeId(); };
-$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, settings: tree.owner && !key ? settings : null });
+$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, reload: load, settings: tree.owner && !key ? settings : null });
 $('listBtn').onclick = () => { location.hash = '#/'; setTimeout(() => $('q').focus(), 60); };
 $('q').oninput = () => { $('list').innerHTML = renderList(curId(), $('q').value); };
 addEventListener('hashchange', route);

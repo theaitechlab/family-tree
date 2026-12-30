@@ -8,7 +8,7 @@ Stages 1 to 3 deployed and working: 651 people imported. Stage 4 part 1 (adding 
 
 “Sign out” in the tree page menu is built, not yet checked on the live site; it changes the page files only, not the Worker.
 
-Suggest-changes links part 1 (links and sending) is built and switched off. Part 2 (review screen) is next. Before deploying the Worker, run the two new lines of `worker/schema.sql` in D1.
+Suggest-changes links (sending and review screen) are built and switched on, not yet checked on the live site. Before deploying the Worker, run the two lines for `edit_links` and `changes` in `worker/schema.sql` in D1.
 
 ## Stages
 

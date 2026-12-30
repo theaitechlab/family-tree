@@ -6,6 +6,7 @@ import { getShare, setShare, viewTree } from './share.js';
 import { getAdmins, setAdmin } from './admins.js';
 import { suggest, getSuggestions, removeSuggestion } from './suggest.js';
 import { propose } from './changes.js';
+import { getChanges, reviewChange } from './review.js';
 import { setSettings, deleteTree } from './settings.js';
 import { daily } from './daily.js';
 import { getOwner, setLimits, setOwnerTree } from './owner.js';
@@ -17,7 +18,8 @@ const TREE = { 'GET /trees': listTrees, 'GET /tree': getTree, 'POST /tree': crea
   'POST /tree/person/edit': editPerson, 'POST /tree/person/delete': daily('delete', 'deletes_per_day', 'deletions', deletePerson), 'POST /tree/link': linkPeople,
   'GET /tree/share': getShare, 'POST /tree/share': setShare,
   'GET /tree/admins': getAdmins, 'POST /tree/admins': setAdmin,
-  'GET /tree/suggestions': getSuggestions, 'POST /tree/suggestions': removeSuggestion };
+  'GET /tree/suggestions': getSuggestions, 'POST /tree/suggestions': removeSuggestion,
+  'GET /tree/changes': getChanges, 'POST /tree/changes': reviewChange };
 
 /* for the website owner only. The role is checked here on every request. */
 const OWNER = { 'GET /owner': getOwner, 'POST /owner/limits': setLimits, 'POST /owner/tree': setOwnerTree };
