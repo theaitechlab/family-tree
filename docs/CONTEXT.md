@@ -16,6 +16,8 @@ Suggest-changes links (sending and review screen) are built and switched on, not
 
 The two tabs in the share box are built, not yet checked on the live site; they change the page files only, not the Worker.
 
+“How are we related?” is built, not yet checked on the live site; it changes the page files only, not the Worker.
+
 ## Stages
 
 1. Plan and documents (done).

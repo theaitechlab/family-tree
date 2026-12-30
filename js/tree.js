@@ -8,6 +8,7 @@ import { openShare } from './share.js';
 import { openSend } from './send.js';
 import { openMenu, myId } from './menu.js';
 import { openPropose } from './propose.js';
+import { openRelation } from './relation.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
 const $ = id => document.getElementById(id);
@@ -42,7 +43,23 @@ async function loadShareKey() {
 }
 $('editor').addEventListener('close', loadShareKey);    /* the link may have changed in Settings */
 
+/* "How are we related?" starts from you (Find myself) and the person on screen */
+function related(a, b) {
+  const me = BY[myId(tree.id)] ? myId(tree.id) : '', on = curId() || '';
+  if (a === undefined) [a, b] = me && me !== on ? [me, on] : [on, ''];
+  openRelation(a, b, shareKey && ((text, x, y) => openSend(text, `${location.origin}${location.pathname}?k=${shareKey}#/rel/${encodeURIComponent(x)}/${encodeURIComponent(y)}`, toast)));
+}
+
 function route() {
+  /* a shared answer: #/rel/first/second */
+  const shared = location.hash.match(/^#\/rel\/([^/]+)\/([^/]+)$/);
+  if (shared) {
+    const [a, b] = [shared[1], shared[2]].map(decodeURIComponent);
+    history.replaceState(null, '', '#/p/' + (BY[a] ? a : homeId()));
+    route();
+    if (BY[a] && BY[b]) related(a, b);
+    return;
+  }
   if (location.hash.length < 2) history.replaceState(null, '', '#/p/' + homeId());
   const id = curId() || (wide() ? homeId() : null);
   document.body.dataset.view = id ? 'person' : 'list';
@@ -142,7 +159,7 @@ const settings = () => openSettings({ tree, people, home: people.length ? treeHo
 $('setSetup').onclick = settings;
 $('back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
 $('home').onclick = () => { location.hash = '#/p/' + homeId(); };
-$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, reload: load, settings: tree.owner && !key ? settings : null });
+$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, reload: load, related: () => related(), settings: tree.owner && !key ? settings : null });
 $('listBtn').onclick = () => { location.hash = '#/'; setTimeout(() => $('q').focus(), 60); };
 $('q').oninput = () => { $('list').innerHTML = renderList(curId(), $('q').value); };
 addEventListener('hashchange', route);

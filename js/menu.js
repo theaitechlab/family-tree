@@ -1,4 +1,4 @@
-/* the ⋮ menu: save as an app, my trees, recently added people, find myself, suggestions, settings, sign in or out */
+/* the ⋮ menu: save as an app, my trees, recently added people, find myself, how we are related, suggestions, settings, sign in or out */
 import { api, session } from './api.js';
 import { openReview } from './review.js';
 import { saveApp, installed } from './install.js';
@@ -86,14 +86,14 @@ async function signOut() {
 /* c: { key, treeId, personId, recent, toast, settings }. settings is set for the tree owner only; viewers have a key. */
 export function openMenu(c) {
   const menu = $id('menu');
-  $id('menuItems').innerHTML = [!installed() && ['app', 'Save as an app'], !c.key && ['trees', 'My trees'], ['recent', 'Recently added people'], ['me', 'Find myself'], c.key ? ['suggest', 'Make a suggestion'] : ['inbox', 'Suggestions'], !c.key && ['review', 'Review changes'], c.settings && ['settings', 'Settings'], c.key ? ['in', 'Sign in'] : ['out', 'Sign out']]
+  $id('menuItems').innerHTML = [!installed() && ['app', 'Save as an app'], !c.key && ['trees', 'My trees'], ['recent', 'Recently added people'], ['me', 'Find myself'], ['rel', 'How are we related?'], c.key ? ['suggest', 'Make a suggestion'] : ['inbox', 'Suggestions'], !c.key && ['review', 'Review changes'], c.settings && ['settings', 'Settings'], c.key ? ['in', 'Sign in'] : ['out', 'Sign out']]
     .filter(Boolean)
     .map(([a, l]) => `<button class="btn ghost" type="button" data-menu-item="${a}">${l}</button>`).join('');
   $id('menuItems').onclick = e => {
     const a = e.target.dataset.menuItem;
     if (!a) return;
     menu.close();
-    ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, recent: showRecent, me: findMyself, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: () => location.assign('./'), out: signOut })[a](c);
+    ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: () => location.assign('./'), out: signOut })[a](c);
   };
   $id('menuClose').onclick = () => menu.close();
   menu.showModal();
