@@ -5,6 +5,7 @@ import { openAdd } from './addform.js';
 import { openEdit, openDelete } from './editform.js';
 import { openSettings } from './settings.js';
 import { openShare } from './share.js';
+import { openSend } from './send.js';
 import { openMenu, myId } from './menu.js';
 import { openPropose } from './propose.js';
 
@@ -18,16 +19,17 @@ const homeId = () => BY[myId(tree.id)] ? myId(tree.id) : treeHome();   /* "Find 
 const curId = () => { const m = location.hash.match(/^#\/p\/(.+)$/); return m && BY[m[1]] ? m[1] : null; };
 const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 3200); };
 
-/* WhatsApp opens with a short message and a link to this person. The link must work without signing in,
+/* "Share" sends a short message and a link to this person. The link must work without signing in,
    so it uses the tree's view link. No years or other details. */
 let shareKey = key;                              /* viewers already have it; the owner's is fetched */
-function showShare(p) {
+function sendPerson(p) {
+  if (!shareKey) return openShare();             /* the owner has no view link yet */
+  openSend(`${p.name} in ${tree.name}`, `${location.origin}${location.pathname}?k=${shareKey}#/p/${encodeURIComponent(p.id)}`, toast);
+}
+function showShare() {
   const bar = $('detail').querySelector('.sharebar');
   if (!bar) return;
   bar.hidden = !shareKey && !tree.owner;
-  const url = `${location.origin}${location.pathname}?k=${shareKey}#/p/${encodeURIComponent(p.id)}`;
-  if (shareKey) bar.firstElementChild.href = 'https://wa.me/?text=' + encodeURIComponent(`${p.name} in ${tree.name}:\n${url}`);
-  else bar.firstElementChild.removeAttribute('href');
 }
 async function loadShareKey() {
   if (key || !tree?.owner) return;
@@ -36,7 +38,7 @@ async function loadShareKey() {
     shareKey = link && (link.exp == null || link.exp > Date.now()) ? link.token : null;
   } catch (x) { shareKey = null; }
   const id = curId() || homeId();
-  if (BY[id]) showShare(BY[id]);
+  if (BY[id]) showShare();
 }
 $('editor').addEventListener('close', loadShareKey);    /* the link may have changed in Settings */
 
@@ -56,7 +58,7 @@ function route() {
     if (suggestRights) row.innerHTML = '<button class="btn ghost" type="button" data-propose>Suggest a change</button>';
     else row.remove();
   }
-  showShare(BY[id]);
+  showShare();
   alignKids();
   const box = $('ftwrap'), me = box.querySelector('.me').getBoundingClientRect(), b = box.getBoundingClientRect();
   box.scrollLeft += me.left + me.width / 2 - (b.left + b.width / 2);
@@ -115,7 +117,7 @@ $('file').onchange = async e => {
   } catch (x) { say(x.message); }
 };
 document.addEventListener('click', async e => {
-  if (e.target.closest('[data-share]:not([href])')) { openShare(); return; }
+  if (e.target.closest('[data-share]')) { sendPerson(BY[curId() || homeId()]); return; }
   if (e.target.closest('[data-propose]')) { openPropose(BY[curId() || homeId()], suggestRights); return; }
   if (e.target.closest('[data-add-menu]')) { openAddMenu(BY[curId() || homeId()]); return; }
   if (e.target.closest('#amItems button')) $('addMenu').close();
