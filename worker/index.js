@@ -4,6 +4,7 @@ import { signIn, signOut, who } from './auth.js';
 import { listTrees, getTree, createTree, setHome } from './trees.js';
 import { getShare, setShare, viewTree } from './share.js';
 import { getAdmins, setAdmin } from './admins.js';
+import { suggest, getSuggestions, removeSuggestion } from './suggest.js';
 import { setSettings, deleteTree } from './settings.js';
 import { daily } from './daily.js';
 import { getOwner, setLimits, setOwnerTree } from './owner.js';
@@ -14,7 +15,8 @@ import { editPerson, deletePerson, linkPeople } from './edit.js';
 const TREE = { 'GET /trees': listTrees, 'GET /tree': getTree, 'POST /tree': createTree, 'POST /tree/home': setHome, 'POST /tree/settings': setSettings, 'POST /tree/delete': deleteTree, 'POST /tree/import': importPeople, 'POST /tree/person': daily('add', 'adds_per_day', 'additions', addPerson),
   'POST /tree/person/edit': editPerson, 'POST /tree/person/delete': daily('delete', 'deletes_per_day', 'deletions', deletePerson), 'POST /tree/link': linkPeople,
   'GET /tree/share': getShare, 'POST /tree/share': setShare,
-  'GET /tree/admins': getAdmins, 'POST /tree/admins': setAdmin };
+  'GET /tree/admins': getAdmins, 'POST /tree/admins': setAdmin,
+  'GET /tree/suggestions': getSuggestions, 'POST /tree/suggestions': removeSuggestion };
 
 /* for the website owner only. The role is checked here on every request. */
 const OWNER = { 'GET /owner': getOwner, 'POST /owner/limits': setLimits, 'POST /owner/tree': setOwnerTree };
@@ -31,6 +33,7 @@ export default {
         return user ? reply(env, { user }) : reply(env, { error: 'Please sign in.' }, 401);
       }
       if (route === 'POST /view') return await viewTree(env, req);
+      if (route === 'POST /suggest') return await suggest(env, req);
       if (TREE[route]) {
         const user = await who(env, req);
         return user ? await TREE[route](env, req, user) : reply(env, { error: 'Please sign in.' }, 401);

@@ -338,4 +338,15 @@ assert.equal((await call(null, '/view', { token: viewer })).status, 410);
 assert.equal((await call('a', at('/tree'))).tree, null);
 assert.equal(await count('b'), otherPeople);
 assert.equal((await call('a', '/trees')).canCreate, true);
+/* suggestions: only with a working link to send, only owner and admins to read */
+db.prepare("INSERT INTO trees (id, owner, name, allow_parents, created) VALUES ('s1', 'a', 'S', 1, 0)").run();
+db.prepare("INSERT INTO links VALUES ('s1', 'tok', NULL)").run();
+assert.equal((await call(null, '/suggest', { token: 'bad', name: 'N', text: 'T' })).status, 410);
+assert.equal((await call(null, '/suggest', { token: 'tok', name: '', text: 'T' })).status, 400);
+assert.equal((await call(null, '/suggest', { token: 'tok', name: 'N', text: 'T' })).status, 200);
+assert.equal((await call('b', '/tree/suggestions?t=s1')).status, 404);
+const waiting = (await call('a', '/tree/suggestions?t=s1')).suggestions;
+assert.equal(waiting.length, 1);
+assert.equal((await call('a', '/tree/suggestions?t=s1', { id: waiting[0].id })).suggestions.length, 0);
+assert.deepEqual((await call(null, '/view', { token: 'tok' })).recent, []);
 console.log('All tests passed.');

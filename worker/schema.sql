@@ -9,3 +9,4 @@ CREATE TABLE IF NOT EXISTS admins (tree_id TEXT NOT NULL, email TEXT NOT NULL, P
 CREATE TABLE IF NOT EXISTS usage (tree_id TEXT NOT NULL, email TEXT NOT NULL, day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (tree_id, email, day, kind));
 INSERT OR IGNORE INTO limits (name, value) VALUES ('adds_per_day', 20), ('deletes_per_day', 5);
 CREATE TABLE IF NOT EXISTS suspended (tree_id TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS suggestions (id TEXT PRIMARY KEY, tree_id TEXT NOT NULL, person TEXT, name TEXT NOT NULL, text TEXT NOT NULL, created INTEGER NOT NULL);

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A ⋮ menu with “Recently added people”, “Find myself” and “Make a suggestion”. The owner and admins see “Suggestions”. Needs the new `suggestions` table.
 - Text boxes look like the search box, with even spacing.
 - Person page works like the old site: one “Edit” button opens the sub-options. “Delete” sits beside “Cancel” and “Save” in “Edit details”.
 - “Share on WhatsApp” on each person’s page. It uses the tree’s share link.

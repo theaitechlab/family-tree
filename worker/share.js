@@ -37,5 +37,8 @@ export async function viewTree(env, req) {
     .bind(String(b?.token || ''), Date.now()).first();
   if (!t) return reply(env, { error: DEAD }, 410);
   const { results } = await env.DB.prepare("SELECT json_remove(data, '$.born', '$.died', '$.added') AS data FROM people WHERE tree_id = ? ORDER BY json_extract(data, '$.born') IS NULL, json_extract(data, '$.born')").bind(t.id).all();
-  return reply(env, { tree: { name: t.name, home: t.home }, people: results.map(r => JSON.parse(r.data)) });
+  /* IDs only, newest first: the dates stay on the server */
+  const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const added = await env.DB.prepare("SELECT id FROM people WHERE tree_id = ? AND json_extract(data, '$.added') >= ? ORDER BY json_extract(data, '$.added') DESC, rowid DESC LIMIT 50").bind(t.id, since).all();
+  return reply(env, { recent: added.results.map(r => r.id), tree: { id: t.id, name: t.name, home: t.home }, people: results.map(r => JSON.parse(r.data)) });
 }

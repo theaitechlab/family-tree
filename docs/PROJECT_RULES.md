@@ -54,6 +54,11 @@ The Worker enforces all limits. The page only shows them.
 - Parents, brothers and sisters, spouses and children appear only in the tree, each tappable.
 - Each tree has a home person, chosen by the owner.
 
+## Suggestions
+
+- Anyone with a working link can send a short suggestion. It changes nothing by itself.
+- The owner and admins read them and remove them. At most 50 wait per tree.
+
 ## People
 
 - People may start with themselves and add parents, unless the owner turns this off.
@@ -77,7 +82,7 @@ The Worker enforces all limits. The page only shows them.
 
 ## Not included
 
-Quiz, suggestions, member codes and Kashmiri words. Photos and "How are we related?" may come later.
+Quiz, member codes and Kashmiri words. Photos and "How are we related?" may come later.
 
 ## Process
 

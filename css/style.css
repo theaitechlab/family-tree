@@ -385,3 +385,5 @@ dialog#menu .menuitems>button:nth-child(even of :not([hidden])),dialog#menu .men
 #editor .dbody ul{list-style:none;display:grid;gap:10px}
 #editor .dbody li{display:flex;align-items:center;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
 #editor .dbody>#setForm{margin-bottom:16px}
+.picks{display:grid;gap:10px;margin:0 0 16px}
+.picks small{font-weight:400;color:var(--soft)}

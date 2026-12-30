@@ -5,13 +5,15 @@ import { openAdd } from './addform.js';
 import { openEdit, openDelete } from './editform.js';
 import { openSettings } from './settings.js';
 import { openShare } from './share.js';
+import { openMenu, myId } from './menu.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
 const $ = id => document.getElementById(id);
 const say = t => { $('msg').textContent = t; };
-let tree, people = [];
+let tree, people = [], recent;
 const wide = () => matchMedia('(min-width:900px)').matches;
-const homeId = () => BY[tree.home] ? tree.home : rootId();
+const treeHome = () => BY[tree.home] ? tree.home : rootId();
+const homeId = () => BY[myId(tree.id)] ? myId(tree.id) : treeHome();   /* "Find myself" wins on this device */
 const curId = () => { const m = location.hash.match(/^#\/p\/(.+)$/); return m && BY[m[1]] ? m[1] : null; };
 const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 3200); };
 
@@ -75,6 +77,7 @@ async function load() {
     tree = data.tree;
     if (!tree) return location.replace('trees.html');
     people = data.people;
+    recent = data.recent;
     const ready = tree && data.people.length;
     $('setup').hidden = !!ready;
     $('viewer').hidden = !ready;
@@ -126,10 +129,11 @@ document.addEventListener('click', async e => {
   if (t) location.hash = '#/p/' + t.dataset.id;
 });
 $('self').onclick = () => openAdd('self', null, async () => { history.replaceState(null, '', location.pathname + location.search); await load(); });
-$('settings').onclick = $('setSetup').onclick = () => openSettings({ tree, people, home: people.length ? homeId() : null },
+$('settings').onclick = $('setSetup').onclick = () => openSettings({ tree, people, home: people.length ? treeHome() : null },
   async message => { await load(); toast(message); });
 $('back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
 $('home').onclick = () => { location.hash = '#/p/' + homeId(); };
+$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast });
 $('listBtn').onclick = () => { location.hash = '#/'; setTimeout(() => $('q').focus(), 60); };
 $('q').oninput = () => { $('list').innerHTML = renderList(curId(), $('q').value); };
 addEventListener('hashchange', route);

@@ -25,7 +25,7 @@ export async function getTree(env, req, user) {
   if (!t) return reply(env, { tree: null });
   const { results } = await env.DB.prepare('SELECT data FROM people WHERE tree_id = ? ORDER BY rowid').bind(t.id).all();
   return reply(env, {
-    tree: { name: t.name, home: t.home, allowParents: !!t.allow_parents, owner: !!t.is_owner },
+    tree: { id: t.id, name: t.name, home: t.home, allowParents: !!t.allow_parents, owner: !!t.is_owner },
     people: results.map(r => JSON.parse(r.data))
   });
 }

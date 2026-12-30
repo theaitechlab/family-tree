@@ -28,6 +28,7 @@
     <a class="iconbtn" href="trees.html" aria-label="My trees"><svg viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></svg></a>
     <button class="iconbtn" type="button" id="settings" aria-label="Settings" title="Settings" hidden><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
     <button class="iconbtn" id="home" aria-label="Go to the home page"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.500-5-6-5 0 3.500 2.500 5 6 5z"/></svg></button>
+    <button class="iconbtn" type="button" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></svg></button>
     </header>
   <aside class="list-pane" aria-label="Everyone in the family">
     <div class="search">
@@ -42,6 +43,10 @@
 
 </div>
 <dialog id="editor" aria-labelledby="edTitle"></dialog>
+<dialog id="menu" aria-labelledby="menuTitle">
+  <div class="dhead"><h2 id="menuTitle">Menu</h2><button class="dclose" type="button" id="menuClose" aria-label="Close menu">×</button></div>
+  <div class="menuitems" id="menuItems"></div>
+</dialog>
 <dialog id="editMenu" aria-labelledby="emTitle">
   <div class="dhead"><h2 id="emTitle">Edit</h2><button class="dclose" type="button" id="emClose" aria-label="Close">×</button></div>
   <div class="menuitems" id="emItems"></div>
