@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Tree page: “My trees” and “Settings” moved into the ⋮ menu. The home button has a house icon.
 - The site is now called “Chinar Family Tree”.
 - The website owner goes straight to the website owner page after sign-in, and can’t create trees.
 - The website owner can set daily admin limits for one tree. Needs the new `adds_max` and `deletes_max` columns in `trees`.

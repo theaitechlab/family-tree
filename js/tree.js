@@ -70,7 +70,7 @@ $('amClose').onclick = () => $('addMenu').close();
 
 async function load() {
   if (!key && !session.get()) return location.replace('./');
-  if (key) for (const el of [...document.querySelectorAll('a[href="trees.html"]'), $('settings')]) el.hidden = true;
+  if (key) for (const el of document.querySelectorAll('a[href="trees.html"]')) el.hidden = true;
   try {
     const data = key ? await api('/view', { token: key }) : await api('/tree');
     tree = data.tree;
@@ -82,7 +82,7 @@ async function load() {
     $('viewer').hidden = !ready;
     $('start').hidden = !!ready;
     say(!ready && !key && !tree.owner ? 'This tree has no people yet. The owner can start it.' : '');
-    if (!key) { $('settings').hidden = $('setSetup').hidden = !tree.owner; if (!tree.owner) $('start').hidden = true; }
+    if (!key) { $('setSetup').hidden = !tree.owner; if (!tree.owner) $('start').hidden = true; }
     if (!ready) return;
     setPeople(data.people);
     $('title').textContent = document.title = tree.name;
@@ -128,11 +128,12 @@ document.addEventListener('click', async e => {
   if (t) location.hash = '#/p/' + t.dataset.id;
 });
 $('self').onclick = () => openAdd('self', null, async () => { history.replaceState(null, '', location.pathname + location.search); await load(); });
-$('settings').onclick = $('setSetup').onclick = () => openSettings({ tree, people, home: people.length ? treeHome() : null },
+const settings = () => openSettings({ tree, people, home: people.length ? treeHome() : null },
   async message => { await load(); toast(message); });
+$('setSetup').onclick = settings;
 $('back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
 $('home').onclick = () => { location.hash = '#/p/' + homeId(); };
-$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast });
+$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, settings: tree.owner && !key ? settings : null });
 $('listBtn').onclick = () => { location.hash = '#/'; setTimeout(() => $('q').focus(), 60); };
 $('q').oninput = () => { $('list').innerHTML = renderList(curId(), $('q').value); };
 addEventListener('hashchange', route);
