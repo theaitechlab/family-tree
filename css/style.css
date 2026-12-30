@@ -402,3 +402,8 @@ dialog .dbody,dialog .menuitems{flex:1 1 auto;min-height:0;overflow-y:auto;overs
 /* "How are we related?" keeps its own spacing inside the shared box */
 #editor .dbody p.rel-ans{margin:6px 0 16px;padding:14px 16px}
 #editor .dbody .rel-path li{display:block}
+
+/* menu groups */
+.menuitems .mhead{margin:8px 4px -2px;font:600 .85rem var(--body);color:var(--soft)}
+.menuitems .mhead:first-child{margin-top:0}
+.menuitems .mline{width:100%;margin:8px 0 2px;border:0;border-top:1px solid var(--line)}

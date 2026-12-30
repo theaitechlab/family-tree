@@ -65,10 +65,10 @@ function makeSuggestion(c) {
 }
 
 async function showSuggestions(c) {
-  const d = box('Suggestions', '<p>Loading…</p>'), body = d.querySelector('.dbody');
+  const d = box('Messages', '<p>Loading…</p>'), body = d.querySelector('.dbody');
   const draw = list => {
     body.innerHTML = list.length ? list.map(s => `<div class="fld"><p><b>${esc(s.name)}</b>${BY[s.person] ? ' about ' + esc(BY[s.person].name) : ''}</p><p style="white-space:pre-line;overflow-wrap:anywhere">${esc(s.text)}</p>
-      <p>${BY[s.person] ? `<button class="btn ghost" type="button" data-go="${esc(s.person)}">Open person</button>` : ''}<button class="btn ghost" type="button" data-done="${esc(s.id)}">Done, remove</button></p></div>`).join('') : '<p>No suggestions waiting.</p>';
+      <p>${BY[s.person] ? `<button class="btn ghost" type="button" data-go="${esc(s.person)}">Open person</button>` : ''}<button class="btn ghost" type="button" data-done="${esc(s.id)}">Done, remove</button></p></div>`).join('') : '<p>No messages waiting.</p>';
     body.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); });
     body.querySelectorAll('[data-done]').forEach(b => { b.onclick = async () => {
       try { draw((await api('/tree/suggestions', { id: b.dataset.done })).suggestions); } catch (e) { c.toast(e.message); }
@@ -86,9 +86,17 @@ async function signOut() {
 /* c: { key, treeId, personId, recent, toast, settings }. settings is set for the tree owner only; viewers have a key. */
 export function openMenu(c) {
   const menu = $id('menu');
-  $id('menuItems').innerHTML = [!installed() && ['app', 'Save as an app'], !c.key && ['trees', 'My trees'], ['recent', 'Recently added people'], ['me', 'Find myself'], ['rel', 'How are we related?'], c.key ? ['suggest', 'Make a suggestion'] : ['inbox', 'Suggestions'], !c.key && ['review', 'Review changes'], c.settings && ['settings', 'Settings'], c.key ? ['in', 'Sign in'] : ['out', 'Sign out']]
-    .filter(Boolean)
-    .map(([a, l]) => `<button class="btn ghost" type="button" data-menu-item="${a}">${l}</button>`).join('');
+  /* [heading, options]; an option that does not apply is left out, and so is an empty group */
+  const groups = [
+    ['Explore', [['me', 'Find myself'], ['rel', 'How are we related?'], ['recent', 'Recently added people']]],
+    ['From your family', [!c.key && ['inbox', 'Messages'], !c.key && ['review', 'Changes to approve']]],
+    ['Manage', [!c.key && ['trees', 'My trees'], c.settings && ['settings', 'Settings']]],
+    ['', [c.key && ['suggest', 'Make a suggestion'], !installed() && ['app', 'Save as an app'], c.key ? ['in', 'Sign in'] : ['out', 'Sign out']]]
+  ];
+  $id('menuItems').innerHTML = groups.map(([title, items]) => {
+    const buttons = items.filter(Boolean).map(([a, l]) => `<button class="btn ghost" type="button" data-menu-item="${a}">${l}</button>`).join('');
+    return buttons && (title ? `<h3 class="mhead">${title}</h3>` : '<hr class="mline">') + buttons;
+  }).join('');
   $id('menuItems').onclick = e => {
     const a = e.target.dataset.menuItem;
     if (!a) return;

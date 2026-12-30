@@ -1,4 +1,4 @@
-/* "Review changes": old and new values side by side, then Approve or Reject */
+/* "Changes to approve": old and new values side by side, then Approve or Reject */
 import { api } from './api.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,7 +25,7 @@ function card(c) {
 /* c: { toast, reload } */
 export async function openReview(c) {
   const d = document.getElementById('editor');
-  d.innerHTML = '<div class="dhead"><h2 id="edTitle">Review changes</h2><button class="dclose" type="button" aria-label="Close">×</button></div><div class="dbody"><p>Loading…</p></div>';
+  d.innerHTML = '<div class="dhead"><h2 id="edTitle">Changes to approve</h2><button class="dclose" type="button" aria-label="Close">×</button></div><div class="dbody"><p>Loading…</p></div>';
   d.querySelector('.dclose').onclick = () => d.close();
   if (!d.open) d.showModal();
   const body = d.querySelector('.dbody');

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The ⋮ menu is grouped under “Explore”, “From your family” and “Manage”. “Suggestions” is now “Messages” and “Review changes” is now “Changes to approve”.
 - “How are we related?” in the ⋮ menu: pick two people to see how they are related, the chain between them, and share the answer.
 - A shared link shows a picture with the chinar leaf and “My Family”.
 - “Share” opens the device’s share menu straight away. The box with WhatsApp, email, Facebook, copy link and the privacy warning is gone.
