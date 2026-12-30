@@ -1,5 +1,6 @@
 /* the ⋮ menu: save as an app, my trees, recently added people, find myself, how we are related, suggestions, settings, sign in or out */
 import { api, session } from './api.js';
+import { hasAlert, readMessages } from './alerts.js';
 import { openReview } from './review.js';
 import { saveApp, installed } from './install.js';
 import { P, BY, listRel } from './view.js';
@@ -67,6 +68,7 @@ function makeSuggestion(c) {
 async function showSuggestions(c) {
   const d = box('Messages', '<p>Loading…</p>'), body = d.querySelector('.dbody');
   const draw = list => {
+    readMessages(list);
     body.innerHTML = list.length ? list.map(s => `<div class="fld"><p><b>${esc(s.name)}</b>${BY[s.person] ? ' about ' + esc(BY[s.person].name) : ''}</p><p style="white-space:pre-line;overflow-wrap:anywhere">${esc(s.text)}</p>
       <p>${BY[s.person] ? `<button class="btn ghost" type="button" data-go="${esc(s.person)}">Open person</button>` : ''}<button class="btn ghost" type="button" data-done="${esc(s.id)}">Done, remove</button></p></div>`).join('') : '<p>No messages waiting.</p>';
     body.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); });
@@ -94,7 +96,7 @@ export function openMenu(c) {
     ['', [c.key && ['suggest', 'Make a suggestion'], !installed() && ['app', 'Save as an app'], c.key ? ['in', 'Sign in'] : ['out', 'Sign out']]]
   ];
   $id('menuItems').innerHTML = groups.map(([title, items]) => {
-    const buttons = items.filter(Boolean).map(([a, l]) => `<button class="btn ghost" type="button" data-menu-item="${a}">${l}</button>`).join('');
+    const buttons = items.filter(Boolean).map(([a, l]) => `<button class="btn ghost${hasAlert(a) ? ' has-pending' : ''}" type="button" data-menu-item="${a}"${hasAlert(a) ? ` aria-label="${l}, new"` : ''}>${l}</button>`).join('');
     return buttons && (title ? `<h3 class="mhead">${title}</h3>` : '<hr class="mline">') + buttons;
   }).join('');
   $id('menuItems').onclick = e => {

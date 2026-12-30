@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The owner and admins see a dot on ⋮ and in the menu for unread messages and for changes waiting for approval.
 - Suggest changes: “Your name” is no longer in the form. It is asked at the first send, saved on the device, and shown as “Sending as …” with “Change”.
 - “Changes to approve”: labels such as “Bio” no longer break in the middle of the word.
 - Cousins of different generations are now named in full, such as “the first cousin of Y’s father, Z”, in place of “one generation apart”.

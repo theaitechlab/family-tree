@@ -7,6 +7,7 @@ import { openSettings } from './settings.js';
 import { openShare } from './share.js';
 import { openSend } from './send.js';
 import { openMenu, myId } from './menu.js';
+import { checkAlerts } from './alerts.js';
 import { openRelation } from './relation.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
@@ -108,6 +109,7 @@ async function load() {
     $('title').textContent = document.title = tree.name;
     route();
     loadShareKey();
+    if (!key) checkAlerts();
   } catch (e) {
     if (e.status === 401) { session.set(''); location.replace('./'); }
     else if ($('viewer').hidden) say(e.message);
@@ -161,4 +163,6 @@ $('listBtn').onclick = () => { location.hash = '#/'; setTimeout(() => $('q').foc
 $('q').oninput = () => { $('list').innerHTML = renderList(curId(), $('q').value); };
 addEventListener('hashchange', route);
 addEventListener('resize', alignKids);
+/* look again when the app is brought back to the front */
+document.addEventListener('visibilitychange', () => { if (!key && tree && document.visibilityState === 'visible') checkAlerts(); });
 load();

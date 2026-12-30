@@ -1,5 +1,6 @@
 /* "Changes to approve": old and new values side by side, then Approve or Reject */
 import { api } from './api.js';
+import { setChanges } from './alerts.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LABEL = { name: 'Name', g: 'Gender', born: 'Year of birth', deceased: 'Passed away', died: 'Year of death', bio: 'Bio' };
@@ -34,6 +35,7 @@ export async function openReview(c) {
   const load = async () => {
     try {
       const { changes } = await api('/tree/changes');
+      setChanges(changes);
       body.innerHTML = changes.length ? changes.map(card).join('') : '<p>No changes are waiting.</p>';
     } catch (e) { body.textContent = e.message; }
   };
