@@ -43,6 +43,11 @@ The Worker enforces all limits. The page only shows them.
 
 - The last item in the ⋮ menu is “Sign in” for viewers and suggesters, and “Sign out” for the owner and admins.
 
+## Save as an app
+
+- The saved app reopens the link it was saved from. It stops working if that link expires, is replaced or is turned off.
+- The button is hidden inside the saved app.
+
 ## Suspended trees
 
 - A suspended tree can't be viewed or changed by its owner, admins or anyone with the link.

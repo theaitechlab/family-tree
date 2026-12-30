@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- “Save as an app” in the ⋮ menu and on the home page and “My trees”. It adds the tree to the phone or desktop. iPhone, iPad and Safari show the steps.
 - “Copy link” is now the last option in “Share”.
 - Viewers have “Sign in” as the last item in the ⋮ menu.
 - “Share on WhatsApp” is now “Share”: any app on the phone, copy link, WhatsApp, email or Facebook, with a privacy warning.

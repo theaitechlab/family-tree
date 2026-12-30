@@ -12,6 +12,8 @@ Suggest-changes links (sending and review screen) are built and switched on, not
 
 “Copy link” last in “Share”, and “Sign in” in the ⋮ menu for viewers, are built, not yet checked on the live site; they change the page files only, not the Worker.
 
+“Save as an app” is built, not yet checked on the live site or on real phones; it changes the page files and adds `icons/`, not the Worker.
+
 ## Stages
 
 1. Plan and documents (done).
