@@ -25,7 +25,7 @@ function blood(a, b) {
   const line = (n, word) => n === 1 ? word : greats(n - 2) + 'grand' + word;
   const side = () => sexed(BY[best.up[1]], 'father’s ', 'mother’s ');
   const via = () => sexed(BY[best.down[1]], 'brother’s ', 'sister’s ');
-  let term, detail = '', k = '';
+  let term, detail = '', k = '', of = null;
   if (!x && !y) return null;
   else if (!x) { term = line(y, sexed(p, 'son', 'daughter')); if (y === 1) k = 'child'; }
   else if (!y) { term = line(x, sexed(p, 'father', 'mother')); if (x === 1) k = 'parent'; }
@@ -38,10 +38,13 @@ function blood(a, b) {
   else if (y === 1) { term = greats(x - 2) + sexed(p, 'uncle', 'aunt'); if (x === 2) detail = side() + sexed(p, 'brother', 'sister'); }
   else {
     const r = Math.abs(x - y);
-    term = ordinal(Math.min(x, y) - 1) + ' cousin' + (r ? ' (' + (['', 'one', 'two', 'three', 'four', 'five'][r] || r) + ' generation' + (r > 1 ? 's' : '') + ' apart)' : '');
+    term = ordinal(Math.min(x, y) - 1) + ' cousin';
+    /* cousins of different generations are named through the relative who is level with the cousin */
+    if (x > y) { const z = BY[best.up[r]], rel = line(r, sexed(z, 'father', 'mother')); of = who => `${term} of ${who}’s ${rel}, ${z.name}`; }
+    if (y > x) { const z = BY[best.down[r]], rel = line(r, sexed(p, 'son', 'daughter')); of = who => `${rel} of ${who}’s ${term}, ${z.name}`; }
     if (x === 2 && y === 2) detail = side() + via() + sexed(p, 'son', 'daughter');
   }
-  return { term, detail, k, path: [...best.up, ...best.down.slice(0, -1).reverse()] };
+  return { term, detail, k, of, path: [...best.up, ...best.down.slice(0, -1).reverse()] };
 }
 /* shortest chain through any family link, for people connected only by marriage */
 function linkPath(a, b) {
@@ -59,12 +62,14 @@ export function relation(a, b) {
   const A = BY[a].name, B = BY[b].name, say = t => `${B} is ${A}’s ${t}.`;
   if (BY[a].spouses.includes(b)) return { text: say(spouseWord(BY[b])), path: [a, b] };
   const r = blood(a, b);
+  if (r?.of) return { text: `${B} is the ${r.of(A)}.`, path: r.path };
   if (r) return { text: say(r.term + (r.detail ? ` (${r.detail})` : '')), path: r.path };
   /* relatives of my husband or wife */
   for (const s of BY[a].spouses) {
     const t = BY[s] && blood(s, b);
     if (!t) continue;
     const sp = spouseWord(BY[s]);
+    if (t.of) return { text: `${B} is the ${t.of(BY[s].name)}. ${BY[s].name} is ${A}’s ${sp}.`, path: [a, ...t.path] };
     return { text: t.k === 'parent' || t.k === 'sibling' ? say(`${t.term}-in-law (${sp}’s ${t.term})`) : `${B} is the ${t.term} of ${A}’s ${sp}, ${BY[s].name}.`, path: [a, ...t.path] };
   }
   /* the parents of my son's wife or my daughter's husband */
@@ -75,6 +80,7 @@ export function relation(a, b) {
     const t = BY[s] && blood(a, s);
     if (!t) continue;
     const sp = spouseWord(BY[b]);
+    if (t.of) return { text: `${B} is the ${sp} of ${BY[s].name}. ${BY[s].name} is the ${t.of(A)}.`, path: [...t.path, b] };
     const inLaw = { child: sexed(BY[b], 'son', 'daughter'), sibling: sexed(BY[b], 'brother', 'sister') }[t.k];
     return { text: inLaw ? say(`${inLaw}-in-law (${t.term}’s ${sp})`) : `${B} is the ${sp} of ${A}’s ${t.term}, ${BY[s].name}.`, path: [...t.path, b] };
   }
