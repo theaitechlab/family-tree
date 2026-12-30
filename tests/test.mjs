@@ -185,7 +185,7 @@ assert.equal((await call(null, '/view', { token: next.token })).status, 410);
 /* admins */
 const at = path => path + '?t=' + tid;
 assert.equal((await call('b', at('/tree/admins'), { action: 'add', email: 'b@x.com' })).status, 404);
-db.prepare("INSERT INTO admins VALUES (?, 'b')").run(tid);
+db.prepare("INSERT INTO admins (tree_id, email) VALUES (?, 'b')").run(tid);
 assert.equal((await call('b', at('/tree'))).tree.owner, false);
 assert.equal((await call('b', '/trees')).trees.find(t => t.id === tid).owned, 0);
 for (const [path, body] of [['/tree/share'], ['/tree/share', { action: 'new', days: 7 }], ['/tree/admins'],
@@ -206,7 +206,7 @@ assert.equal((await call('b', at('/tree'))).tree, null);
 const json = x => JSON.stringify(x);
 const newSession = (token, email, exp = Date.now() + 1e6) => db.prepare('INSERT INTO sessions VALUES (?, ?, ?)')
   .run(createHash('sha256').update(token).digest('hex'), email, exp);
-db.prepare("INSERT INTO admins VALUES (?, 'b')").run(tid);
+db.prepare("INSERT INTO admins (tree_id, email) VALUES (?, 'b')").run(tid);
 const viewer = (await call('a', '/tree/share', { action: 'new', days: 7 })).link.token;
 newSession('old', 'boss', 1);                       /* the website owner's session, expired */
 const limitsBody = { trees_per_account: 5, people_per_tree: 500, adds_per_day: 50, deletes_per_day: 50 };
@@ -349,4 +349,9 @@ const waiting = (await call('a', '/tree/suggestions?t=s1')).suggestions;
 assert.equal(waiting.length, 1);
 assert.equal((await call('a', '/tree/suggestions?t=s1', { id: waiting[0].id })).suggestions.length, 0);
 assert.deepEqual((await call(null, '/view', { token: 'tok' })).recent, []);
+/* an admin needs both a name and an email */
+const s1 = (body) => call('a', '/tree/admins?t=s1', { action: 'add', ...body });
+assert.equal((await s1({ email: 'c@x.com' })).status, 400);
+assert.equal((await s1({ name: 'C' })).status, 400);
+assert.deepEqual((await s1({ name: 'C', email: 'c@x.com' })).admins, [{ name: 'C', email: 'c@x.com' }]);
 console.log('All tests passed.');

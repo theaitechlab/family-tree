@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A new admin needs a name and a Gmail address. Needs the new `name` column in `admins`.
 - New look for the home page and “My trees”, with the chinar leaf.
 - A new tree has a name and a description. “Allow adding parents” is only in Settings (on by default). Needs the new `description` column.
 - Settings: the home person is chosen by typing a name, like “Search by name”.
