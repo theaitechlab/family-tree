@@ -23,7 +23,7 @@ Stages 1 to 3 deployed and working: 651 people imported. Stage 4 part 1 (adding 
 
 ## Open items
 
-- For one tree, the website owner can set only the people limit. The tree owner can lower the daily admin limits.
+- Per-tree daily limits are built, not yet checked on the live site. Columns `adds_max` and `deletes_max` are added in D1. The Worker still needs deploying.
 - A wrong link can't be removed on its own yet. Removing links, divorce and adoption can't be edited.
 - Confirm the proposed values in `PROJECT_RULES.md`: admin daily limits, link expiry default, who sees years.
 - Before public launch: move off GitHub Pages after checking the new host's terms.

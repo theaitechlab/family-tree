@@ -28,7 +28,7 @@ function openBox(id) {
   openId = id;
   d.innerHTML = `<div class="dhead"><h2 id="edTitle">${t ? esc(t.name) : 'Default settings'}</h2><button class="dclose" type="button" aria-label="Close">×</button></div>
     <div class="dbody">${t
-      ? `<p>${esc(t.email)}</p>${field('oPeople', 'People limit for this tree', t.peopleLimit, L.people_per_tree)}${field('oTrees', 'Trees this owner can have', t.treeLimit, L.trees_per_account)}<p>Leave a box empty to use the default.</p>`
+      ? `<p>${esc(t.email)}</p>${field('oPeople', 'People limit for this tree', t.peopleLimit, L.people_per_tree)}${field('oTrees', 'Trees this owner can have', t.treeLimit, L.trees_per_account)}${field('oAdds', 'Admin additions per day', t.addsMax, L.adds_per_day)}${field('oDeletes', 'Admin deletions per day', t.deletesMax, L.deletes_per_day)}<p>Leave a box empty to use the default.</p>`
       : DEFAULTS.map(([k, label]) => field(k, label, L[k])).join('')}
       <p class="err" id="oErr" role="alert"></p></div>
     <div class="dfoot">${t ? `<button class="btn danger" type="button" id="oHold">${t.suspended ? 'Restore tree' : 'Suspend tree'}</button>` : ''}<button class="btn primary" type="button" id="oSave">Save</button></div>`;
@@ -46,7 +46,8 @@ function openBox(id) {
   q('#oSave').onclick = () => {
     if ([...d.querySelectorAll('input')].some(i => i.validity.badInput)) { q('#oErr').textContent = 'Enter a number.'; return; }
     if (!t) return send('/owner/limits', Object.fromEntries(DEFAULTS.map(([k]) => [k, number(q('#' + k))])));
-    send('/owner/tree', { id: t.id, peopleLimit: number(q('#oPeople')) }, { id: t.id, treeLimit: number(q('#oTrees')) });
+    send('/owner/tree', { id: t.id, peopleLimit: number(q('#oPeople')) }, { id: t.id, treeLimit: number(q('#oTrees')) },
+      { id: t.id, addsMax: number(q('#oAdds')), deletesMax: number(q('#oDeletes')) });
   };
   if (t) q('#oHold').onclick = () => {
     if (!t.suspended && !confirm(`Suspend “${t.name}”? Its owner, admins and share link will stop working until you restore it.`)) return;
@@ -55,6 +56,11 @@ function openBox(id) {
   d.showModal();
 }
 
+$('signOut').onclick = async () => {
+  try { await api('/auth/signout', {}); } catch (e) {}
+  session.set('');
+  location.replace('./');
+};
 $('q').oninput = draw;
 $('list').onclick = e => { const b = e.target.closest('[data-tree]'); if (b) openBox(b.dataset.tree); };
 

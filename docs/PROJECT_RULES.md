@@ -1,4 +1,4 @@
-# Project rules: My Family Tree
+# Project rules: Chinar Family Tree
 
 These rules apply to every change. Add each new rule once, here.
 
@@ -10,14 +10,16 @@ A site where anyone can sign in with Gmail and create a family tree, without ask
 
 | Role | Signs in | Can do | Cannot do |
 |---|---|---|---|
-| Website owner | Gmail | Change the default limits and any tree's limits, suspend a tree | Edit other people's trees from the app |
+| Website owner | Gmail | Change the default limits and any tree's limits, suspend a tree | Create trees, edit other people's trees from the app |
 | Tree owner | Gmail | Add, edit and delete people, change settings, manage admins and the link, delete the tree | Go over the limits |
 | Tree admin | Gmail | Add, edit and delete people, within a daily limit | Delete the tree, change settings, manage admins or the link |
 | Viewer | No | View, browse and search with a working link | Change anything |
 
 ## Limits
 
-The website owner can change every limit without changing code, as a default, for one tree (people) or for one account (trees).
+The website owner can change every limit without changing code, as a default, for one tree (people, admin additions, admin deletions) or for one account (trees).
+
+The website owner goes straight to the website owner page after sign-in and creates no trees.
 
 | Limit | Start value |
 |---|---|

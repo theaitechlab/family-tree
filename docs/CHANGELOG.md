@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The site is now called “Chinar Family Tree”.
+- The website owner goes straight to the website owner page after sign-in, and can’t create trees.
+- The website owner can set daily admin limits for one tree. Needs the new `adds_max` and `deletes_max` columns in `trees`.
 - The tree owner can set lower daily limits for admins, in “Admins”. Needs the new `adds_per_day` and `deletes_per_day` columns in `trees`.
 - “Upload tree” in Settings for the tree owner. It replaces everyone in the tree with the file, after a warning and the tree name.
 - Person page: “+ Family member” and “Edit details” buttons sit below the tree. “+ Family member” shows spouse, offspring and parent. “Edit details” opens the details, with “Delete”.

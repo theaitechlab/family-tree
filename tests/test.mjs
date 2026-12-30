@@ -241,7 +241,7 @@ const page = await call('boss', '/owner');
 assert.equal(page.status, 200);
 assert.equal(page.trees.length, 2);
 const treeA = () => call('boss', '/owner').then(r => r.trees.find(t => t.id === tid));
-assert.deepEqual(Object.keys(await treeA()).sort(), ['email', 'id', 'name', 'people', 'peopleLimit', 'suspended', 'treeLimit']);
+assert.deepEqual(Object.keys(await treeA()).sort(), ['addsMax', 'deletesMax', 'email', 'id', 'name', 'people', 'peopleLimit', 'suspended', 'treeLimit']);
 assert.equal((await treeA()).email, 'a');
 assert.equal((await treeA()).people, await count('a'));
 for (const r of db.prepare('SELECT data FROM people').all()) {
@@ -405,3 +405,18 @@ db.prepare("UPDATE limits SET value = 1 WHERE name = 'adds_per_day'").run();
 assert.equal((await addKid('b', 'Three')).status, 429);
 assert.ok((await call('b', '/tree/person/delete?t=d1', { id: first.id })).ok);
 console.log('All tests passed.');
+
+/* the website owner creates no trees */
+assert.equal((await call('boss', '/tree', { name: 'Mine' })).status, 403);
+assert.equal((await call('boss', '/trees')).canCreate, false);
+
+/* the website owner's own daily limits for one tree */
+const one = (addsMax, deletesMax) => call('boss', '/owner/tree', { id: 'd1', addsMax, deletesMax });
+const admin = () => call('a', '/tree/admins?t=d1');
+assert.equal((await one(-1, 0)).status, 400);
+assert.equal((await call('a', '/owner/tree', { id: 'd1', addsMax: 9, deletesMax: 9 })).status, 403);
+assert.equal((await one(7, 4)).status, 200);
+assert.deepEqual((await admin()).max, { adds_per_day: 7, deletes_per_day: 4 });
+assert.equal((await one(null, null)).status, 200);
+assert.equal((await admin()).max.adds_per_day, 1);
+console.log('Owner account and per-tree limit checks passed.');

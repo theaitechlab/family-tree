@@ -17,7 +17,7 @@ export async function listTrees(env, req, user) {
   const { results } = await env.DB.prepare('SELECT id, name, description, (SELECT COUNT(*) FROM people WHERE tree_id = trees.id) AS people, owner = ? AS owned, EXISTS (SELECT 1 FROM suspended WHERE tree_id = trees.id) AS suspended FROM trees WHERE owner = ? OR id IN (SELECT tree_id FROM admins WHERE email = ?) ORDER BY created').bind(user.email, user.email, user.email).all();
   /* a suspended tree still counts towards the limit, but nothing inside it is shown */
   const trees = results.map(t => ({ ...t, suspended: !!t.suspended, people: t.suspended ? null : t.people, description: t.suspended ? '' : t.description }));
-  return reply(env, { trees, canCreate: results.filter(t => t.owned).length < await treeLimit(env, user.email) });
+  return reply(env, { trees, canCreate: user.role !== 'owner' && results.filter(t => t.owned).length < await treeLimit(env, user.email) });
 }
 
 export async function getTree(env, req, user) {
@@ -31,6 +31,7 @@ export async function getTree(env, req, user) {
 }
 
 export async function createTree(env, req, user) {
+  if (user.role === 'owner') return reply(env, { error: 'The website owner does not create trees.' }, 403);
   const body = await req.json().catch(() => null);
   const name = String(body?.name || '').trim().slice(0, 80);
   if (!name) return reply(env, { error: 'Enter a name for the tree.' }, 400);

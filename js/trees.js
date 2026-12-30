@@ -12,6 +12,7 @@ const fail = e => {
 async function load() {
   if (!session.get()) return location.replace('./');
   try {
+    if ((await api('/me')).user.role === 'owner') return location.replace('owner.html');
     const { trees, canCreate } = await api('/trees');
     $('trees').replaceChildren(...trees.map(t => {
       const li = document.createElement('li'), text = document.createElement('span'), a = document.createElement('a');
