@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- “Copy link” is now the last option in “Share”.
+- Viewers have “Sign in” as the last item in the ⋮ menu.
 - “Share on WhatsApp” is now “Share”: any app on the phone, copy link, WhatsApp, email or Facebook, with a privacy warning.
 - Suggest-changes links, part 2: “Review changes” in the ⋮ menu shows old and new values, then “Approve” or “Reject”. The suggest-changes link is now switched on.
 - Suggest-changes links, part 1: a second link per tree and a form to send changes. Switched off until the review screen is built. Needs the new `edit_links` and `changes` tables.

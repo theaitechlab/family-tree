@@ -10,6 +10,8 @@ Stages 1 to 3 deployed and working: 651 people imported. Stage 4 part 1 (adding 
 
 Suggest-changes links (sending and review screen) are built and switched on, not yet checked on the live site. Before deploying the Worker, run the two lines for `edit_links` and `changes` in `worker/schema.sql` in D1.
 
+“Copy link” last in “Share”, and “Sign in” in the ⋮ menu for viewers, are built, not yet checked on the live site; they change the page files only, not the Worker.
+
 ## Stages
 
 1. Plan and documents (done).
