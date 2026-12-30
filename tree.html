@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Family Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="list">
+<main id="setup" style="max-width:520px;margin:0 auto;padding:24px 16px"><p id="msg" role="status">Loading…</p>
+  <p><a href="trees.html">My trees</a></p>
+  <div id="start" hidden><h2>Start your tree</h2>
+    <p><button class="btn primary" id="self" type="button">Add yourself</button></p>
+    <h2>Or import your data file</h2><p>Choose a family tree backup file. Photos are not imported.</p>
+    <input type="file" id="file" accept=".json,application/json"></div>
+  <p><button class="btn ghost" type="button" id="setSetup" hidden>Settings</button></p>
+</main>
+<div id="viewer" hidden>
+<div class="app">
+  <header class="topbar">
+    <button class="iconbtn back" id="back" aria-label="Back to family list"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="brand-title"><h1><span id="title">My Family Tree</span><small id="count"></small></h1></div>
+    <div class="crumb" id="crumb"></div>
+    <button class="iconbtn listbtn" id="listBtn" aria-label="Search for anyone in the family"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg></button>
+    <a class="iconbtn" href="trees.html" aria-label="My trees"><svg viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></svg></a>
+    <button class="iconbtn" type="button" id="settings" aria-label="Settings" title="Settings" hidden><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+    <button class="iconbtn" id="home" aria-label="Go to the home page"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.500-5-6-5 0 3.500 2.500 5 6 5z"/></svg></button>
+    </header>
+  <aside class="list-pane" aria-label="Everyone in the family">
+    <div class="search">
+      <label>
+      <input id="q" type="search" placeholder="Search by name" autocomplete="off" aria-label="Search by name"></label>
+    </div>
+    <div class="listwrap" id="list"></div>
+  </aside>
+
+  <main class="detail-pane" id="detail" aria-live="polite"></main>
+</div>
+
+</div>
+<dialog id="editor" aria-labelledby="edTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/tree.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Changelog
+
+## Unreleased
+
+- “Add son or daughter” is now “Add offspring”.
+- Removed “Link someone already in the tree”.
+- “Settings” for the tree owner: tree name, home person, “Allow adding parents”, share link, admins, download tree and delete tree. It replaces the “Share” button.
+- Share and Admins boxes have proper spacing.
+- “Contact us” with an email address on the home page and “My trees”. People limit messages point to it.
+- Website owner page. Change the default limits, see all trees without their people, change one tree’s people limit, and suspend or restore a tree.
+- Tree admins. They can add, edit and delete people, with daily limits on adding and deleting.
+- Share a tree with a view link. It can be extended, replaced or turned off. Viewers don’t see years.
+- Gmail sign-in and sign-out. The website owner is recognised.
+- Create one tree, import a data file and view it. Choose the home person.
+- Add people: yourself in an empty tree, then a spouse, son or daughter, or parent.
+- Edit a person’s details from their page.
+- Delete a person. Someone with children, or whose removal would cut anyone off, can’t be deleted.
+- “My trees” page. Each tree has its own address, and every request checks the owner of that tree.

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My trees</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/welcome.css">
+<style>
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #E5D5C8;text-align:left}
+li a{flex:none;background:var(--sun);color:var(--ink);border-radius:99px;padding:10px 24px;font-weight:600;text-decoration:none}
+input[type=text],input:not([type]){width:100%;min-height:48px;padding:0 12px;font:inherit}
+</style>
+</head>
+<body>
+<header><h1>My trees</h1></header>
+<main>
+  <p id="msg" role="status">Loading…</p>
+  <ul id="trees"></ul>
+  <form id="create" hidden>
+    <h2>Create your tree</h2>
+    <p><label for="name">Tree name</label><input id="name" maxlength="80" required></p>
+    <p><label><input type="checkbox" id="parents" checked> Allow adding parents</label></p>
+    <button>Create tree</button>
+  </form>
+  <p>To ask for more people or trees, or about a suspended tree, contact us.</p>
+  <p id="contact"></p>
+  <p><a href="./">Account and sign out</a></p>
+</main>
+<script type="module" src="js/trees.js"></script>
+<script type="module" src="js/contact.js"></script>
+</body>
+</html>

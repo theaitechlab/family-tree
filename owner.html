@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Website owner</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/welcome.css">
+<style>
+ul{list-style:none;margin:0;padding:0}
+li{padding:16px 0;border-bottom:1px solid #E5D5C8}
+li p{margin:4px 0}
+h2{margin:24px 0 8px}
+input{width:8em;min-height:48px;padding:0 12px;font:inherit}
+label{display:block}
+li button{margin:4px}
+</style>
+</head>
+<body>
+<header><h1>Website owner</h1></header>
+<main>
+  <p id="msg" role="status">Loading…</p>
+  <div id="page" hidden>
+    <form id="limits" novalidate>
+      <h2>Default limits</h2>
+      <p><label for="trees_per_account">Trees per account</label><input id="trees_per_account" type="number" min="0" inputmode="numeric"></p>
+      <p><label for="people_per_tree">People per tree</label><input id="people_per_tree" type="number" min="1" inputmode="numeric"></p>
+      <p><label for="adds_per_day">Admin additions per day</label><input id="adds_per_day" type="number" min="0" inputmode="numeric"></p>
+      <p><label for="deletes_per_day">Admin deletions per day</label><input id="deletes_per_day" type="number" min="0" inputmode="numeric"></p>
+      <button>Save limits</button>
+    </form>
+    <h2>All trees</h2>
+    <ul id="trees"></ul>
+  </div>
+  <p><a href="./">Account and sign out</a></p>
+</main>
+<script type="module" src="js/owner.js"></script>
+</body>
+</html>

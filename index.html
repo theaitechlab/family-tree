@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Family Tree</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/welcome.css">
+</head>
+<body>
+<header><h1>My Family Tree</h1></header>
+<main>
+  <section id="out" hidden>
+    <p>Create your family tree and share it with your family.</p>
+    <div id="gBtn"></div>
+  </section>
+  <section id="in" hidden>
+    <p id="who"></p>
+    <p id="role"></p>
+    <button id="signOut" type="button">Sign out</button>
+  </section>
+  <p id="msg" role="status"></p>
+  <p id="contact"></p>
+</main>
+<script type="module" src="js/auth.js"></script>
+<script type="module" src="js/contact.js"></script>
+</body>
+</html>

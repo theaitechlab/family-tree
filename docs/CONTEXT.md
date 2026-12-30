@@ -1,0 +1,31 @@
+# Project context
+
+Current state and open items only. Rules are in `PROJECT_RULES.md`.
+
+## Current state (29 December 2026)
+
+Stages 1 to 3 deployed and working: 651 people imported. Stage 4 part 1 (adding people) deployed and tested. Stage 4 part 2 (editing, deleting and linking) deployed and tested. Stage 5 (“My trees” page and access tests) is working. Stage 6 part 1 (share link) is built, not yet checked on the live site; it needs the `links` table from `worker/schema.sql`. Part 2 (admins) is built, not yet checked on the live site; it needs the `admins` and `usage` tables and two new limits from `worker/schema.sql`. Stage 7 part 1 (website owner page, `owner.html`) is built, not yet checked on the live site; it needs the `suspended` table from `worker/schema.sql`. Stage 7 part 2 ("Contact us") is built, not yet checked on the live site; the address is `CONTACT_EMAIL` in `js/config.js`. Stage 8 (tree settings, download and delete) is built, not yet checked on the live site; it needs no new tables. Daily limits reset at midnight UTC. The existing family tree app and repository stay as they are.
+
+## Stages
+
+1. Plan and documents (done).
+2. Repository, Worker, database and Gmail sign-in (done). Deploys from GitHub; dashboard only.
+3. Create one tree, import a data file and view it (done).
+4. Editing, including "Allow adding parents". An empty tree can be started from scratch: add yourself first, without importing a file.
+5. "My trees" page and access tests.
+6. Share link and admins.
+7. Website owner page (part 1, built) and "Contact us" (part 2, built).
+8. Tree settings, download and delete (built).
+
+## Testing
+
+- The first test tree imports the existing data file with "Allow adding parents" off. Raise its people limit first if it has more than 100 people.
+
+## Open items
+
+- Only the people limit can be set for one tree. The other limits are defaults for everyone.
+- A wrong link can't be removed on its own yet. Removing links, divorce and adoption can't be edited.
+- Confirm the proposed values in `PROJECT_RULES.md`: admin daily limits, link expiry default, who sees years.
+- Before public launch: move off GitHub Pages after checking the new host's terms.
+- Moving to new GitHub, Google and Cloudflare accounts. The Worker and database are now named `family-tree`. After the site is live: add a privacy page and publish Google sign-in.
+- “Link someone already in the tree” is removed from the page only. The button to add a child is “Add offspring”.

@@ -1,0 +1,88 @@
+# Project rules: My Family Tree
+
+These rules apply to every change. Add each new rule once, here.
+
+## Purpose
+
+A site where anyone can sign in with Gmail and create a family tree, without asking the website owner. Keep it bare bones and modular.
+
+## Roles
+
+| Role | Signs in | Can do | Cannot do |
+|---|---|---|---|
+| Website owner | Gmail | Change the default limits and any tree's limits, suspend a tree | Edit other people's trees from the app |
+| Tree owner | Gmail | Add, edit and delete people, change settings, manage admins and the link, delete the tree | Go over the limits |
+| Tree admin | Gmail | Add, edit and delete people, within a daily limit | Delete the tree, change settings, manage admins or the link |
+| Viewer | No | View, browse and search with a working link | Change anything |
+
+## Limits
+
+The website owner can change every limit without changing code, as a default or for one tree.
+
+| Limit | Start value |
+|---|---|
+| Trees per account | 1 |
+| People per tree (spouses count) | 100 |
+| Additions per admin per day | 20 |
+| Deletions per admin per day | 5 |
+
+The Worker enforces all limits. The page only shows them.
+
+## Settings
+
+- Tree owner: a "Settings" button with tree name, home person, "Allow adding parents" (on by default), share link, admins and delete tree.
+- Website owner: a separate page for limits and suspending trees.
+- To raise a limit, a tree owner uses "Contact us". Do not publish a personal phone number.
+
+## Suspended trees
+
+- A suspended tree can't be viewed or changed by its owner, admins or anyone with the link.
+- Nothing is deleted. Restoring brings back access, including the share link if it has not expired.
+- A suspended tree still counts towards its owner's limit of trees.
+
+## Share link
+
+- One active link per tree. No viewer sign-in.
+- Expiry: 7 days, 30 days (default), 1 year or never.
+- The owner can extend it, turn it off or make a new one.
+- The Worker checks the link on every request. An expired link shows: "This link no longer works. Ask the person who sent it for a new one."
+
+## Display
+
+- The tree and person page look and behave as in the existing family tree app, using its stylesheet.
+- Phone first. Only the family tree box may scroll sideways.
+- Parents, brothers and sisters, spouses and children appear only in the tree, each tappable.
+- Each tree has a home person, chosen by the owner.
+
+## People
+
+- People may start with themselves and add parents, unless the owner turns this off.
+- When adding a parent, ask which brothers and sisters share that parent.
+- Removing a link must not cut anyone off from the rest of the tree.
+- Year of birth is optional.
+
+## Privacy
+
+- A tree is shown only to its owner, its admins and people with a working link.
+- Years of birth and death are shown only to the tree's owner and admins. The Worker must not send them to viewers.
+- Never commit family data, photos, tokens or secrets to the repository.
+- The owner can download or delete their tree.
+- Deleting a tree removes its people, share link, admins and daily counts. The owner types the tree name to confirm. A suspended tree can't be deleted.
+
+## Code
+
+- One job per file. Keep sign-in, trees, people, links and limits separate.
+- Every database row for a tree carries that tree's ID. Every request checks the role for that tree.
+- New browser storage key names, not shared with any other app.
+
+## Not included
+
+Quiz, suggestions, member codes and Kashmiri words. Photos and "How are we related?" may come later.
+
+## Process
+
+- One change per chat. Run all tests after every code change.
+- Test that no one can read or change a tree they have no right to.
+- Update `CONTEXT.md` and `CHANGELOG.md`. The website owner commits and pushes.
+- Whenever files are created or edited for GitHub, give a commit message: a short summary line and a description of what changed and why.
+- Plain, short sentences. Sentence case. Buttons say what they do.
