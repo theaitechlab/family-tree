@@ -60,7 +60,7 @@ The Worker enforces all limits. The page only shows them.
 - Expiry, for each link: 7 days, 30 days (default), 1 year or never.
 - The owner can extend each link, turn it off or make a new one.
 - The Worker checks the link on every request. An expired link shows: "This link no longer works. Ask the person who sent it for a new one."
-- "Share" (the phone's own share menu, WhatsApp, email, Facebook or copy link, in that order) sends only the view-only link, and warns first that anyone with it can see the tree.
+- "Share" opens the device's own share menu at once, with only the view-only link. Where a browser has no share menu, it copies the link.
 
 ## Display
 

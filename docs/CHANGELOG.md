@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- “Share” opens the device’s share menu straight away. The box with WhatsApp, email, Facebook, copy link and the privacy warning is gone.
 - The ⋮ menu buttons are plain white, in place of the alternating peach and yellow.
 
 - The home page heading is now “Family Tree”. The Google button is centred and shows “Sign in with Google”.
