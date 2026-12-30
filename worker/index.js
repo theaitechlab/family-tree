@@ -5,6 +5,7 @@ import { listTrees, getTree, createTree, setHome } from './trees.js';
 import { getShare, setShare, viewTree } from './share.js';
 import { getAdmins, setAdmin } from './admins.js';
 import { suggest, getSuggestions, removeSuggestion } from './suggest.js';
+import { propose } from './changes.js';
 import { setSettings, deleteTree } from './settings.js';
 import { daily } from './daily.js';
 import { getOwner, setLimits, setOwnerTree } from './owner.js';
@@ -34,6 +35,7 @@ export default {
       }
       if (route === 'POST /view') return await viewTree(env, req);
       if (route === 'POST /suggest') return await suggest(env, req);
+      if (route === 'POST /propose') return await propose(env, req);
       if (TREE[route]) {
         const user = await who(env, req);
         return user ? await TREE[route](env, req, user) : reply(env, { error: 'Please sign in.' }, 401);

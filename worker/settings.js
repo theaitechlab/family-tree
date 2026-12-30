@@ -26,7 +26,7 @@ export async function deleteTree(env, req, user) {
   const b = await req.json().catch(() => null);
   if (tidy(b?.name) !== tidy(t.name)) return reply(env, { error: 'The name does not match. Nothing was deleted.' }, 400);
   /* a batch is one transaction: all of it goes, or none of it */
-  await env.DB.batch(['people', 'links', 'admins', 'usage', 'suspended', 'suggestions'].map(table =>
+  await env.DB.batch(['people', 'links', 'edit_links', 'changes', 'admins', 'usage', 'suspended', 'suggestions'].map(table =>
     env.DB.prepare(`DELETE FROM ${table} WHERE tree_id = ?`).bind(t.id))
     .concat(env.DB.prepare('DELETE FROM trees WHERE id = ?').bind(t.id)));
   return reply(env, { ok: true });

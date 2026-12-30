@@ -13,7 +13,8 @@ A site where anyone can sign in with Gmail and create a family tree, without ask
 | Website owner | Gmail | Change the default limits and any tree's limits, suspend a tree | Create trees, edit other people's trees from the app |
 | Tree owner | Gmail | Add, edit and delete people, change settings, manage admins and the link, delete the tree | Go over the limits |
 | Tree admin | Gmail | Add, edit and delete people, within a daily limit | Delete the tree, change settings, manage admins or the link |
-| Viewer | No | View, browse and search with a working link | Change anything |
+| Viewer | No | View, browse and search with a view-only link | Change anything |
+| Suggester | No | View, and send changes for approval with a suggest-changes link | Change the tree directly, delete or relink people |
 
 ## Limits
 
@@ -44,12 +45,13 @@ The Worker enforces all limits. The page only shows them.
 - Nothing is deleted. Restoring brings back access, including the share link if it has not expired.
 - A suspended tree still counts towards its owner's limit of trees.
 
-## Share link
+## Share links
 
-- One active link per tree. No viewer sign-in.
-- Expiry: 7 days, 30 days (default), 1 year or never.
-- The owner can extend it, turn it off or make a new one.
+- A tree can have two links at once: one view-only and one to suggest changes. The owner makes each one separately. No sign-in for either.
+- Expiry, for each link: 7 days, 30 days (default), 1 year or never.
+- The owner can extend each link, turn it off or make a new one.
 - The Worker checks the link on every request. An expired link shows: "This link no longer works. Ask the person who sent it for a new one."
+- "Share on WhatsApp" sends only the view-only link.
 
 ## Display
 
@@ -62,6 +64,18 @@ The Worker enforces all limits. The page only shows them.
 
 - Anyone with a working link can send a short suggestion. It changes nothing by itself.
 - The owner and admins read them and remove them. At most 50 wait per tree.
+
+## Suggested changes
+
+- Only with a suggest-changes link. The sender enters their name.
+- Additions and edits only. No deleting or relinking.
+- Nothing in the tree changes until the owner or an admin approves it. They see old and new values side by side, then approve or reject.
+- At most 50 wait per tree, and 10 a day from one device.
+- An empty year leaves the stored year unchanged.
+- On approval, all the usual rules and limits apply. An approved addition counts towards that admin's daily limit.
+- Warn before approving if the person was changed or deleted in the meantime, or if a person with the same name was already added.
+- Uploading a tree clears waiting changes.
+- The suggest-changes link stays switched off (`SUGGEST_LINKS` in `js/config.js`) until the review screen works.
 
 ## People
 
@@ -76,8 +90,8 @@ The Worker enforces all limits. The page only shows them.
 - Years of birth and death are shown only to the tree's owner and admins. The Worker must not send them to viewers.
 - Never commit family data, photos, tokens or secrets to the repository.
 - The owner can download or delete their tree.
-- Only the owner can upload a file to replace everyone in the tree. A clear warning is shown and the owner types the tree name to confirm. The share link, admins and settings stay. The people limit applies.
-- Deleting a tree removes its people, share link, admins and daily counts. The owner types the tree name to confirm. A suspended tree can't be deleted.
+- Only the owner can upload a file to replace everyone in the tree. A clear warning is shown and the owner types the tree name to confirm. The share links, admins and settings stay. The people limit applies.
+- Deleting a tree removes its people, share links, waiting changes, admins and daily counts. The owner types the tree name to confirm. A suspended tree can't be deleted.
 
 ## Code
 

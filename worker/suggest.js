@@ -6,7 +6,7 @@ const WAITING = 50;   /* most unread suggestions one tree can hold */
 
 export async function suggest(env, req) {
   const b = await req.json().catch(() => null);
-  const t = await env.DB.prepare('SELECT t.id FROM links l JOIN trees t ON t.id = l.tree_id WHERE l.token = ? AND (l.exp IS NULL OR l.exp > ?) AND NOT EXISTS (SELECT 1 FROM suspended WHERE tree_id = t.id)')
+  const t = await env.DB.prepare('SELECT t.id FROM (SELECT tree_id, token, exp, 0 AS edit FROM links UNION ALL SELECT tree_id, token, exp, 1 FROM edit_links) l JOIN trees t ON t.id = l.tree_id WHERE l.token = ? AND (l.exp IS NULL OR l.exp > ?) AND NOT EXISTS (SELECT 1 FROM suspended WHERE tree_id = t.id)')
     .bind(String(b?.token || ''), Date.now()).first();
   if (!t) return reply(env, { error: 'This link no longer works. Ask the person who sent it for a new one.' }, 410);
   const name = String(b.name || '').trim().slice(0, 60), text = String(b.text || '').trim().slice(0, 1000);

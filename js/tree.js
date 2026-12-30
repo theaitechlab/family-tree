@@ -6,11 +6,12 @@ import { openEdit, openDelete } from './editform.js';
 import { openSettings } from './settings.js';
 import { openShare } from './share.js';
 import { openMenu, myId } from './menu.js';
+import { openPropose } from './propose.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
 const $ = id => document.getElementById(id);
 const say = t => { $('msg').textContent = t; };
-let tree, people = [], recent;
+let tree, people = [], recent, suggestRights;
 const wide = () => matchMedia('(min-width:900px)').matches;
 const treeHome = () => BY[tree.home] ? tree.home : rootId();
 const homeId = () => BY[myId(tree.id)] ? myId(tree.id) : treeHome();   /* "Find myself" wins on this device */
@@ -50,7 +51,11 @@ function route() {
   $('crumb').innerHTML = '<b></b>';
   $('crumb').firstChild.textContent = BY[id].name;
   $('detail').scrollTop = 0; scrollTo(0, 0);
-  if (key) $('detail').querySelector('.addrow').remove();
+  if (key) {
+    const row = $('detail').querySelector('.addrow');
+    if (suggestRights) row.innerHTML = '<button class="btn ghost" type="button" data-propose>Suggest a change</button>';
+    else row.remove();
+  }
   showShare(BY[id]);
   alignKids();
   const box = $('ftwrap'), me = box.querySelector('.me').getBoundingClientRect(), b = box.getBoundingClientRect();
@@ -77,6 +82,7 @@ async function load() {
     if (!tree) return location.replace('trees.html');
     people = data.people;
     recent = data.recent;
+    if (key) { shareKey = data.viewToken; suggestRights = data.canSuggest && { key, allowParents: data.allowParents, toast }; }
     const ready = tree && data.people.length;
     $('setup').hidden = !!ready;
     $('viewer').hidden = !ready;
@@ -110,6 +116,7 @@ $('file').onchange = async e => {
 };
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-share]:not([href])')) { openShare(); return; }
+  if (e.target.closest('[data-propose]')) { openPropose(BY[curId() || homeId()], suggestRights); return; }
   if (e.target.closest('[data-add-menu]')) { openAddMenu(BY[curId() || homeId()]); return; }
   if (e.target.closest('#amItems button')) $('addMenu').close();
   const add = e.target.closest('[data-add]');

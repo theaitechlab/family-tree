@@ -52,6 +52,7 @@ async function replacePeople(env, t, people, name) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM people WHERE tree_id = ?').bind(t.id),
     env.DB.prepare("INSERT INTO people (tree_id, id, data) SELECT ?, json_extract(value, '$.id'), value FROM json_each(?) WHERE EXISTS (SELECT 1 FROM trees WHERE id = ?)").bind(t.id, JSON.stringify(people), t.id),
+    env.DB.prepare('DELETE FROM changes WHERE tree_id = ?').bind(t.id),
     /* forget the home person if they are not in the file */
     env.DB.prepare('UPDATE trees SET home = NULL WHERE id = ? AND NOT EXISTS (SELECT 1 FROM people WHERE tree_id = trees.id AND id = trees.home)').bind(t.id)
   ]);
