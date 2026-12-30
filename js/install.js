@@ -2,7 +2,12 @@
 const at = path => new URL('../' + path, import.meta.url).href;
 const ua = navigator.userAgent;
 const apple = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-export const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+/* remember on this device that this link was saved, so the button also goes in the browser */
+const KEY = 'mft.app:' + location.pathname + location.search;
+const remember = on => { try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} };
+export const installed = () => { try { return standalone || !!localStorage.getItem(KEY); } catch (e) { return standalone; } };
+if (standalone) remember(true);
 let offer = null;   /* Chrome and Edge hand us their install box here */
 
 /* The saved app must reopen this same link: a tree opens only with its ?k= or ?t= part.
@@ -29,8 +34,10 @@ if (navigator.standalone === true && location.hash) {
 }
 
 const buttons = () => document.querySelectorAll('[data-install]');
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; });
-addEventListener('appinstalled', () => { offer = null; buttons().forEach(b => { b.hidden = true; }); });
+const showButtons = () => buttons().forEach(b => { b.hidden = installed(); });
+/* Chrome and Edge offer to install only when the app is not there, so this also covers a removed app */
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; remember(false); showButtons(); });
+addEventListener('appinstalled', () => { offer = null; remember(true); showButtons(); });
 
 function steps() {
   if (apple) return ['Tap the Share button (a square with an arrow pointing up). You may need to tap “⋯” first.',
@@ -63,4 +70,5 @@ export async function saveApp() {
   d.showModal();
 }
 
-buttons().forEach(b => { b.hidden = installed; b.onclick = saveApp; });
+buttons().forEach(b => { b.onclick = saveApp; });
+showButtons();

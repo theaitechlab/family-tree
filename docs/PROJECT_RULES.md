@@ -46,7 +46,7 @@ The Worker enforces all limits. The page only shows them.
 ## Save as an app
 
 - The saved app reopens the link it was saved from. It stops working if that link expires, is replaced or is turned off.
-- The button is hidden inside the saved app.
+- The button is hidden inside the saved app, and in Chrome and Edge once the app is saved.
 
 ## Suspended trees
 
