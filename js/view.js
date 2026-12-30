@@ -107,7 +107,7 @@ export function renderPerson(p){
     ${treeHTML(p,list(p.parents),list(p.spouses),rowSibs(p).sort(byBorn),[...ch,...birthKids(p.id).filter(c=>!ch.includes(c))])}
     ${head('About '+esc(p.name))}
     <div class="bio">${p.bio?`<p>${esc(p.bio)}</p>`:`<p class="none">No bio has been written for ${esc(p.name)} yet.</p>`}</div>
-    <div class="actions"><div class="editbar"><button class="btn primary" type="button" data-menu>Edit</button></div></div>
+    <div class="actions"><div class="sharebar" hidden><a class="btn wa" data-share target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4.1M8.7 13.4l6.6 4.1"/></svg>Share on WhatsApp</a></div><div class="editbar"><button class="btn primary" type="button" data-menu>Edit</button></div></div>
   </div></div>`;
 }
 export {rootId, gone, alignKids};

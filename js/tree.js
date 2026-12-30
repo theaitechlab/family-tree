@@ -14,6 +14,28 @@ const homeId = () => BY[tree.home] ? tree.home : rootId();
 const curId = () => { const m = location.hash.match(/^#\/p\/(.+)$/); return m && BY[m[1]] ? m[1] : null; };
 const toast = m => { $('toast').textContent = m; $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 3200); };
 
+/* WhatsApp opens with a short message and a link to this person. The link must work without signing in,
+   so it uses the tree's view link. No years or other details. */
+let shareKey = key;                              /* viewers already have it; the owner's is fetched */
+function showShare(p) {
+  const bar = $('detail').querySelector('.sharebar');
+  if (!bar) return;
+  bar.hidden = !shareKey && !tree.owner;
+  const url = `${location.origin}${location.pathname}?k=${shareKey}#/p/${encodeURIComponent(p.id)}`;
+  if (shareKey) bar.firstElementChild.href = 'https://wa.me/?text=' + encodeURIComponent(`${p.name} in ${tree.name}:\n${url}`);
+  else bar.firstElementChild.removeAttribute('href');
+}
+async function loadShareKey() {
+  if (key || !tree?.owner) return;
+  try {
+    const { link } = await api('/tree/share');
+    shareKey = link && (link.exp == null || link.exp > Date.now()) ? link.token : null;
+  } catch (x) { shareKey = null; }
+  const id = curId() || homeId();
+  if (BY[id]) showShare(BY[id]);
+}
+$('editor').addEventListener('close', loadShareKey);    /* the link may have changed in Settings */
+
 function route() {
   if (location.hash.length < 2) history.replaceState(null, '', '#/p/' + homeId());
   const id = curId() || (wide() ? homeId() : null);
@@ -25,7 +47,8 @@ function route() {
   $('crumb').innerHTML = '<b></b>';
   $('crumb').firstChild.textContent = BY[id].name;
   $('detail').scrollTop = 0; scrollTo(0, 0);
-  if (key) $('detail').querySelector('.actions').remove();
+  if (key) $('detail').querySelector('.editbar').remove();
+  showShare(BY[id]);
   alignKids();
   const box = $('ftwrap'), me = box.querySelector('.me').getBoundingClientRect(), b = box.getBoundingClientRect();
   box.scrollLeft += me.left + me.width / 2 - (b.left + b.width / 2);
@@ -38,8 +61,7 @@ function openEditMenu(p) {
   $('emItems').innerHTML = item('data-act="edit"', 'Edit details')
     + item('data-add="spouse"', p.spouses.length ? 'Add another spouse' : 'Add spouse')
     + item('data-add="child"', 'Add offspring')
-    + (tree.allowParents && p.parents.length < 2 ? item('data-add="parent"', 'Add parent') : '')
-    + (tree.owner && p.id !== tree.home ? item(`data-home="${p.id}"`, 'Make home person') : '');
+    + (tree.allowParents && p.parents.length < 2 ? item('data-add="parent"', 'Add parent') : '');
   $('editMenu').showModal();
 }
 $('emClose').onclick = () => $('editMenu').close();
@@ -62,6 +84,7 @@ async function load() {
     setPeople(data.people);
     $('title').textContent = document.title = tree.name;
     route();
+    loadShareKey();
   } catch (e) {
     if (e.status === 401) { session.set(''); location.replace('./'); }
     else if ($('viewer').hidden) say(e.message);
@@ -83,14 +106,9 @@ $('file').onchange = async e => {
   } catch (x) { say(x.message); }
 };
 document.addEventListener('click', async e => {
+  if (e.target.closest('[data-share]:not([href])')) { toast('First make a share link in Settings.'); return; }
   if (e.target.closest('[data-menu]')) { openEditMenu(BY[curId() || homeId()]); return; }
   if (e.target.closest('#emItems button')) $('editMenu').close();
-  const h = e.target.closest('[data-home]');
-  if (h) {
-    try { await api('/tree/home', { id: h.dataset.home }); tree.home = h.dataset.home; route(); toast('Home person saved.'); }
-    catch (x) { toast(x.message); }
-    return;
-  }
   const add = e.target.closest('[data-add]');
   if (add) { openAdd(add.dataset.add, BY[curId() || homeId()], async (id, name) => { await load(); toast(name + ' added.'); }); return; }
   const act = e.target.closest('[data-act]')?.dataset.act;

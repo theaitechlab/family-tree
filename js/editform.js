@@ -10,11 +10,11 @@ let busy = false;
 dlg.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
 
 /* one dialog shell for both. save() returns the message to show afterwards. */
-function open(title, body, button, save, done) {
+function open(title, body, button, save, done, first = '') {
   dlg.innerHTML = `<form novalidate>
     <div class="dhead"><h2 id="edTitle">${title}</h2><button class="dclose" type="button" data-close aria-label="Close">×</button></div>
     <div class="dbody">${body}<p class="err" id="eErr" role="alert"></p></div>
-    <div class="dfoot"><button class="btn ghost" type="button" data-close>Cancel</button>${button}</div></form>`;
+    <div class="dfoot">${first}<button class="btn ghost" type="button" data-close>Cancel</button>${button}</div></form>`;
   const form = dlg.querySelector('form');
   form.querySelectorAll('[data-close]').forEach(x => { x.onclick = () => { if (!busy) dlg.close(); }; });
   form.onsubmit = async e => {
@@ -41,8 +41,7 @@ export function openEdit(p, done, onDelete) {
     <div class="fld"><label for="eBorn">Year of birth (optional)</label><input id="eBorn" type="number" inputmode="numeric" value="${p.born ?? ''}"></div>
     <div class="fld"><span class="lbl">Living or passed away</span><div class="seg" role="radiogroup" aria-label="Living or passed away">${radio('st', 'live', 'Living', !p.deceased)}${radio('st', 'gone', 'Passed away', p.deceased)}</div></div>
     <div class="fld" id="eDiedWrap"${p.deceased ? '' : ' hidden'}><label for="eDied">Year of death (optional)</label><input id="eDied" type="number" inputmode="numeric" value="${p.died ?? ''}"></div>
-    <div class="fld"><label for="eBio">Bio (optional)</label><textarea id="eBio" maxlength="4000">${esc(p.bio)}</textarea></div>
-    <button class="btn danger" type="button" id="del">Delete</button>`;
+    <div class="fld"><label for="eBio">Bio (optional)</label><textarea id="eBio" maxlength="4000">${esc(p.bio)}</textarea></div>`;
   const form = open('Edit details', body, '<button class="btn primary" type="submit">Save</button>', async f => {
     const $ = s => f.querySelector(s), picked = n => $(`input[name=${n}]:checked`)?.value;
     if (!$('#eName').value.trim()) throw new Error('Enter a name.');
@@ -51,7 +50,7 @@ export function openEdit(p, done, onDelete) {
     await api('/tree/person/edit', { id: p.id, name: $('#eName').value, g: picked('g'), born: year($('#eBorn').value),
       deceased, died: deceased ? year($('#eDied').value) : null, bio: $('#eBio').value });
     return 'Changes saved.';
-  }, done);
+  }, done, '<button class="btn danger" type="button" id="del">Delete</button>');
   form.querySelector('#del').onclick = () => { if (!busy) { dlg.close(); onDelete(); } };
   form.onchange = () => { form.querySelector('#eDiedWrap').hidden = form.querySelector('input[name=st]:checked').value !== 'gone'; };
 }

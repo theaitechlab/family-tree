@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Person page works like the old site: one “Edit” button opens the sub-options. “Delete” is inside “Edit details”.
+- Person page works like the old site: one “Edit” button opens the sub-options. “Delete” sits beside “Cancel” and “Save” in “Edit details”.
+- “Share on WhatsApp” on each person’s page. It uses the tree’s share link.
+- Removed “Make home person” from the person page. The home person is chosen in Settings.
 
 - “Add son or daughter” is now “Add offspring”.
 - Removed “Link someone already in the tree”.
