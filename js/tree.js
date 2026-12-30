@@ -4,6 +4,7 @@ import { P, BY, setPeople, renderList, renderPerson, rootId, gone, alignKids } f
 import { openAdd } from './addform.js';
 import { openEdit, openDelete } from './editform.js';
 import { openSettings } from './settings.js';
+import { openShare } from './share.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
 const $ = id => document.getElementById(id);
@@ -106,7 +107,7 @@ $('file').onchange = async e => {
   } catch (x) { say(x.message); }
 };
 document.addEventListener('click', async e => {
-  if (e.target.closest('[data-share]:not([href])')) { toast('First make a share link in Settings.'); return; }
+  if (e.target.closest('[data-share]:not([href])')) { openShare(); return; }
   if (e.target.closest('[data-menu]')) { openEditMenu(BY[curId() || homeId()]); return; }
   if (e.target.closest('#emItems button')) $('editMenu').close();
   const add = e.target.closest('[data-add]');
