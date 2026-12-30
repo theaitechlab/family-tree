@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- With a suggest-changes link, “+ Family member” and “Edit details” replace “Suggest a change”. They work like the admin forms, without “Delete”, and everything waits for approval.
 - “Find myself” and “Recently added people” show each name on top, with relatives below.
 
 - The ⋮ menu is grouped under “Explore”, “From your family” and “Manage”. “Suggestions” is now “Messages” and “Review changes” is now “Changes to approve”.

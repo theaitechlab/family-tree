@@ -33,7 +33,9 @@ export async function propose(env, req) {
     if (b.relation === 'parent' && (!t.allow_parents || before.parents?.length >= 2)) return bad('A parent can’t be added to this person.');
     if (!data.name || !data.g) return bad('Enter a name and gender.');
     data.relation = b.relation;
-    if (b.relation === 'child' && before.spouses?.includes(b.other)) data.other = b.other;
+    if (b.relation === 'child' && [...(before.spouses || []), ...(before.ex || [])].includes(b.other)) data.other = b.other;
+    /* brothers and sisters the sender says share a second parent. The reviewer can change the ticks. */
+    if (b.relation === 'parent' && Array.isArray(b.share)) data.share = b.share.filter(i => typeof i === 'string').slice(0, 30);
   } else if (b.kind !== 'edit' || !Object.keys(data).length) return bad('Nothing was changed.');
 
   /* a daily cap for each device, so one person can't fill the list. Only a hash of the address is kept. */

@@ -7,7 +7,6 @@ import { openSettings } from './settings.js';
 import { openShare } from './share.js';
 import { openSend } from './send.js';
 import { openMenu, myId } from './menu.js';
-import { openPropose } from './propose.js';
 import { openRelation } from './relation.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
@@ -70,11 +69,7 @@ function route() {
   $('crumb').innerHTML = '<b></b>';
   $('crumb').firstChild.textContent = BY[id].name;
   $('detail').scrollTop = 0; scrollTo(0, 0);
-  if (key) {
-    const row = $('detail').querySelector('.addrow');
-    if (suggestRights) row.innerHTML = '<button class="btn ghost" type="button" data-propose>Suggest a change</button>';
-    else row.remove();
-  }
+  if (key && !suggestRights) $('detail').querySelector('.addrow').remove();   /* view-only link */
   showShare();
   alignKids();
   const box = $('ftwrap'), me = box.querySelector('.me').getBoundingClientRect(), b = box.getBoundingClientRect();
@@ -87,7 +82,7 @@ function openAddMenu(p) {
   $('amTitle').textContent = 'Add family member to ' + p.name;
   $('amItems').innerHTML = item('spouse', p.spouses.length ? 'Add another spouse' : 'Add spouse')
     + item('child', 'Add offspring')
-    + (tree.allowParents && p.parents.length < 2 ? item('parent', 'Add parent') : '');
+    + ((suggestRights || tree).allowParents && p.parents.length < 2 ? item('parent', 'Add parent') : '');
   $('addMenu').showModal();
 }
 $('amClose').onclick = () => $('addMenu').close();
@@ -135,19 +130,21 @@ $('file').onchange = async e => {
 };
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-share]')) { sendPerson(BY[curId() || homeId()]); return; }
-  if (e.target.closest('[data-propose]')) { openPropose(BY[curId() || homeId()], suggestRights); return; }
   if (e.target.closest('[data-add-menu]')) { openAddMenu(BY[curId() || homeId()]); return; }
   if (e.target.closest('#amItems button')) $('addMenu').close();
   const add = e.target.closest('[data-add]');
-  if (add) { openAdd(add.dataset.add, BY[curId() || homeId()], async (id, name) => { await load(); toast(name + ' added.'); }); return; }
+  if (add) { openAdd(add.dataset.add, BY[curId() || homeId()], async (id, name) => {
+    if (suggestRights) return toast(name + ' sent for approval.');
+    await load(); toast(name + ' added.');
+  }, suggestRights); return; }
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (act) {
     const p = BY[curId() || homeId()];
-    const after = async message => { await load(); toast(message); };
+    const after = async message => { if (!suggestRights) await load(); toast(message); };
     if (act === 'edit') openEdit(p, after, () => openDelete(p, async message => {
       history.replaceState(null, '', '#/');
       await after(message);
-    }));
+    }), suggestRights);
     return;
   }
   const t = e.target.closest('[data-id]');

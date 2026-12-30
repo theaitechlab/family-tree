@@ -18,6 +18,8 @@ The two tabs in the share box are built, not yet checked on the live site; they 
 
 “How are we related?” is built, not yet checked on the live site; it changes the page files only, not the Worker.
 
+The admin-style forms for suggest-changes links are built, not yet checked on the live site; the Worker must be deployed too. No new tables.
+
 ## Stages
 
 1. Plan and documents (done).

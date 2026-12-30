@@ -46,3 +46,9 @@ assert.equal(c.duplicate, true);
 assert.equal(await review(c.id, false), 200);
 assert.equal((await list()).length, 0);
 console.log('Review checks passed.');
+
+/* a second parent: the sender's ticked brothers and sisters are kept for the reviewer */
+await send('add', { name: 'Dad', g: 'm' }, 'parent');
+await propose(env, req({ token: 'e', by: 'S', person: 'k', kind: 'add', relation: 'parent', share: ['x', 5], data: { name: 'Mum', g: 'f' } }));
+assert.deepEqual((await list()).find(c => c.data.name === 'Mum').data.share, ['x']);
+console.log('Shared parent checks passed.');

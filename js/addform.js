@@ -1,6 +1,7 @@
 /* the form for adding a person */
 import { api } from './api.js';
 import { P, BY } from './view.js';
+import { yourName, sendChange } from './propose.js';
 
 const dlg = document.getElementById('editor');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,8 +11,9 @@ const seg = (name, legend, opts, on) => `<div class="fld"><span class="lbl">${le
 let busy = false;
 dlg.addEventListener('cancel', e => { if (busy) e.preventDefault(); });
 
-/* rel: self, spouse, child or parent. to: the person whose page is open. done: called after each save */
-export function openAdd(rel, to, done) {
+/* rel: self, spouse, child or parent. to: the person whose page is open. done: called after each save.
+   ask: set for people with a "suggest changes" link, whose additions wait for approval. */
+export function openAdd(rel, to, done, ask) {
   const title = { self: 'Add yourself', spouse: 'Add a spouse', child: 'Add offspring', parent: 'Add a parent' }[rel];
   const known = rel === 'parent' ? BY[to.parents[0]] : null;
   const partners = to ? [...to.spouses, ...(to.ex || [])].map(i => BY[i]).filter(Boolean) : [];
@@ -38,6 +40,7 @@ export function openAdd(rel, to, done) {
     <div class="dhead"><h2 id="edTitle">${title}</h2><button class="dclose" type="button" data-close aria-label="Close">×</button></div>
     <div class="dbody">
       ${to ? `<p class="linknote">For ${esc(to.name)}</p>` : ''}
+      ${ask ? yourName() : ''}
       <p class="linknote" id="aOk" role="status"></p>
       <div class="fld"><label for="aName">Full name</label><input id="aName" type="text" maxlength="120" autocomplete="off"></div>
       ${genderFixed ? `<p class="linknote">${g === 'm' ? 'Male' : 'Female'}</p>` : seg('g', rel === 'parent' ? 'Father or mother' : 'Gender', rel === 'parent' ? [['m', 'Father'], ['f', 'Mother']] : [['m', 'Male'], ['f', 'Female']])}
@@ -49,8 +52,8 @@ export function openAdd(rel, to, done) {
       <p class="err" id="aErr" role="alert"></p>
     </div>
     <div class="dfoot">
-      <button class="btn primary" type="submit" value="close">Save</button>
-      ${rel === 'child' ? '<button class="btn ghost" type="submit" value="again" style="order:-1">Save and add another</button>' : ''}
+      <button class="btn primary" type="submit" value="close">${ask ? 'Send for approval' : 'Save'}</button>
+      ${rel === 'child' ? `<button class="btn ghost" type="submit" value="again" style="order:-1">${ask ? 'Send and add another' : 'Save and add another'}</button>` : ''}
     </div></form>`;
 
   const form = dlg.querySelector('form'), $ = s => form.querySelector(s);
@@ -73,19 +76,23 @@ export function openAdd(rel, to, done) {
     form.querySelectorAll('.dfoot button').forEach(x => { x.disabled = true; });
     try {
       const gone = picked('st') === 'gone';
-      const res = await api('/tree/person', { relation: rel, to: to?.id, name, g: sex, born: year($('#aBorn').value),
-        deceased: gone, died: gone ? year($('#aDied').value) : null, bio: $('#aBio').value,
-        other: other && other.value !== 'none' ? other.value : null,
-        share: [...form.querySelectorAll('input[name=share]:checked')].map(x => x.value) });
+      const born = year($('#aBorn').value), died = gone ? year($('#aDied').value) : null, bio = $('#aBio').value;
+      const otherId = other && other.value !== 'none' ? other.value : null;
+      const share = [...form.querySelectorAll('input[name=share]:checked')].map(x => x.value);
+      let res;
+      if (ask) await sendChange(ask, form, { person: to.id, kind: 'add', relation: rel, other: otherId, share,
+        data: { name, g: sex, born, deceased: gone, died, bio } });
+      else res = await api('/tree/person', { relation: rel, to: to?.id, name, g: sex, born, deceased: gone, died, bio, other: otherId, share });
       if (!again) dlg.close();
-      await done(res.id, name);
+      await done(res?.id, name);
       if (again) {
         /* keep the other parent, clear the rest */
-        const keep = other?.value;
+        const keep = other?.value, by = $('#pBy')?.value;
         form.reset();
+        if (ask) $('#pBy').value = by;
         if (other) other.value = keep;
         $('#aDiedWrap').hidden = true;
-        $('#aOk').textContent = name + ' added. Enter the next one.';
+        $('#aOk').textContent = name + (ask ? ' sent for approval.' : ' added.') + ' Enter the next one.';
         $('.dbody').scrollTop = 0;
         $('#aName').focus();
       }

@@ -17,7 +17,7 @@ function card(c) {
     <p><b>${edit ? 'Correct details' : ADD[c.data.relation]}</b>: ${esc(c.about)}<br><small>From ${esc(c.by)}, ${new Date(c.created).toLocaleDateString()}${c.other ? '. Other parent: ' + esc(c.other) : ''}</small></p>
     <table style="width:100%;border-collapse:collapse">${edit ? `<tr><td></td><th ${cell}>Now</th><th ${cell}>Suggested</th></tr>` : ''}${rows}</table>
     ${warn ? `<p class="note" style="margin:8px 0">${warn}</p>` : ''}
-    ${c.siblings.length ? `<p>Who else has this parent?<br>${c.siblings.map(s => `<label><input type="checkbox" value="${esc(s.id)}"> ${esc(s.name)}</label>`).join('<br>')}</p>` : ''}
+    ${c.siblings.length ? `<p>Who else has this parent?<br>${c.siblings.map(s => `<label><input type="checkbox" value="${esc(s.id)}"${c.data.share?.includes(s.id) ? ' checked' : ''}> ${esc(s.name)}</label>`).join('<br>')}</p>` : ''}
     <p class="err" role="alert"></p>
     <p>${c.now ? '<button class="btn primary" type="button" data-ok="1">Approve</button> ' : ''}<button class="btn ghost" type="button" data-ok="">Reject</button></p></div>`;
 }

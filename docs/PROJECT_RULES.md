@@ -82,6 +82,7 @@ The Worker enforces all limits. The page only shows them.
 ## Suggested changes
 
 - Only with a suggest-changes link. The sender enters their name.
+- The same “+ Family member” and “Edit details” forms as admins, with “Send for approval”.
 - Additions and edits only. No deleting or relinking.
 - Nothing in the tree changes until the owner or an admin approves it. They see old and new values side by side, then approve or reject.
 - At most 50 wait per tree, and 10 a day from one device.

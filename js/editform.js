@@ -1,6 +1,7 @@
 /* edit and delete people in the tree */
 import { api } from './api.js';
 import { P, BY, listRel } from './view.js';
+import { yourName, sendChange } from './propose.js';
 
 const dlg = document.getElementById('editor');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,23 +36,35 @@ function open(title, body, button, save, done, first = '') {
   return form;
 }
 
-export function openEdit(p, done, onDelete) {
-  const body = `<div class="fld"><label for="eName">Full name</label><input id="eName" type="text" maxlength="120" autocomplete="off" value="${esc(p.name)}"></div>
+/* ask: set for people with a "suggest changes" link. They can't delete, and don't see years. */
+export function openEdit(p, done, onDelete, ask) {
+  const hint = ask ? ' placeholder="Leave empty to keep it as it is"' : '';
+  const body = `${ask ? yourName() : ''}<div class="fld"><label for="eName">Full name</label><input id="eName" type="text" maxlength="120" autocomplete="off" value="${esc(p.name)}"></div>
     <div class="fld"><span class="lbl">Gender</span><div class="seg" role="radiogroup" aria-label="Gender">${radio('g', 'm', 'Male', p.g === 'm')}${radio('g', 'f', 'Female', p.g === 'f')}</div></div>
-    <div class="fld"><label for="eBorn">Year of birth (optional)</label><input id="eBorn" type="number" inputmode="numeric" value="${p.born ?? ''}"></div>
+    <div class="fld"><label for="eBorn">Year of birth (optional)</label><input id="eBorn" type="number" inputmode="numeric" value="${p.born ?? ''}"${hint}></div>
     <div class="fld"><span class="lbl">Living or passed away</span><div class="seg" role="radiogroup" aria-label="Living or passed away">${radio('st', 'live', 'Living', !p.deceased)}${radio('st', 'gone', 'Passed away', p.deceased)}</div></div>
-    <div class="fld" id="eDiedWrap"${p.deceased ? '' : ' hidden'}><label for="eDied">Year of death (optional)</label><input id="eDied" type="number" inputmode="numeric" value="${p.died ?? ''}"></div>
+    <div class="fld" id="eDiedWrap"${p.deceased ? '' : ' hidden'}><label for="eDied">Year of death (optional)</label><input id="eDied" type="number" inputmode="numeric" value="${p.died ?? ''}"${hint}></div>
     <div class="fld"><label for="eBio">Bio (optional)</label><textarea id="eBio" maxlength="4000">${esc(p.bio)}</textarea></div>`;
-  const form = open('Edit details', body, '<button class="btn primary" type="submit">Save</button>', async f => {
+  const form = open('Edit details', body, `<button class="btn primary" type="submit">${ask ? 'Send for approval' : 'Save'}</button>`, async f => {
     const $ = s => f.querySelector(s), picked = n => $(`input[name=${n}]:checked`)?.value;
     if (!$('#eName').value.trim()) throw new Error('Enter a name.');
     if ($('#eBorn').validity.badInput || $('#eDied').validity.badInput) throw new Error('Enter the year as four digits, or leave it empty.');
     const deceased = picked('st') === 'gone';
+    if (ask) {
+      /* send only what was changed, so nothing else is overwritten */
+      const now = { name: $('#eName').value.trim(), g: picked('g'), deceased, bio: $('#eBio').value };
+      const was = { name: p.name, g: p.g, deceased: !!p.deceased, bio: p.bio || '' };
+      const data = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== was[k]));
+      if ($('#eBorn').value) data.born = year($('#eBorn').value);
+      if (deceased && $('#eDied').value) data.died = year($('#eDied').value);
+      await sendChange(ask, f, { person: p.id, kind: 'edit', data });
+      return 'Sent for approval.';
+    }
     await api('/tree/person/edit', { id: p.id, name: $('#eName').value, g: picked('g'), born: year($('#eBorn').value),
       deceased, died: deceased ? year($('#eDied').value) : null, bio: $('#eBio').value });
     return 'Changes saved.';
-  }, done, '<button class="btn danger" type="button" id="del">Delete</button>');
-  form.querySelector('#del').onclick = () => { if (!busy) { dlg.close(); onDelete(); } };
+  }, done, ask ? '' : '<button class="btn danger" type="button" id="del">Delete</button>');
+  if (!ask) form.querySelector('#del').onclick = () => { if (!busy) { dlg.close(); onDelete(); } };
   form.onchange = () => { form.querySelector('#eDiedWrap').hidden = form.querySelector('input[name=st]:checked').value !== 'gone'; };
 }
 
