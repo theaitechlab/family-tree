@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Suggest changes: “Your name” is no longer in the form. It is asked at the first send, saved on the device, and shown as “Sending as …” with “Change”.
 - “Changes to approve”: labels such as “Bio” no longer break in the middle of the word.
 - Cousins of different generations are now named in full, such as “the first cousin of Y’s father, Z”, in place of “one generation apart”.
 - “How are we related?” numbers each person in the chain by generation. The number goes up towards parents and down towards children.

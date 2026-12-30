@@ -1,7 +1,7 @@
 /* the form for adding a person */
 import { api } from './api.js';
 import { P, BY } from './view.js';
-import { yourName, sendChange } from './propose.js';
+import { approvalNote, senderLine, bindSender, sendChange } from './propose.js';
 
 const dlg = document.getElementById('editor');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -40,7 +40,7 @@ export function openAdd(rel, to, done, ask) {
     <div class="dhead"><h2 id="edTitle">${title}</h2><button class="dclose" type="button" data-close aria-label="Close">×</button></div>
     <div class="dbody">
       ${to ? `<p class="linknote">For ${esc(to.name)}</p>` : ''}
-      ${ask ? yourName() : ''}
+      ${ask ? approvalNote() : ''}
       <p class="linknote" id="aOk" role="status"></p>
       <div class="fld"><label for="aName">Full name</label><input id="aName" type="text" maxlength="120" autocomplete="off"></div>
       ${genderFixed ? `<p class="linknote">${g === 'm' ? 'Male' : 'Female'}</p>` : seg('g', rel === 'parent' ? 'Father or mother' : 'Gender', rel === 'parent' ? [['m', 'Father'], ['f', 'Mother']] : [['m', 'Male'], ['f', 'Female']])}
@@ -51,6 +51,7 @@ export function openAdd(rel, to, done, ask) {
       <div class="fld"><label for="aBio">Bio (optional)</label><textarea id="aBio" maxlength="4000"></textarea></div>
       <p class="err" id="aErr" role="alert"></p>
     </div>
+    ${ask ? senderLine() : ''}
     <div class="dfoot">
       <button class="btn primary" type="submit" value="close">${ask ? 'Send for approval' : 'Save'}</button>
       ${rel === 'child' ? `<button class="btn ghost" type="submit" value="again" style="order:-1">${ask ? 'Send and add another' : 'Save and add another'}</button>` : ''}
@@ -87,9 +88,8 @@ export function openAdd(rel, to, done, ask) {
       await done(res?.id, name);
       if (again) {
         /* keep the other parent, clear the rest */
-        const keep = other?.value, by = $('#pBy')?.value;
+        const keep = other?.value;
         form.reset();
-        if (ask) $('#pBy').value = by;
         if (other) other.value = keep;
         $('#aDiedWrap').hidden = true;
         $('#aOk').textContent = name + (ask ? ' sent for approval.' : ' added.') + ' Enter the next one.';
@@ -102,6 +102,7 @@ export function openAdd(rel, to, done, ask) {
       form.querySelectorAll('.dfoot button').forEach(x => { x.disabled = false; });
     }
   };
+  if (ask) bindSender(form);
   dlg.showModal();
   $('#aName').focus();
 }
