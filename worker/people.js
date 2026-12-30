@@ -1,4 +1,4 @@
-/* import people from a data file into an empty tree */
+/* import people from a data file into an empty tree, or replace everyone in a tree with the file. Owner only. */
 import { reply } from './http.js';
 import { peopleLimit } from './limits.js';
 import { ownTree } from './trees.js';
@@ -38,7 +38,22 @@ export async function importPeople(env, req, user) {
   if (!people) return reply(env, { error: 'This file is not a valid family tree file.' }, 400);
   const max = await peopleLimit(env, t);
   if (people.length > max) return reply(env, { error: `The file has ${people.length} people. The limit for this tree is ${max}. The tree owner can ask for a higher limit with “Contact us” on the “My trees” page.` }, 409);
+  if (body.replace === true) return replacePeople(env, t, people, body.name);
   const r = await env.DB.prepare("INSERT INTO people (tree_id, id, data) SELECT ?, json_extract(value, '$.id'), value FROM json_each(?) WHERE NOT EXISTS (SELECT 1 FROM people WHERE tree_id = ?) AND EXISTS (SELECT 1 FROM trees WHERE id = ?)")
     .bind(t.id, JSON.stringify(people), t.id, t.id).run();
   return r.meta.changes ? reply(env, { ok: true }) : reply(env, { error: 'This tree already has people.' }, 409);
+}
+
+/* the owner types the tree's name to confirm. The file has already been checked. */
+async function replacePeople(env, t, people, name) {
+  const tidy = v => String(v ?? '').trim().replace(/\s+/g, ' ');
+  if (tidy(name) !== tidy(t.name)) return reply(env, { error: 'The name does not match. Nothing was changed.' }, 400);
+  /* a batch is one transaction: the old people stay unless all the new ones are saved */
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM people WHERE tree_id = ?').bind(t.id),
+    env.DB.prepare("INSERT INTO people (tree_id, id, data) SELECT ?, json_extract(value, '$.id'), value FROM json_each(?) WHERE EXISTS (SELECT 1 FROM trees WHERE id = ?)").bind(t.id, JSON.stringify(people), t.id),
+    /* forget the home person if they are not in the file */
+    env.DB.prepare('UPDATE trees SET home = NULL WHERE id = ? AND NOT EXISTS (SELECT 1 FROM people WHERE tree_id = trees.id AND id = trees.home)').bind(t.id)
+  ]);
+  return reply(env, { ok: true });
 }

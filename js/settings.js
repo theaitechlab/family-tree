@@ -1,4 +1,4 @@
-/* the "Settings" box: name, home person, parents, share link, admins, download and delete. Owner only. */
+/* the "Settings" box: name, home person, parents, share link, admins, download, upload and delete. Owner only. */
 import { api } from './api.js';
 import { BY, renderList } from './view.js';
 import { openShare } from './share.js';
@@ -40,7 +40,17 @@ export function openSettings({ tree, people, home }, saved) {
         <button class="btn ghost wide" type="button" data-set="admins" style="margin-top:8px">Admins</button></div>
       <div class="fld"><span class="lbl">Your data</span>
         <button class="btn ghost wide" type="button" data-set="download">Download tree</button>
-        <small>The file includes years and bios. Keep it private.</small></div>
+        <small>The file includes years and bios. Keep it private.</small>
+        ${people.length ? '<button class="btn ghost wide" type="button" data-set="askUpload" style="margin-top:8px">Upload tree</button>' : ''}</div>
+      <div class="fld" id="sUpload" hidden>
+        <div class="note" style="margin:0 0 12px"><b>Warning: this replaces your whole tree.</b> Everyone now in the tree is removed and the people in the file take their place. Changes made after the file was saved are lost. This can’t be undone. Photos are not uploaded.</div>
+        <button class="btn ghost wide" type="button" data-set="download">Download the current tree first</button>
+        <label for="sUpName" style="margin-top:12px">To confirm, type the tree name: ${esc(tree.name)}</label>
+        <input id="sUpName" type="text" autocomplete="off">
+        <input id="sFile" type="file" accept=".json,application/json" hidden>
+        <button class="btn danger wide" type="button" data-set="upload" style="margin-top:8px">Choose file and replace tree</button>
+        <p class="err" id="sUpErr" role="alert"></p>
+      </div>
       <div class="fld"><button class="btn danger wide" type="button" data-set="ask">Delete tree</button></div>
       <div class="fld" id="sDelete" hidden>
         <p>This deletes the tree, everyone in it, its share link and its admins. It can’t be undone. Download the tree first if you may need it.</p>
@@ -94,11 +104,35 @@ export function openSettings({ tree, people, home }, saved) {
     share: () => { if (!busy) openShare(); },
     admins: () => { if (!busy) openAdmins(); },
     download: () => run($('#sErr'), download),
+    askUpload: () => { $('#sUpload').hidden = false; $('#sUpName').focus(); $('#sUpload').scrollIntoView({ block: 'nearest' }); },
+    upload: () => {
+      const tidy = v => v.trim().replace(/\s+/g, ' ');
+      $('#sUpErr').textContent = tidy($('#sUpName').value) === tidy(tree.name) ? '' : 'Type the tree name first.';
+      if (!$('#sUpErr').textContent) $('#sFile').click();
+    },
     ask: () => { $('#sDelete').hidden = false; $('#sConfirm').focus(); $('#sDelete').scrollIntoView({ block: 'nearest' }); },
     delete: () => run($('#sDelErr'), async () => {
       await api('/tree/delete', { name: $('#sConfirm').value });
       location.replace('trees.html');
     })
+  };
+  $('#sFile').onchange = e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    run($('#sUpErr'), async () => {
+      let list;
+      try { const j = JSON.parse(await file.text()); list = j.people || j; }
+      catch (x) { throw new Error('This file could not be read.'); }
+      if (!Array.isArray(list) || !list.length) throw new Error('This file is not a valid family tree file.');
+      /* a last check, with both numbers, so a wrong file is noticed */
+      const count = n => n + (n === 1 ? ' person' : ' people');
+      if (!confirm(`Replace the tree?\n\nNow: ${count(people.length)}.\nIn “${file.name}”: ${count(list.length)}.\n\nThis can’t be undone.`)) return;
+      await api('/tree/import', { people: list, replace: true, name: $('#sUpName').value });
+      dlg.close();
+      history.replaceState(null, '', location.pathname + location.search);   /* open on the home person */
+      await saved('Tree replaced.');
+    });
   };
   dlg.querySelectorAll('[data-set]').forEach(x => { x.onclick = () => actions[x.dataset.set](); });
   dlg.showModal();

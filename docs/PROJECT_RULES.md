@@ -30,7 +30,7 @@ The Worker enforces all limits. The page only shows them.
 
 ## Settings
 
-- Tree owner: a "Settings" button with tree name, home person, "Allow adding parents" (on by default), share link, admins and delete tree.
+- Tree owner: a "Settings" button with tree name, home person, "Allow adding parents" (on by default), share link, admins, download tree, upload tree and delete tree.
 - Website owner: a separate page for limits and suspending trees.
 - To raise a limit, a tree owner uses "Contact us". Do not publish a personal phone number.
 
@@ -72,6 +72,7 @@ The Worker enforces all limits. The page only shows them.
 - Years of birth and death are shown only to the tree's owner and admins. The Worker must not send them to viewers.
 - Never commit family data, photos, tokens or secrets to the repository.
 - The owner can download or delete their tree.
+- Only the owner can upload a file to replace everyone in the tree. A clear warning is shown and the owner types the tree name to confirm. The share link, admins and settings stay. The people limit applies.
 - Deleting a tree removes its people, share link, admins and daily counts. The owner types the tree name to confirm. A suspended tree can't be deleted.
 
 ## Code
