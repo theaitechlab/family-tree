@@ -85,6 +85,17 @@ const stepWord = (from, to) => {
   const p = BY[to];
   return BY[from].parents.includes(to) ? sexed(p, 'Father', 'Mother') : BY[from].spouses.includes(to) ? sexed(p, 'Husband', 'Wife') : sexed(p, 'Son', 'Daughter');
 };
+/* a number for each person in the chain: one more for each step up, one less for each step down,
+   the same for a husband or wife. The lowest generation in the chain is 1. */
+export function steps(path) {
+  let n = 0;
+  const all = path.map((id, i) => {
+    if (i) { const from = BY[path[i - 1]]; n += from.parents.includes(id) ? 1 : from.spouses.includes(id) ? 0 : -1; }
+    return n;
+  });
+  const low = Math.min(...all);
+  return all.map(x => x - low + 1);
+}
 /* tells apart two people with the same name */
 const hint = p => {
   const f = BY[p.parents[0]], s = BY[p.spouses[0]];
@@ -102,8 +113,8 @@ export function openRelation(a, b, share) {
     const out = $('#relOut'), [x, y] = pick;
     if (!BY[x] || !BY[y]) { out.innerHTML = ''; return; }
     if (x === y) { out.innerHTML = '<p class="linknote">Pick two different people.</p>'; return; }
-    const r = relation(x, y);
-    out.innerHTML = `<p class="rel-ans">${esc(r.text)}</p><ol class="rel-path">${r.path.map((id, i) => `<li><span>${i ? stepWord(r.path[i - 1], id) : 'Start'}</span><button type="button" data-go="${esc(id)}">${esc(BY[id].name)}</button></li>`).join('')}</ol>
+    const r = relation(x, y), num = steps(r.path);
+    out.innerHTML = `<p class="rel-ans">${esc(r.text)}</p><ol class="rel-path">${r.path.map((id, i) => `<li><span>${i ? stepWord(r.path[i - 1], id) : 'Start'}</span><button type="button" data-go="${esc(id)}">${num[i]}. ${esc(BY[id].name)}</button></li>`).join('')}</ol>
       ${share ? '<button class="btn wa wide" type="button" id="relShare">Share</button>' : ''}`;
     if (share) $('#relShare').onclick = () => share(r.text, x, y);
   };

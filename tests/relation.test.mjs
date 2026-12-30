@@ -1,7 +1,7 @@
 /* run: node tests/relation.test.mjs */
 import assert from 'node:assert/strict';
 import { setPeople } from '../js/view.js';
-import { relation } from '../js/relation.js';
+import { relation, steps } from '../js/relation.js';
 
 const p = (id, g, parents = [], spouses = []) => ({ id, name: id, g, parents, spouses });
 setPeople([
@@ -23,4 +23,9 @@ is('kidhd', 'kidhd is me’s daughter’s husband’s father.');
 is('aunt', 'aunt is the wife of me’s uncle, unc.');
 is('alone', 'No connection is recorded between me and alone.');
 assert.deepEqual(relation('me', 'cuz').path, ['me', 'dad', 'gpa', 'unc', 'cuz']);
+const nums = (a, b) => steps(relation(a, b).path);
+assert.deepEqual(nums('me', 'cuz'), [1, 2, 3, 2, 1]);   /* up, then down */
+assert.deepEqual(nums('me', 'unc'), [1, 2, 3, 2]);
+assert.deepEqual(nums('gpa', 'me'), [3, 2, 1]);         /* only down */
+assert.deepEqual(nums('me', 'wife'), [1, 1]);
 console.log('Relation checks passed.');
