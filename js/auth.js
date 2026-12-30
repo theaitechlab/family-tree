@@ -28,7 +28,7 @@ const loadGoogle = () => loaded || (loaded = new Promise((ok, no) => {
 async function showButton() {
   try { await loadGoogle(); } catch (e) { return say('Could not reach Google. Check your connection and reload.'); }
   google.accounts.id.initialize({ client_id: CLIENT_ID, callback: signedIn });
-  google.accounts.id.renderButton($('gBtn'), { theme: 'outline', size: 'large', width: 260 });
+  google.accounts.id.renderButton($('gBtn'), { theme: 'outline', size: 'medium', width: 260 });
 }
 
 async function signedIn(res) {

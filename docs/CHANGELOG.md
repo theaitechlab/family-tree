@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The home page heading is now “Family Tree”. The Google button is centred and shows “Sign in with Google”.
 - The share box has two tabs, “View only” and “Suggest changes”, each with a line saying who it is for. A link that never expires now shows “Never expires”, so extending it does not shorten it.
 - “Save as an app” in the ⋮ menu and on the home page and “My trees”. It adds the tree to the phone or desktop. iPhone, iPad and Safari show the steps.
 - “Copy link” is now the last option in “Share”.
