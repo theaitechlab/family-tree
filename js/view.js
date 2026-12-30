@@ -105,7 +105,7 @@ export function renderPerson(p){
   return `<div class="hero">${avatar(p)}<h2>${esc(p.name)}</h2>${adminYears(p)?`<p class="yrs">${adminYears(p)}</p>`:''}</div>
   <div class="sheet"><div class="inner">
     ${treeHTML(p,list(p.parents),list(p.spouses),rowSibs(p).sort(byBorn),[...ch,...birthKids(p.id).filter(c=>!ch.includes(c))])}
-    <div class="addrow"><button class="btn primary" type="button" data-add-menu>Add family member</button><button class="btn primary" type="button" data-act="edit">Edit details</button></div>
+    <div class="addrow"><button class="btn ghost" type="button" data-add-menu aria-label="Add family member">+ Family member</button><button class="btn ghost" type="button" data-act="edit">Edit details</button></div>
     ${head('About '+esc(p.name))}
     <div class="bio">${p.bio?`<p>${esc(p.bio)}</p>`:`<p class="none">No bio has been written for ${esc(p.name)} yet.</p>`}</div>
     <div class="actions"><div class="sharebar" hidden><a class="btn wa" data-share target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.6l6.6-4.1M8.7 13.4l6.6 4.1"/></svg>Share on WhatsApp</a></div></div>
