@@ -1,4 +1,4 @@
-# Project rules: Chinar Family Tree
+# Project rules: Family Tree
 
 These rules apply to every change. Add each new rule once, here.
 

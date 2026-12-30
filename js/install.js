@@ -18,7 +18,7 @@ if ('onbeforeinstallprompt' in window) {
   const link = document.createElement('link');
   link.rel = 'manifest';
   link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
-    id: start, start_url: start, scope: at(''), name: 'Chinar Family Tree', short_name: 'Family Tree',
+    id: start, start_url: start, scope: at(''), name: 'Family Tree', short_name: 'Family Tree',
     display: 'standalone', background_color: '#F8EFE8', theme_color: '#A53410',
     icons: [icon(192, 'any'), icon(512, 'any'), icon(512, 'maskable')]
   }));

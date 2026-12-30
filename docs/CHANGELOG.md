@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- “Chinar Family Tree” is now “Family Tree”. The website owner page heading and tab title are now “Chinar Family Tree site owner”.
 - With a suggest-changes link, “+ Family member” and “Edit details” replace “Suggest a change”. They work like the admin forms, without “Delete”, and everything waits for approval.
 - “Find myself” and “Recently added people” show each name on top, with relatives below.
 
