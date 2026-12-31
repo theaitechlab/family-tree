@@ -93,7 +93,7 @@ export function openMenu(c) {
     ['Explore', [['me', 'Find myself'], ['rel', 'How are we related?'], ['recent', 'Recently added people']]],
     ['From your family', [!c.key && ['inbox', 'Messages'], !c.key && ['review', 'Changes to approve']]],
     ['Manage', [!c.key && ['trees', 'My trees'], c.settings && ['settings', 'Settings']]],
-    ['', [c.key && ['suggest', 'Make a suggestion'], !installed() && ['app', 'Save as an app'], c.key ? ['in', 'Sign in'] : ['out', 'Sign out']]]
+    ['', [c.key && ['suggest', 'Make a suggestion'], !installed() && ['app', 'Save as an app'], !c.key ? ['out', 'Sign out'] : session.get() ? ['trees', 'My trees'] : ['in', 'Sign in']]]
   ];
   $id('menuItems').innerHTML = groups.map(([title, items]) => {
     const buttons = items.filter(Boolean).map(([a, l]) => `<button class="btn ghost${hasAlert(a) ? ' has-pending' : ''}" type="button" data-menu-item="${a}"${hasAlert(a) ? ` aria-label="${l}, new"` : ''}>${l}</button>`).join('');
@@ -103,7 +103,7 @@ export function openMenu(c) {
     const a = e.target.dataset.menuItem;
     if (!a) return;
     menu.close();
-    ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: () => location.assign('./'), out: signOut })[a](c);
+    ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: c.signIn, out: signOut })[a](c);
   };
   $id('menuClose').onclick = () => menu.close();
   menu.showModal();

@@ -41,7 +41,11 @@ The Worker enforces all limits. The page only shows them.
 
 ## Main menu
 
-- The last item in the ⋮ menu is “Sign in” for viewers and suggesters, and “Sign out” for the owner and admins.
+- The last item in the ⋮ menu is “Sign in” for viewers and suggesters, and “Sign out” for the owner and admins. A viewer or suggester who is already signed in sees “My trees” instead.
+- After “Sign in” on a shared tree, the person returns to that tree. Its owner and admins get their usual rights.
+- “My trees” shows two choices, “Create your own tree” and “Open a shared tree”, each with a short explanation. A text box appears only after a choice is tapped. The first is hidden at the tree limit, which counts own trees only.
+- A shared link is saved to the account when it is opened or pasted, and can be removed. The Worker checks it every time.
+- The home page opens the main tree if one is set, otherwise the tree used last, otherwise “My trees”.
 
 ## Save as an app
 

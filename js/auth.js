@@ -1,6 +1,7 @@
 /* sign-in and sign-out on the welcome page */
 import { api, session } from './api.js';
 import { CLIENT_ID } from './config.js';
+import { afterSignIn, homePage } from './shared.js';
 
 const $ = id => document.getElementById(id);
 const say = text => { $('msg').textContent = text; };
@@ -36,7 +37,7 @@ async function signedIn(res) {
   try {
     const data = await api('/auth/google', { credential: res.credential });
     session.set(data.session);
-    location.assign(data.user.role === 'owner' ? 'owner.html' : 'trees.html');
+    location.assign(data.user.role === 'owner' ? 'owner.html' : await afterSignIn());
   } catch (e) { say(e.message); }
 }
 
@@ -49,7 +50,12 @@ $('signOut').onclick = async () => {
 
 async function start() {
   if (!session.get()) return show(null);
-  try { show((await api('/me')).user); }
+  try {
+    const { user } = await api('/me');
+    /* signed in: go to the home tree, unless "Account and sign out" was tapped */
+    if (user.role !== 'owner' && location.hash !== '#account') return location.replace(await homePage());
+    show(user);
+  }
   catch (e) {
     if (e.status === 401) { session.set(''); show(null); }
     else say(e.message);

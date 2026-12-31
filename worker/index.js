@@ -8,13 +8,15 @@ import { suggest, getSuggestions, removeSuggestion } from './suggest.js';
 import { propose } from './changes.js';
 import { getChanges, reviewChange } from './review.js';
 import { setSettings, deleteTree } from './settings.js';
+import { getMine, addShared, removeShared, setLast, setMain } from './mine.js';
 import { daily } from './daily.js';
 import { getOwner, setLimits, setOwnerTree } from './owner.js';
 import { importPeople } from './people.js';
 import { addPerson } from './add.js';
 import { editPerson, deletePerson, linkPeople } from './edit.js';
 
-const TREE = { 'GET /trees': listTrees, 'GET /tree': getTree, 'POST /tree': createTree, 'POST /tree/home': setHome, 'POST /tree/settings': setSettings, 'POST /tree/delete': deleteTree, 'POST /tree/import': importPeople, 'POST /tree/person': daily('add', 'adds_per_day', 'additions', addPerson),
+const TREE = { 'GET /mine': getMine, 'POST /mine/shared': addShared, 'POST /mine/remove': removeShared, 'POST /mine/last': setLast, 'POST /mine/main': setMain,
+  'GET /trees': listTrees, 'GET /tree': getTree, 'POST /tree': createTree, 'POST /tree/home': setHome, 'POST /tree/settings': setSettings, 'POST /tree/delete': deleteTree, 'POST /tree/import': importPeople, 'POST /tree/person': daily('add', 'adds_per_day', 'additions', addPerson),
   'POST /tree/person/edit': editPerson, 'POST /tree/person/delete': daily('delete', 'deletes_per_day', 'deletions', deletePerson), 'POST /tree/link': linkPeople,
   'GET /tree/share': getShare, 'POST /tree/share': setShare,
   'GET /tree/admins': getAdmins, 'POST /tree/admins': setAdmin,

@@ -9,6 +9,7 @@ import { openSend } from './send.js';
 import { openMenu, myId } from './menu.js';
 import { checkAlerts } from './alerts.js';
 import { openRelation } from './relation.js';
+import { keepForLater, opened, comeBack, clearComeBack } from './shared.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
 const $ = id => document.getElementById(id);
@@ -89,14 +90,17 @@ function openAddMenu(p) {
 $('amClose').onclick = () => $('addMenu').close();
 
 async function load() {
+  clearComeBack();   /* sign-in was started and then left */
   if (!key && !session.get()) return location.replace('./');
-  if (key) for (const el of document.querySelectorAll('a[href="trees.html"]')) el.hidden = true;
+  if (key && !session.get()) for (const el of document.querySelectorAll('a[href="trees.html"]')) el.hidden = true;
   try {
     const data = key ? await api('/view', { token: key }) : await api('/tree');
     tree = data.tree;
     if (!tree) return location.replace('trees.html');
     people = data.people;
     recent = data.recent;
+    if (session.get()) opened(tree.id, key);
+    else if (key) keepForLater(key);
     if (key) { shareKey = data.viewToken; suggestRights = data.canSuggest && { key, allowParents: data.allowParents, toast }; }
     const ready = tree && data.people.length;
     $('setup').hidden = !!ready;
@@ -158,7 +162,7 @@ const settings = () => openSettings({ tree, people, home: people.length ? treeHo
 $('setSetup').onclick = settings;
 $('back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
 $('home').onclick = () => { location.hash = '#/p/' + homeId(); };
-$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, reload: load, related: () => related(), settings: tree.owner && !key ? settings : null });
+$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, reload: load, related: () => related(), signIn: () => { comeBack(tree.id, key, location.hash); location.assign('./'); }, settings: tree.owner && !key ? settings : null });
 $('listBtn').onclick = () => { location.hash = '#/'; setTimeout(() => $('q').focus(), 60); };
 $('q').oninput = () => { $('list').innerHTML = renderList(curId(), $('q').value); };
 addEventListener('hashchange', route);

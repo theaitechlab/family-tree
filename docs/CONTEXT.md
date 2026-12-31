@@ -20,6 +20,8 @@ The two tabs in the share box are built, not yet checked on the live site; they 
 
 The admin-style forms for suggest-changes links are built, not yet checked on the live site; the Worker must be deployed too. No new tables.
 
+Shared trees on the account, the two first choices and the main tree are built, not yet checked on the live site. Before deploying, run the `shared` and `prefs` lines of `worker/schema.sql` in D1.
+
 ## Stages
 
 1. Plan and documents (done).

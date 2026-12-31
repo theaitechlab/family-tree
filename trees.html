@@ -13,9 +13,13 @@
 <link rel="stylesheet" href="css/welcome.css">
 <style>
 ul{list-style:none;padding:0}
-li{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.14);text-align:left}
+li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.14);text-align:left}
 li a{flex:none;background:#fff;color:#A53410;border-radius:99px;padding:10px 24px;font-weight:600;text-decoration:none}
 li small{display:block}
+li span{flex:1 1 100%}
+.hero .choice{display:block;width:100%;margin:0 0 12px;padding:16px 20px;border-radius:18px;text-align:left}
+.choice b,.choice small{display:block}
+.choice small{font-weight:400;color:#2E1A12}
 </style>
 </head>
 <body class="hero">
@@ -28,16 +32,29 @@ li small{display:block}
   <h1>My trees</h1>
   <p id="msg" role="status">Loading…</p>
   <ul id="trees"></ul>
+  <section id="sharedBox" hidden>
+    <h2>Shared with you</h2>
+    <ul id="shared"></ul>
+  </section>
+  <div id="choices" hidden>
+    <button type="button" class="choice" id="newPick"><b>Create your own tree</b><small>Start with yourself and add your family. You decide who can see it.</small></button>
+    <button type="button" class="choice" id="sharedPick"><b>Open a shared tree</b><small>Has a relative sent you a link? Add it here to see their tree.</small></button>
+  </div>
   <form id="create" hidden>
     <h2>Create your tree</h2>
     <p><label for="name">Tree name</label><input id="name" maxlength="80" required></p>
     <p><label for="about">Description</label><textarea id="about" maxlength="500" placeholder="Write something about the tree"></textarea></p>
     <button>Create tree</button>
   </form>
+  <form id="paste" hidden>
+    <h2>Open a shared tree</h2>
+    <p><label for="link">Paste the link you were sent</label><input id="link" autocomplete="off" required></p>
+    <button>Open tree</button>
+  </form>
   <p>To ask for more people or trees, or about a suspended tree, contact us.</p>
   <p id="contact"></p>
   <p><button type="button" data-install hidden>Save as an app</button></p>
-  <p><a href="./">Account and sign out</a></p>
+  <p><a href="./#account">Account and sign out</a></p>
 </main>
 <script type="module" src="js/install.js"></script>
 <script type="module" src="js/trees.js"></script>
