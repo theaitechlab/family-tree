@@ -8,7 +8,7 @@ main{max-width:520px;margin:0 auto;padding:28px 16px;text-align:center;overflow-
 button{min-height:48px;padding:0 28px;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:600 1rem inherit;font-family:inherit;cursor:pointer}
 
 /* text boxes like the search box on the tree page */
-input:not([type=checkbox]):not([type=radio]):not([type=file]),select {display:block;width:100%;min-height:48px;margin:0;padding:0 14px;font:inherit;font-size:1rem;font-weight:400;color:inherit;background:var(--paper,#fff);border:1.5px solid var(--line,#ead5c5);border-radius:14px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select {display:block;width:100%;min-height:48px;margin:0;padding:0 14px;font:inherit;font-size:1rem;font-weight:400;color:var(--ink);background:var(--paper,#fff);border:1.5px solid var(--line,#ead5c5);border-radius:14px}
 input:focus,select:focus{outline:0;border-color:#c44716}
 label+input,label+select{margin-top:6px}
 
