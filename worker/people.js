@@ -1,5 +1,5 @@
-/* import { names } from './names.js';
-import people from a data file into an empty tree, or replace everyone in a tree with the file. Owner only. */
+/* import people from a data file into an empty tree, or replace everyone in a tree with the file. Owner only. */
+import { names } from './names.js';
 import { reply } from './http.js';
 import { peopleLimit } from './limits.js';
 import { ownTree } from './trees.js';
