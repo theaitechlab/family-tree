@@ -40,7 +40,7 @@ function open(title, body, button, save, done, first = '', above = '') {
 /* ask: set for people with a "suggest changes" link. They can't delete, and don't see years. */
 export function openEdit(p, done, onDelete, ask) {
   const hint = ask ? ' placeholder="Leave empty to keep it as it is"' : '';
-  const body = `${ask ? approvalNote() : ''}${nameFields(p, P)}
+  const body = `${ask ? approvalNote() : ''}${nameFields(p)}
     <div class="fld"><span class="lbl">Gender</span><div class="seg" role="radiogroup" aria-label="Gender">${radio('g', 'm', 'Male', p.g === 'm')}${radio('g', 'f', 'Female', p.g === 'f')}</div></div>
     <div class="fld"><label for="eBorn">Year of birth (optional)</label><input id="eBorn" type="number" inputmode="numeric" value="${p.born ?? ''}"${hint}></div>
     <div class="fld"><span class="lbl">Living or passed away</span><div class="seg" role="radiogroup" aria-label="Living or passed away">${radio('st', 'live', 'Living', !p.deceased)}${radio('st', 'gone', 'Passed away', p.deceased)}</div></div>

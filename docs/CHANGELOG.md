@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The edit form no longer splits a saved name: the whole name is in First name, and Family name is empty until you fill it in.
 - The ⋮ menu shows “Signed in as”, with your name and email, under its title.
 - Adding or editing a person asks for First name and Family name. The tree and search show names as before.
 

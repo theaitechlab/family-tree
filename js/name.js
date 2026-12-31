@@ -1,19 +1,16 @@
 /* First name and family name: used only in the add and edit forms. Everywhere else shows the full name. */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tidy = s => String(s ?? '').trim().replace(/\s+/g, ' ');
-const COMMON = ['Itoo', 'Bhat', 'Dar', 'Rather', 'Khandey', 'Khandy', 'Malik', 'Mir', 'Ganie', 'Sheikh', 'Yetoo', 'Shah', 'Shoaq'];
 
 /* what to fill in for a person who has no family name saved yet */
-function split(p, people) {
+function split(p) {
   if (!p) return { first: '', family: '', inName: true };
   if (p.family) return p;
-  const words = tidy(p.name).split(' '), last = words.at(-1);
-  if (words.length > 1 && [...COMMON, ...people.map(x => x.family)].includes(last)) return { first: words.slice(0, -1).join(' '), family: last, inName: true };
   return { first: p.name, family: '', inName: false };
 }
 
-export function nameFields(p, people) {
-  const x = split(p, people);
+export function nameFields(p) {
+  const x = split(p);
   return `<div class="fld"><label for="nFirst">First name</label><input id="nFirst" type="text" maxlength="79" autocomplete="off" value="${esc(x.first)}"></div>
     <div class="fld"><label for="nFamily">Family name</label><input id="nFamily" type="text" maxlength="40" autocomplete="off" value="${esc(x.family)}">
     <label class="chk"><input type="checkbox" id="nIn"${x.inName ? ' checked' : ''}> Show after first name</label></div>

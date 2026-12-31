@@ -43,7 +43,7 @@ export function openAdd(rel, to, done, ask) {
       ${to ? `<p class="linknote">For ${esc(to.name)}</p>` : ''}
       ${ask ? approvalNote() : ''}
       <p class="linknote" id="aOk" role="status"></p>
-      ${nameFields(null, P)}
+      ${nameFields(null)}
       ${genderFixed ? `<p class="linknote">${g === 'm' ? 'Male' : 'Female'}</p>` : seg('g', rel === 'parent' ? 'Father or mother' : 'Gender', rel === 'parent' ? [['m', 'Father'], ['f', 'Mother']] : [['m', 'Male'], ['f', 'Female']])}
       <div class="fld"><label for="aBorn">Year of birth (optional)</label><input id="aBorn" type="number" inputmode="numeric"></div>
       ${seg('st', 'Living or passed away', [['live', 'Living'], ['gone', 'Passed away']], 'live')}
