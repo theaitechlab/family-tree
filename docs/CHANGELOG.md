@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- “Guest link” in the ⋮ menu: a view-only link that always expires, with no Share button for the guest.
 - Signing in from a shared link brings you back to the tree. “My trees” lists shared trees under “Shared with you”, saved to the account.
 - First sign-in shows two choices: create your own tree, or open a shared one.
 - “My trees”: tap a tree to open it, use ⋮ for its options, and “+ Add a tree” for more.

@@ -23,6 +23,7 @@ const toast = m => { $('toast').textContent = m; $('toast').classList.add('on');
 
 /* "Share" sends a short message and a link to this person. The link must work without signing in,
    so it uses the tree's view link. No years or other details. */
+let isGuest = false;
 let shareKey = key;                              /* viewers already have it; the owner's is fetched */
 function sendPerson(p) {
   if (!shareKey) return openShare();             /* the owner has no view link yet */
@@ -101,7 +102,7 @@ async function load() {
     recent = data.recent;
     if (session.get()) opened(tree.id, key);
     else if (key) keepForLater(key);
-    if (key) { shareKey = data.viewToken; suggestRights = data.canSuggest && { key, allowParents: data.allowParents, toast }; }
+    if (key) { isGuest = data.guest; shareKey = data.viewToken; suggestRights = data.canSuggest && { key, allowParents: data.allowParents, toast }; }
     const ready = tree && data.people.length;
     $('setup').hidden = !!ready;
     $('viewer').hidden = !ready;
@@ -162,7 +163,7 @@ const settings = () => openSettings({ tree, people, home: people.length ? treeHo
 $('setSetup').onclick = settings;
 $('back').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
 $('home').onclick = () => { location.hash = '#/p/' + homeId(); };
-$('menuBtn').onclick = () => openMenu({ key, treeId: tree.id, personId: curId(), recent, toast, reload: load, related: () => related(), signIn: () => { comeBack(tree.id, key, location.hash); location.assign('./'); }, settings: tree.owner && !key ? settings : null });
+$('menuBtn').onclick = () => openMenu({ key, guest: isGuest, treeId: tree.id, personId: curId(), recent, toast, reload: load, related: () => related(), signIn: () => { comeBack(tree.id, key, location.hash); location.assign('./'); }, settings: tree.owner && !key ? settings : null });
 $('listBtn').onclick = () => { location.hash = '#/'; setTimeout(() => $('q').focus(), 60); };
 $('q').oninput = () => { $('list').innerHTML = renderList(curId(), $('q').value); };
 addEventListener('hashchange', route);

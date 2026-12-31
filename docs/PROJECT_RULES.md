@@ -72,6 +72,12 @@ The Worker enforces all limits. The page only shows them.
 - The Worker checks the link on every request. An expired link shows: "This link no longer works. Ask the person who sent it for a new one."
 - "Share" opens the device's own share menu at once, with only the view-only link. Where a browser has no share menu, it copies the link.
 
+## Guest link
+
+- One per tree, view only, for someone who only wants a look. It works for 1, 7 (default) or 30 days, and always expires.
+- The owner and admins make, share, replace or turn off it, from “Guest link” in the ⋮ menu. It does not affect the other links.
+- A guest gets no Share buttons, can't send suggestions and can't save the tree to “My trees”.
+
 ## Display
 
 - The tree and person page look and behave as in the existing family tree app, using its stylesheet.

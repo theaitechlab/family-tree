@@ -22,6 +22,8 @@ The admin-style forms for suggest-changes links are built, not yet checked on th
 
 Shared trees on the account, the two first choices and the main tree are built, not yet checked on the live site. Before deploying, run the `shared` and `prefs` lines of `worker/schema.sql` in D1.
 
+The guest link is built, not yet checked on the live site. Run the `guest_links` line of `worker/schema.sql` in D1, then deploy the Worker.
+
 ## Stages
 
 1. Plan and documents (done).

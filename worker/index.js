@@ -15,10 +15,13 @@ import { importPeople } from './people.js';
 import { addPerson } from './add.js';
 import { editPerson, deletePerson, linkPeople } from './edit.js';
 
+import { getGuest, setGuest } from './guest.js';
+
 const TREE = { 'GET /mine': getMine, 'POST /mine/shared': addShared, 'POST /mine/remove': removeShared, 'POST /mine/last': setLast, 'POST /mine/main': setMain,
   'GET /trees': listTrees, 'GET /tree': getTree, 'POST /tree': createTree, 'POST /tree/home': setHome, 'POST /tree/settings': setSettings, 'POST /tree/delete': deleteTree, 'POST /tree/import': importPeople, 'POST /tree/person': daily('add', 'adds_per_day', 'additions', addPerson),
   'POST /tree/person/edit': editPerson, 'POST /tree/person/delete': daily('delete', 'deletes_per_day', 'deletions', deletePerson), 'POST /tree/link': linkPeople,
   'GET /tree/share': getShare, 'POST /tree/share': setShare,
+  'GET /tree/guest': getGuest, 'POST /tree/guest': setGuest,
   'GET /tree/admins': getAdmins, 'POST /tree/admins': setAdmin,
   'GET /tree/suggestions': getSuggestions, 'POST /tree/suggestions': removeSuggestion,
   'GET /tree/changes': getChanges, 'POST /tree/changes': reviewChange };

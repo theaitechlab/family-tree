@@ -1,6 +1,7 @@
 /* the ⋮ menu: save as an app, my trees, recently added people, find myself, how we are related, suggestions, settings, sign in or out */
 import { api, session } from './api.js';
 import { hasAlert, readMessages } from './alerts.js';
+import { openGuest } from './guest.js';
 import { openReview } from './review.js';
 import { saveApp, installed } from './install.js';
 import { P, BY, listRel } from './view.js';
@@ -92,8 +93,8 @@ export function openMenu(c) {
   const groups = [
     ['Explore', [['me', 'Find myself'], ['rel', 'How are we related?'], ['recent', 'Recently added people']]],
     ['From your family', [!c.key && ['inbox', 'Messages'], !c.key && ['review', 'Changes to approve']]],
-    ['Manage', [!c.key && ['trees', 'My trees'], c.settings && ['settings', 'Settings']]],
-    ['', [c.key && ['suggest', 'Make a suggestion'], !installed() && ['app', 'Save as an app'], !c.key ? ['out', 'Sign out'] : session.get() ? ['trees', 'My trees'] : ['in', 'Sign in']]]
+    ['Manage', [!c.key && ['trees', 'My trees'], !c.key && ['guest', 'Guest link'], c.settings && ['settings', 'Settings']]],
+    ['', [c.key && !c.guest && ['suggest', 'Make a suggestion'], !installed() && ['app', 'Save as an app'], !c.key ? ['out', 'Sign out'] : session.get() ? ['trees', 'My trees'] : ['in', 'Sign in']]]
   ];
   $id('menuItems').innerHTML = groups.map(([title, items]) => {
     const buttons = items.filter(Boolean).map(([a, l]) => `<button class="btn ghost${hasAlert(a) ? ' has-pending' : ''}" type="button" data-menu-item="${a}"${hasAlert(a) ? ` aria-label="${l}, new"` : ''}>${l}</button>`).join('');
@@ -103,7 +104,7 @@ export function openMenu(c) {
     const a = e.target.dataset.menuItem;
     if (!a) return;
     menu.close();
-    ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: c.signIn, out: signOut })[a](c);
+    ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, guest: openGuest, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: c.signIn, out: signOut })[a](c);
   };
   $id('menuClose').onclick = () => menu.close();
   menu.showModal();
