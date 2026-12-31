@@ -86,6 +86,19 @@ async function signOut() {
   location.assign('./');
 }
 
+/* which account is signed in, under the "Menu" title. Nothing is shown to someone who is not signed in. */
+async function showWho() {
+  const line = $id('menuWho'), token = session.get();
+  line.hidden = true;
+  if (!token) return;
+  try {
+    const { user } = await api('/me');
+    if (session.get() !== token) return;
+    line.textContent = 'Signed in as ' + (user.name ? user.name + ' (' + user.email + ')' : user.email);
+    line.hidden = false;
+  } catch (e) {}
+}
+
 /* c: { key, treeId, personId, recent, toast, settings }. settings is set for the tree owner only; viewers have a key. */
 export function openMenu(c) {
   const menu = $id('menu');
@@ -107,5 +120,6 @@ export function openMenu(c) {
     ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, guest: openGuest, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: c.signIn, out: signOut })[a](c);
   };
   $id('menuClose').onclick = () => menu.close();
+  showWho();
   menu.showModal();
 }

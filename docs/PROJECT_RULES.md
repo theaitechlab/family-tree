@@ -41,6 +41,7 @@ The Worker enforces all limits. The page only shows them.
 
 ## Main menu
 
+- Under the “Menu” title, a signed-in person sees “Signed in as”, their name and email.
 - The last item in the ⋮ menu is “Sign in” for viewers and suggesters, and “Sign out” for the owner and admins. A viewer or suggester who is already signed in sees “My trees” instead.
 - After “Sign in” on a shared tree, the person returns to that tree. Its owner and admins get their usual rights.
 - On “My trees”, tapping a tree opens it. Its ⋮ menu has “Set as main tree” and, for shared trees, “Remove from my list”, which asks first.

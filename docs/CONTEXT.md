@@ -28,6 +28,8 @@ The Terms of Use tick box and `terms.html` are built, not yet checked on the liv
 
 The iPhone scrolling fix for the menu and other windows is built, not yet checked on an iPhone; it changes `css/style.css` and `css/welcome.css`, not the Worker.
 
+The “Signed in as” line in the ⋮ menu is built, not yet checked on the live site; it changes the page files only, not the Worker.
+
 ## Stages
 
 1. Plan and documents (done).

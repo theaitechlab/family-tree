@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The ⋮ menu shows “Signed in as”, with your name and email, under its title.
 - Adding or editing a person asks for First name and Family name. The tree and search show names as before.
 
 - iPhone: the ⋮ menu and other windows scroll, and the page behind them stays still.
