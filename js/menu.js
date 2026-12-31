@@ -86,17 +86,27 @@ async function signOut() {
   location.assign('./');
 }
 
-/* which account is signed in, under the "Menu" title. Nothing is shown to someone who is not signed in. */
-async function showWho() {
-  const line = $id('menuWho'), token = session.get();
-  line.hidden = true;
-  if (!token) return;
+/* which account is signed in, under the "Menu" title. It is fetched as the page loads, so the menu does not change height after it opens (that can stop it scrolling on iPhone). */
+const who = { token: null, text: '' };
+async function loadWho() {
+  const token = session.get();
+  if (!token || (who.token === token && who.text)) return;
+  who.token = token;
+  who.text = '';
   try {
     const { user } = await api('/me');
-    if (session.get() !== token) return;
-    line.textContent = 'Signed in as ' + (user.name ? user.name + ' (' + user.email + ')' : user.email);
-    line.hidden = false;
+    if (who.token !== token) return;
+    who.text = 'Signed in as ' + (user.name ? user.name + ' (' + user.email + ')' : user.email);
+    $id('menuWho').textContent = who.text;
   } catch (e) {}
+}
+loadWho();
+function showWho() {
+  const line = $id('menuWho'), token = session.get();
+  line.hidden = !token;
+  if (!token) return;
+  loadWho();
+  line.textContent = who.text || 'Signed in';
 }
 
 /* c: { key, treeId, personId, recent, toast, settings }. settings is set for the tree owner only; viewers have a key. */
@@ -122,4 +132,5 @@ export function openMenu(c) {
   $id('menuClose').onclick = () => menu.close();
   showWho();
   menu.showModal();
+  $id('menuItems').scrollTop = 0;
 }

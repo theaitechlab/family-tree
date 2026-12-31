@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Menu: the signed-in line is ready before the menu opens, to stop the menu sometimes not scrolling on iPhone.
 - Owner and editors can save day and month of birth, and untick “Show year of birth”. A tree setting adds time and place of birth for horoscopes.
 - The edit form no longer splits a saved name: the whole name is in First name, and Family name is empty until you fill it in.
 - The ⋮ menu shows “Signed in as”, with your name and email, under its title.
