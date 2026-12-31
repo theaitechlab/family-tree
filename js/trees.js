@@ -12,29 +12,66 @@ const fail = e => {
 };
 let own = [], mine = { shared: [], main: null };
 
-/* one tree in either list. to is empty when it can't be opened. */
-function item(id, label, about, to, extra) {
-  const li = document.createElement('li'), text = make('span', (mine.main === id ? '★ Main tree: ' : '') + label);
-  if (about) text.append(make('small', about));
-  li.append(text);
-  if (to) {
-    li.append(Object.assign(make('a', 'Open'), { href: address(to) }),
-      button(mine.main === id ? 'Unset main tree' : 'Set as main tree', async () => { mine = await api('/mine/main', { id: mine.main === id ? '' : id }); draw(); }));
-  }
-  if (extra) li.append(extra);
+const closeMenus = () => {
+  document.querySelectorAll('.menu').forEach(m => { m.hidden = true; });
+  document.querySelectorAll('.dots').forEach(d => d.setAttribute('aria-expanded', 'false'));
+};
+document.addEventListener('click', e => { if (!e.target.closest('.dots')) closeMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+
+/* one tree in either list: tap it to open. to is empty when it can't be opened. */
+function item(id, label, about, to, remove) {
+  const li = document.createElement('li'), card = make(to ? 'a' : 'span', label);
+  card.className = 'tree';
+  if (to) card.href = address(to);
+  for (const line of [mine.main === id && '★ Main tree', about]) if (line) card.append(make('small', line));
+  li.append(card);
+  const actions = [];
+  if (to || mine.main === id) actions.push(button(mine.main === id ? 'Stop using as main tree' : 'Set as main tree',
+    async () => { mine = await api('/mine/main', { id: mine.main === id ? '' : id }); draw(); }));
+  if (remove) actions.push(button('Remove from my list', remove));
+  if (!actions.length) return li;
+  const menu = make('div', ''), dots = make('button', '⋮');
+  menu.className = 'menu';
+  menu.hidden = true;
+  menu.append(...actions);
+  Object.assign(dots, { type: 'button', className: 'dots', onclick: () => {
+    const open = menu.hidden;
+    closeMenus();
+    menu.hidden = !open;
+    dots.setAttribute('aria-expanded', String(open));
+  } });
+  dots.setAttribute('aria-label', 'Options for ' + label);
+  dots.setAttribute('aria-expanded', 'false');
+  li.append(dots, menu);
   return li;
 }
 
 function draw() {
   $('trees').replaceChildren(...own.map(t => {
     const role = t.owned ? '' : ' · you are an admin';
-    if (t.suspended) return item(t.id, `${t.name} · suspended by the website owner${role}`);
-    return item(t.id, `${t.name} (${t.people} ${t.people === 1 ? 'person' : 'people'})${role}`, t.description, { t: t.id });
+    if (t.suspended) return item(t.id, t.name, `Suspended by the website owner${role}`);
+    return item(t.id, t.name, `${t.people} ${t.people === 1 ? 'person' : 'people'}${role}${t.description ? ' · ' + t.description : ''}`, { t: t.id });
   }));
   $('sharedBox').hidden = !mine.shared.length;
   $('shared').replaceChildren(...mine.shared.map(t => item(t.id, t.name, t.ok ? '' : 'This link no longer works.', t.ok && { k: t.token },
-    button('Remove', async () => { mine = await api('/mine/remove', { id: t.id }); draw(); }))));
+    async () => {
+      if (!confirm(`Remove “${t.name}” from your list?`)) return;
+      mine = await api('/mine/remove', { id: t.id });
+      draw();
+      start();
+    })));
 }
+
+/* with no trees yet, the choices show at once; otherwise they wait behind "+ Add a tree" */
+let canCreate = false;
+const empty = () => !own.length && !mine.shared.length;
+function show(part) {
+  for (const id of ['add', 'choices', 'create', 'paste']) $(id).hidden = id !== part;
+  $('choicesTitle').hidden = empty();
+  say('');
+}
+const start = () => show(empty() ? 'choices' : 'add');
 
 async function load() {
   if (!session.get()) return location.replace('./');
@@ -44,21 +81,23 @@ async function load() {
     own = list.trees;
     mine = saved;
     draw();
-    $('newPick').hidden = !list.canCreate;
-    $('choices').hidden = false;
-    say('');
+    canCreate = list.canCreate;
+    $('newPick').hidden = !canCreate;
+    start();
   } catch (e) { fail(e); }
 }
 
 /* a text box shows only after its choice is tapped */
 function pick(form, field) {
-  $('create').hidden = form !== 'create';
-  $('paste').hidden = form !== 'paste';
-  say('');
+  show(form);
   $(field).focus();
 }
+$('add').onclick = () => show('choices');
 $('newPick').onclick = () => pick('create', 'name');
 $('sharedPick').onclick = () => pick('paste', 'link');
+document.querySelectorAll('[data-back]').forEach(b => { b.onclick = () => show('choices'); });
+/* "Back" from the two choices is the list itself */
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('choices').hidden) start(); });
 
 async function send(e, run) {
   e.preventDefault();

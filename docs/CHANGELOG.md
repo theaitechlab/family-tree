@@ -4,6 +4,7 @@
 
 - Signing in from a shared link brings you back to the tree. “My trees” lists shared trees under “Shared with you”, saved to the account.
 - First sign-in shows two choices: create your own tree, or open a shared one.
+- “My trees”: tap a tree to open it, use ⋮ for its options, and “+ Add a tree” for more.
 - Set a main tree. Signing in opens it, or the tree used last.
 - The owner and admins see a dot on ⋮ and in the menu for unread messages and for changes waiting for approval.
 - Suggest changes: “Your name” is no longer in the form. It is asked at the first send, saved on the device, and shown as “Sending as …” with “Change”.

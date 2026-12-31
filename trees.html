@@ -13,10 +13,14 @@
 <link rel="stylesheet" href="css/welcome.css">
 <style>
 ul{list-style:none;padding:0}
-li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.14);text-align:left}
-li a{flex:none;background:#fff;color:#A53410;border-radius:99px;padding:10px 24px;font-weight:600;text-decoration:none}
-li small{display:block}
-li span{flex:1 1 100%}
+li{position:relative;display:flex;align-items:stretch;margin:0 0 10px;border-radius:18px;background:rgba(255,255,255,.14);text-align:left}
+.tree{flex:1;min-width:0;padding:14px 18px;text-decoration:none}
+.tree small{display:block}
+.hero li a.tree{color:#fff;font-weight:600}
+.hero .dots{flex:none;width:52px;padding:0;background:none;color:#fff;font-size:1.5rem}
+.menu{position:absolute;z-index:2;right:8px;top:calc(100% - 8px);min-width:220px;padding:6px;border-radius:16px;background:#fff;box-shadow:0 10px 26px rgba(60,15,0,.4)}
+.menu button{display:block;width:100%;text-align:left}
+.hero #add{display:block;margin:22px auto}
 .hero .choice{display:block;width:100%;margin:0 0 12px;padding:16px 20px;border-radius:18px;text-align:left}
 .choice b,.choice small{display:block}
 .choice small{font-weight:400;color:#2E1A12}
@@ -36,7 +40,9 @@ li span{flex:1 1 100%}
     <h2>Shared with you</h2>
     <ul id="shared"></ul>
   </section>
+  <button type="button" id="add" hidden>+ Add a tree</button>
   <div id="choices" hidden>
+    <h2 id="choicesTitle">Add a tree</h2>
     <button type="button" class="choice" id="newPick"><b>Create your own tree</b><small>Start with yourself and add your family. You decide who can see it.</small></button>
     <button type="button" class="choice" id="sharedPick"><b>Open a shared tree</b><small>Has a relative sent you a link? Add it here to see their tree.</small></button>
   </div>
@@ -45,11 +51,13 @@ li span{flex:1 1 100%}
     <p><label for="name">Tree name</label><input id="name" maxlength="80" required></p>
     <p><label for="about">Description</label><textarea id="about" maxlength="500" placeholder="Write something about the tree"></textarea></p>
     <button>Create tree</button>
+    <p><button type="button" data-back>Back</button></p>
   </form>
   <form id="paste" hidden>
     <h2>Open a shared tree</h2>
     <p><label for="link">Paste the link you were sent</label><input id="link" autocomplete="off" required></p>
     <button>Open tree</button>
+    <p><button type="button" data-back>Back</button></p>
   </form>
   <p>To ask for more people or trees, or about a suspended tree, contact us.</p>
   <p id="contact"></p>
