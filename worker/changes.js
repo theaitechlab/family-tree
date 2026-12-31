@@ -1,4 +1,5 @@
 /* suggested changes: sent with a "suggest changes" link. They are only stored; nothing in the tree changes here. */
+import { names } from './names.js';
 import { reply } from './http.js';
 
 const WAITING = 50, PER_DEVICE = 10;
@@ -8,7 +9,8 @@ const year = v => Number.isInteger(v) && v >= 1000 && v <= new Date().getFullYea
 /* keeps known fields only. An empty year is left out, so it never wipes a stored one. */
 function fields(d) {
   const x = {};
-  if (text(d?.name, 120)) x.name = text(d.name, 120);
+  const who = names(d);
+  if (who.name) Object.assign(x, who);
   if (d?.g === 'm' || d?.g === 'f') x.g = d.g;
   for (const k of ['born', 'died']) if (d?.[k] != null) { if (!year(d[k])) return null; x[k] = d[k]; }
   if (typeof d?.deceased === 'boolean') x.deceased = d.deceased;

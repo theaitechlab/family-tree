@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adding or editing a person asks for First name and Family name. The tree and search show names as before.
+
 - iPhone: the ⋮ menu and other windows scroll, and the page behind them stays still.
 - First sign-in asks you to accept the Terms of Use. New page with the terms, Privacy Notice and legal notice.
 - “Guest link” in the ⋮ menu: a view-only link that always expires, with no Share button for the guest.

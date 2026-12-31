@@ -3,7 +3,7 @@ import { api } from './api.js';
 import { setChanges } from './alerts.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const LABEL = { name: 'Name', g: 'Gender', born: 'Year of birth', deceased: 'Passed away', died: 'Year of death', bio: 'Bio' };
+const LABEL = { name: 'Name', family: 'Family name', g: 'Gender', born: 'Year of birth', deceased: 'Passed away', died: 'Year of death', bio: 'Bio' };
 const ADD = { spouse: 'Add spouse', child: 'Add offspring', parent: 'Add parent' };
 const show = (k, v) => v == null || v === '' ? '—' : k === 'g' ? (v === 'm' ? 'Male' : 'Female') : k === 'deceased' ? (v ? 'Yes' : 'No') : esc(v);
 const cell = 'style="text-align:left;vertical-align:top;padding:6px 8px 6px 0;white-space:pre-line;overflow-wrap:anywhere"';

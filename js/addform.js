@@ -1,6 +1,7 @@
 /* the form for adding a person */
 import { api } from './api.js';
 import { P, BY } from './view.js';
+import { nameFields, readName, missing, bindName } from './name.js';
 import { approvalNote, senderLine, bindSender, sendChange } from './propose.js';
 
 const dlg = document.getElementById('editor');
@@ -42,7 +43,7 @@ export function openAdd(rel, to, done, ask) {
       ${to ? `<p class="linknote">For ${esc(to.name)}</p>` : ''}
       ${ask ? approvalNote() : ''}
       <p class="linknote" id="aOk" role="status"></p>
-      <div class="fld"><label for="aName">Full name</label><input id="aName" type="text" maxlength="120" autocomplete="off"></div>
+      ${nameFields(null, P)}
       ${genderFixed ? `<p class="linknote">${g === 'm' ? 'Male' : 'Female'}</p>` : seg('g', rel === 'parent' ? 'Father or mother' : 'Gender', rel === 'parent' ? [['m', 'Father'], ['f', 'Mother']] : [['m', 'Male'], ['f', 'Female']])}
       <div class="fld"><label for="aBorn">Year of birth (optional)</label><input id="aBorn" type="number" inputmode="numeric"></div>
       ${seg('st', 'Living or passed away', [['live', 'Living'], ['gone', 'Passed away']], 'live')}
@@ -67,9 +68,9 @@ export function openAdd(rel, to, done, ask) {
     e.preventDefault();
     if (busy) return;
     const again = e.submitter?.value === 'again';
-    const name = $('#aName').value.trim(), sex = genderFixed ? g : picked('g'), other = $('#aOther');
+    const who = readName(form), name = who.name, sex = genderFixed ? g : picked('g'), other = $('#aOther');
     err(''); $('#aOk').textContent = '';
-    if (!name) return err('Enter a name.');
+    if (missing(who)) return err(missing(who));
     if (!sex) return err(rel === 'parent' ? 'Choose father or mother.' : 'Choose male or female.');
     if (other && !other.value) return err('Choose the other parent.');
     if ($('#aBorn').validity.badInput || $('#aDied').validity.badInput) return err('Enter the year as four digits, or leave it empty.');
@@ -82,8 +83,8 @@ export function openAdd(rel, to, done, ask) {
       const share = [...form.querySelectorAll('input[name=share]:checked')].map(x => x.value);
       let res;
       if (ask) await sendChange(ask, form, { person: to.id, kind: 'add', relation: rel, other: otherId, share,
-        data: { name, g: sex, born, deceased: gone, died, bio } });
-      else res = await api('/tree/person', { relation: rel, to: to?.id, name, g: sex, born, deceased: gone, died, bio, other: otherId, share });
+        data: { ...who, g: sex, born, deceased: gone, died, bio } });
+      else res = await api('/tree/person', { relation: rel, to: to?.id, ...who, g: sex, born, deceased: gone, died, bio, other: otherId, share });
       if (!again) dlg.close();
       await done(res?.id, name);
       if (again) {
@@ -94,7 +95,7 @@ export function openAdd(rel, to, done, ask) {
         $('#aDiedWrap').hidden = true;
         $('#aOk').textContent = name + (ask ? ' sent for approval.' : ' added.') + ' Enter the next one.';
         $('.dbody').scrollTop = 0;
-        $('#aName').focus();
+        $('#nFirst').focus();
       }
     } catch (x) { err(x.message); }
     finally {
@@ -103,6 +104,7 @@ export function openAdd(rel, to, done, ask) {
     }
   };
   if (ask) bindSender(form);
+  bindName(form);
   dlg.showModal();
-  $('#aName').focus();
+  $('#nFirst').focus();
 }

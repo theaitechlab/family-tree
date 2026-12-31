@@ -1,4 +1,5 @@
 /* edit, delete and link people already in the tree. Owner only: every query is limited to the signed-in user's own tree. */
+import { names } from './names.js';
 import { reply } from './http.js';
 import { myTree } from './trees.js';
 import { badYear, older } from './add.js';
@@ -47,7 +48,7 @@ export async function editPerson(env, req, user) {
   if (error) return error;
   const p = all.get(String(b?.id));
   if (!p) return no('That person is not in the tree.', 404);
-  const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+  const who = names(b), name = who.name;
   if (!name) return no('Enter a name.');
   if (b.g !== 'm' && b.g !== 'f') return no('Choose male or female.');
   const born = b.born ?? null, deceased = b.deceased === true, died = deceased ? b.died ?? null : null;
@@ -66,8 +67,8 @@ export async function editPerson(env, req, user) {
     pair.delete(p.id);
     if ([...pair].some(i => all.get(i)?.g === b.g)) return no('A husband and wife, or two parents, must be a man and a woman. Check the gender.');
   }
-  const r = await env.DB.prepare(`UPDATE people SET data = json_set(data, '$.name', ?, '$.g', ?, '$.born', json(?), '$.died', json(?), '$.deceased', json(?), '$.bio', ?) WHERE tree_id = ? AND id = ? AND ${SIG} = ?`)
-    .bind(name, b.g, JSON.stringify(born), JSON.stringify(died), String(deceased), String(b.bio || '').trim().slice(0, 4000), t.id, p.id, t.id, sig).run();
+  const r = await env.DB.prepare(`UPDATE people SET data = json_set(data, '$.name', ?, '$.first', ?, '$.family', ?, '$.inName', json(?), '$.g', ?, '$.born', json(?), '$.died', json(?), '$.deceased', json(?), '$.bio', ?) WHERE tree_id = ? AND id = ? AND ${SIG} = ?`)
+    .bind(name, who.first ?? null, who.family ?? null, JSON.stringify(who.inName ?? null), b.g, JSON.stringify(born), JSON.stringify(died), String(deceased), String(b.bio || '').trim().slice(0, 4000), t.id, p.id, t.id, sig).run();
   return r.meta.changes ? reply(env, { ok: true }) : no(STALE, 409);
 }
 

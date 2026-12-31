@@ -6,7 +6,7 @@ import { editPerson } from './edit.js';
 import { daily } from './daily.js';
 
 const add = daily('add', 'adds_per_day', 'additions', addPerson);
-const SAME = ['name', 'g', 'born', 'died', 'deceased', 'bio', 'parents', 'spouses'];
+const SAME = ['name', 'family', 'g', 'born', 'died', 'deceased', 'bio', 'parents', 'spouses'];
 const key = s => String(s).trim().replace(/\s+/g, ' ').toLowerCase();
 
 export async function getChanges(env, req, user) {

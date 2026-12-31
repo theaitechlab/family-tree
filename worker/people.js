@@ -1,4 +1,5 @@
-/* import people from a data file into an empty tree, or replace everyone in a tree with the file. Owner only. */
+/* import { names } from './names.js';
+import people from a data file into an empty tree, or replace everyone in a tree with the file. Owner only. */
 import { reply } from './http.js';
 import { peopleLimit } from './limits.js';
 import { ownTree } from './trees.js';
@@ -18,6 +19,7 @@ export function clean(list) {
     if (!name) return null;
     const x = { id: p.id, name, g: p.g === 'f' ? 'f' : 'm', born: year(p.born), died: year(p.died),
       deceased: p.deceased != null ? !!p.deceased : p.died != null, bio: String(p.bio || '').slice(0, 4000) };
+    Object.assign(x, names(p));
     for (const k of LINKS) {
       const l = p[k] ?? [];
       if (!Array.isArray(l) || l.some(i => !ids.has(i) || i === p.id)) return null;

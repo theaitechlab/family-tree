@@ -1,4 +1,5 @@
 /* add one person: yourself, a spouse, a son or daughter, or a parent. Owner only. */
+import { names } from './names.js';
 import { reply } from './http.js';
 import { peopleLimit } from './limits.js';
 import { myTree } from './trees.js';
@@ -16,13 +17,13 @@ export async function addPerson(env, req, user) {
   if (!['self', 'spouse', 'child', 'parent'].includes(rel)) return no('Choose who to add.');
   if (rel === 'parent' && !t.allow_parents) return no('Adding parents is turned off for this tree.', 403);
 
-  const name = String(b.name || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+  const who = names(b), name = who.name;
   if (!name) return no('Enter a name.');
   if (b.g !== 'm' && b.g !== 'f') return no('Choose male or female.');
   const born = b.born ?? null, deceased = b.deceased === true, died = deceased ? b.died ?? null : null;
   if (badYear(born) || badYear(died)) return no('Enter the year as four digits, not in the future, or leave it empty.');
   if (born != null && died != null && died < born) return no('The year of death can’t be before the year of birth.');
-  const p = { id: crypto.randomUUID(), name, g: b.g, born, died, deceased, bio: String(b.bio || '').trim().slice(0, 4000),
+  const p = { id: crypto.randomUUID(), ...who, g: b.g, born, died, deceased, bio: String(b.bio || '').trim().slice(0, 4000),
     parents: [], spouses: [], added: new Date().toISOString().slice(0, 10) };
 
   const get = async id => {
