@@ -46,3 +46,7 @@ dialog li{margin-bottom:8px}
 .doc h2{margin-top:36px}
 .doc h3{margin:24px 0 8px;font-size:1.05rem}
 .doc a{color:#A53410}
+
+/* iPhone: a long window scrolls, not the page behind it */
+html:has(dialog[open]){overflow:hidden}
+dialog{max-height:85vh;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain}

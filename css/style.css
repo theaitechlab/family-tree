@@ -422,3 +422,6 @@ html:has(dialog[open]){overflow:hidden}
 dialog[open]>.menuitems{display:flex;flex-direction:column;flex:0 1 auto;max-height:calc(92vh - 90px);max-height:calc(92dvh - 90px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 dialog[open]>.menuitems>*{flex:none}
 @media (min-width:900px){dialog[open]>.menuitems{max-height:calc(90vh - 90px)}}
+/* the same for every other window, with or without buttons at the bottom */
+dialog[open]>.dbody{max-height:calc(92vh - 90px);max-height:calc(92dvh - 90px);-webkit-overflow-scrolling:touch;touch-action:pan-y}
+dialog[open]>form>.dbody{max-height:calc(92vh - 170px);max-height:calc(92dvh - 170px);-webkit-overflow-scrolling:touch;touch-action:pan-y}

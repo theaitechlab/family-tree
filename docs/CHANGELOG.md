@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- iPhone: the ⋮ menu scrolls, and the page behind it stays still.
+- iPhone: the ⋮ menu and other windows scroll, and the page behind them stays still.
 - First sign-in asks you to accept the Terms of Use. New page with the terms, Privacy Notice and legal notice.
 - “Guest link” in the ⋮ menu: a view-only link that always expires, with no Share button for the guest.
 - Signing in from a shared link brings you back to the tree. “My trees” lists shared trees under “Shared with you”, saved to the account.
