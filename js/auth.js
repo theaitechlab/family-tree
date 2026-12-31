@@ -7,11 +7,14 @@ const $ = id => document.getElementById(id);
 const say = text => { $('msg').textContent = text; };
 
 function show(user) {
+  const ask = !!user && !user.agreed;
   $('out').hidden = !!user;
-  $('in').hidden = !user;
+  $('agree').hidden = !ask;
+  $('in').hidden = !user || ask;
   /* the website owner has no trees, so goes straight to their own page */
   if (user?.role === 'owner') return location.replace('owner.html');
   if (!user) return showButton();
+  if (ask) return;
   if (!$('open')) $('role').insertAdjacentHTML('afterend', '<p><a id="open" href="trees.html">My trees</a></p>');
   $('who').textContent = 'Signed in as ' + (user.name || user.email) + ' (' + user.email + ')';
   $('role').textContent = 'Your account is ready.';
@@ -37,11 +40,27 @@ async function signedIn(res) {
   try {
     const data = await api('/auth/google', { credential: res.credential });
     session.set(data.session);
+    if (!data.user.agreed) { say(''); return show(data.user); }
     location.assign(data.user.role === 'owner' ? 'owner.html' : await afterSignIn());
   } catch (e) { say(e.message); }
 }
 
-$('signOut').onclick = async () => {
+/* first sign-in only. The page a signed-in person was sent from comes first. */
+$('agreeBox').onchange = () => { $('agreeBtn').disabled = !$('agreeBox').checked; };
+$('agreeForm').onsubmit = async e => {
+  e.preventDefault();
+  if (!$('agreeBox').checked) return;
+  $('agreeBtn').disabled = true;
+  try {
+    await api('/agree', { agree: true });
+    let next;
+    try { next = sessionStorage.getItem('mft.next'); sessionStorage.removeItem('mft.next'); } catch (x) {}
+    const usual = await afterSignIn();
+    location.assign(next || usual);
+  } catch (x) { $('agreeBtn').disabled = false; say(x.message); }
+};
+
+$('signOut').onclick = $('agreeOut').onclick = async () => {
   try { await api('/auth/signout', {}); } catch (e) {}
   session.set('');
   say('You are signed out.');
@@ -53,7 +72,7 @@ async function start() {
   try {
     const { user } = await api('/me');
     /* signed in: go to the home tree, unless "Account and sign out" was tapped */
-    if (user.role !== 'owner' && location.hash !== '#account') return location.replace(await homePage());
+    if (user.agreed && user.role !== 'owner' && location.hash !== '#account') return location.replace(await homePage());
     show(user);
   }
   catch (e) {

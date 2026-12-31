@@ -16,6 +16,7 @@ import { addPerson } from './add.js';
 import { editPerson, deletePerson, linkPeople } from './edit.js';
 
 import { getGuest, setGuest } from './guest.js';
+import { agree } from './agree.js';
 
 const TREE = { 'GET /mine': getMine, 'POST /mine/shared': addShared, 'POST /mine/remove': removeShared, 'POST /mine/last': setLast, 'POST /mine/main': setMain,
   'GET /trees': listTrees, 'GET /tree': getTree, 'POST /tree': createTree, 'POST /tree/home': setHome, 'POST /tree/settings': setSettings, 'POST /tree/delete': deleteTree, 'POST /tree/import': importPeople, 'POST /tree/person': daily('add', 'adds_per_day', 'additions', addPerson),
@@ -43,9 +44,15 @@ export default {
       if (route === 'POST /view') return await viewTree(env, req);
       if (route === 'POST /suggest') return await suggest(env, req);
       if (route === 'POST /propose') return await propose(env, req);
+      if (route === 'POST /agree') {
+        const user = await who(env, req);
+        return user ? await agree(env, req, user) : reply(env, { error: 'Please sign in.' }, 401);
+      }
       if (TREE[route]) {
         const user = await who(env, req);
-        return user ? await TREE[route](env, req, user) : reply(env, { error: 'Please sign in.' }, 401);
+        if (!user) return reply(env, { error: 'Please sign in.' }, 401);
+        if (!user.agreed) return reply(env, { error: 'Please agree to the Terms of Use first.', terms: true }, 403);
+        return await TREE[route](env, req, user);
       }
       if (OWNER[route]) {
         const user = await who(env, req);

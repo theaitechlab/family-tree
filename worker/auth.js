@@ -1,5 +1,6 @@
 /* Google sign-in, sessions and the website owner */
 import { reply } from './http.js';
+import { hasAgreed } from './agree.js';
 
 const DAYS30 = 30 * 86400000;
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -29,13 +30,15 @@ async function googleUser(env, token) {
   } catch (e) { return null; }
 }
 
-/* who is asking: { email, name, role } or null. Later files use this too. */
+/* who is asking: { email, name, role, agreed } or null. Later files use this too. */
 export async function who(env, req) {
   const token = bearer(req);
   if (!token) return null;
   const u = await env.DB.prepare('SELECT u.email, u.name FROM sessions s JOIN users u ON u.email = s.email WHERE s.hash = ? AND s.exp > ?')
     .bind(await sha(token), Date.now()).first();
-  return u ? { email: u.email, name: u.name, role: roleOf(env, u.email) } : null;
+  if (!u) return null;
+  const role = roleOf(env, u.email);
+  return { email: u.email, name: u.name, role, agreed: role === 'owner' || await hasAgreed(env, u.email) };
 }
 
 export async function signIn(env, req) {
@@ -49,7 +52,8 @@ export async function signIn(env, req) {
     env.DB.prepare('DELETE FROM sessions WHERE exp <= ?').bind(Date.now()),
     env.DB.prepare('INSERT INTO sessions (hash, email, exp) VALUES (?, ?, ?)').bind(await sha(session), g.email, Date.now() + DAYS30)
   ]);
-  return reply(env, { session, user: { ...g, role: roleOf(env, g.email) } });
+  const role = roleOf(env, g.email);
+  return reply(env, { session, user: { ...g, role, agreed: role === 'owner' || await hasAgreed(env, g.email) } });
 }
 
 export async function signOut(env, req) {

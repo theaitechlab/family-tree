@@ -24,6 +24,8 @@ Shared trees on the account, the two first choices and the main tree are built, 
 
 The guest link is built, not yet checked on the live site. Run the `guest_links` line of `worker/schema.sql` in D1, then deploy the Worker.
 
+The Terms of Use tick box and `terms.html` are built, not yet checked on the live site. Run the `agreements` line of `worker/schema.sql` in D1 before deploying the Worker.
+
 ## Stages
 
 1. Plan and documents (done).
@@ -45,5 +47,5 @@ The guest link is built, not yet checked on the live site. Run the `guest_links`
 - A wrong link can't be removed on its own yet. Removing links, divorce and adoption can't be edited.
 - Confirm the proposed values in `PROJECT_RULES.md`: admin daily limits, link expiry default, who sees years.
 - Before public launch: move off GitHub Pages after checking the new host's terms.
-- Moving to new GitHub, Google and Cloudflare accounts. The Worker and database are now named `family-tree`. After the site is live: add a privacy page and publish Google sign-in.
+- Moving to new GitHub, Google and Cloudflare accounts. The Worker and database are now named `family-tree`. After the site is live: publish Google sign-in, using `terms.html#privacy` as the privacy page.
 - “Link someone already in the tree” is removed from the page only. The button to add a child is “Add offspring”.

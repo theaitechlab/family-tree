@@ -41,6 +41,17 @@ for (const bad of [{ aud: 'another' }, { iss: 'evil' }, { exp: 1 }, { email_veri
 const good = await token({ email: 'a@x.com' });
 const forged = good.split('.')[0] + '.' + b64(JSON.stringify({ aud: 'cid', email: 'boss@x.com' })) + '.' + good.split('.')[2];
 assert.equal((await call('POST', '/auth/google', { credential: forged })).status, 401);
+/* first sign-in: nothing opens until the terms are accepted */
+assert.equal(user.data.user.agreed, false);
+const blocked = await call('GET', '/trees', null, user.data.session);
+assert.equal(blocked.status, 403);
+assert.equal(blocked.data.terms, true);
+assert.equal((await call('POST', '/agree', { agree: true })).status, 401);
+assert.equal((await call('POST', '/agree', {}, user.data.session)).status, 400);
+assert.equal((await call('POST', '/agree', { agree: true }, user.data.session)).status, 200);
+assert.equal((await call('GET', '/me', null, user.data.session)).data.user.agreed, true);
+assert.equal((await signIn({ email: 'other@x.com' })).data.user.agreed, true);
+assert.equal(owner.data.user.agreed, true);
 await call('POST', '/auth/signout', {}, user.data.session);
 assert.equal((await call('GET', '/me', null, user.data.session)).status, 401);
 console.log('All sign-in checks passed.');

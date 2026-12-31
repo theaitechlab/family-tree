@@ -19,6 +19,7 @@ for (const u of ['a', 'b']) {
   db.prepare('INSERT INTO users (email, name, created) VALUES (?, ?, 0)').run(u, u);
   db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update(u).digest('hex'), u, Date.now() + 1e6);
 }
+for (const u of ['a', 'b']) db.prepare("INSERT INTO agreements VALUES (?, '1.0', 0)").run(u);
 db.exec("INSERT INTO trees (id, owner, name, created) VALUES ('A', 'a', 'Tree A', 0), ('B', 'b', 'Tree B', 0); INSERT INTO links VALUES ('A', 'view', NULL)");
 const call = async (who, path, body) => (await worker.fetch(new Request('https://w' + path, { method: body ? 'POST' : 'GET',
   headers: who ? { Authorization: 'Bearer ' + who } : {}, body: body && JSON.stringify(body) }), env)).json();

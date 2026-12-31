@@ -18,6 +18,7 @@ db.exec("INSERT INTO trees (id, owner, name, created) VALUES ('A', 'a', 'Tree A'
 const call = async (who, path, body) => (await worker.fetch(new Request('https://w' + path, { method: body ? 'POST' : 'GET',
   headers: who ? { Authorization: 'Bearer ' + who } : {}, body: body && JSON.stringify(body) }), env)).json();
 
+for (const u of ['a', 'b']) db.prepare("INSERT INTO agreements VALUES (?, '1.0', 0)").run(u);
 db.exec("INSERT INTO admins (tree_id, email) VALUES ('A', 'b'); DELETE FROM admins; INSERT INTO people VALUES ('A', 'p', '{}')");
 assert.ok((await call('b', '/tree/guest?t=A', { action: 'new', days: 7 })).error);        /* a stranger */
 db.exec("INSERT INTO admins (tree_id, email) VALUES ('A', 'b')");

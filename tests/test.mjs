@@ -27,6 +27,7 @@ for (const u of ['a', 'b']) {
   db.prepare('INSERT INTO users (email, name, created) VALUES (?, ?, 0)').run(u, u);
   db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update(u).digest('hex'), u, Date.now() + 1e6);
 }
+for (const u of ['a', 'b']) db.prepare("INSERT INTO agreements VALUES (?, '1.0', 0)").run(u);
 env.OWNER_EMAIL = 'boss';
 db.prepare("INSERT INTO users (email, name, created) VALUES ('boss', 'boss', 0)").run();
 db.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update('boss').digest('hex'), 'boss', Date.now() + 1e6);

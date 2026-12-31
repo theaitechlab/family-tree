@@ -78,6 +78,14 @@ The Worker enforces all limits. The page only shows them.
 - The owner and admins make, share, replace or turn off it, from “Guest link” in the ⋮ menu. It does not affect the other links.
 - A guest gets no Share buttons, can't send suggestions and can't save the tree to “My trees”.
 
+## Terms and privacy
+
+- At first sign-in, a tick box (not ticked) asks the person to agree to the Terms of Use. The age rule (18 or over) is inside the terms, not in the tick box label. It is shown once. The website owner is not asked.
+- The Worker refuses signed-in requests until they agree, and saves the version and date. People using a link without signing in are not asked.
+- The terms, Privacy Notice and legal notice are in `terms.html`, linked from the welcome page.
+- When the text changes, update the version and date in `terms.html` and `TERMS` in `worker/agree.js`.
+- The Service stays free and non-commercial. Check registration and legal notice duties before changing that.
+
 ## Display
 
 - The tree and person page look and behave as in the existing family tree app, using its stylesheet.
