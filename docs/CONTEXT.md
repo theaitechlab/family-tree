@@ -26,6 +26,8 @@ The guest link is built, not yet checked on the live site. Run the `guest_links`
 
 The Terms of Use tick box and `terms.html` are built, not yet checked on the live site. Run the `agreements` line of `worker/schema.sql` in D1 before deploying the Worker.
 
+The iPhone menu scrolling fix is built, not yet checked on an iPhone; it changes `css/style.css` only, not the Worker.
+
 ## Stages
 
 1. Plan and documents (done).

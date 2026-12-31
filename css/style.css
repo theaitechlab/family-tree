@@ -416,3 +416,9 @@ dialog .dbody,dialog .menuitems{flex:1 1 auto;min-height:0;overflow-y:auto;overs
 .picks .btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;padding:10px 16px;text-align:left;overflow-wrap:anywhere}
 .picks .btn small{color:var(--soft);font-weight:400;font-size:.85rem;line-height:1.35}
 .picks:empty{display:none}
+
+/* iPhone: the menu scrolls, not the page behind it. A set height limit and a plain column are safer in Safari than a flexed grid. */
+html:has(dialog[open]){overflow:hidden}
+dialog[open]>.menuitems{display:flex;flex-direction:column;flex:0 1 auto;max-height:calc(92vh - 90px);max-height:calc(92dvh - 90px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+dialog[open]>.menuitems>*{flex:none}
+@media (min-width:900px){dialog[open]>.menuitems{max-height:calc(90vh - 90px)}}
