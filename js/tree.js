@@ -9,6 +9,7 @@ import { openSend } from './send.js';
 import { openMenu, myId } from './menu.js';
 import { checkAlerts } from './alerts.js';
 import { openRelation } from './relation.js';
+import { setHoroscope } from './birth.js';
 import { keepForLater, opened, comeBack, clearComeBack } from './shared.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
@@ -97,6 +98,7 @@ async function load() {
   try {
     const data = key ? await api('/view', { token: key }) : await api('/tree');
     tree = data.tree;
+    setHoroscope(tree.horoscope);
     if (!tree) return location.replace('trees.html');
     people = data.people;
     recent = data.recent;

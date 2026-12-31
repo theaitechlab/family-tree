@@ -14,8 +14,8 @@ export async function setSettings(env, req, user) {
   if (typeof b.allowParents !== 'boolean') return reply(env, { error: 'Choose whether parents can be added.' }, 400);
   const home = b.home == null ? null : String(b.home);
   /* one statement, so nothing is saved if the home person is not in the tree */
-  const r = await env.DB.prepare('UPDATE trees SET name = ?, description = COALESCE(?, description), allow_parents = ?, home = COALESCE(?, home) WHERE id = ? AND (? IS NULL OR EXISTS (SELECT 1 FROM people WHERE tree_id = ? AND id = ?))')
-    .bind(name, b.description == null ? null : String(b.description).trim().slice(0, 500), b.allowParents ? 1 : 0, home, t.id, home, t.id, home).run();
+  const r = await env.DB.prepare('UPDATE trees SET name = ?, description = COALESCE(?, description), allow_parents = ?, horoscope = COALESCE(?, horoscope), home = COALESCE(?, home) WHERE id = ? AND (? IS NULL OR EXISTS (SELECT 1 FROM people WHERE tree_id = ? AND id = ?))')
+    .bind(name, b.description == null ? null : String(b.description).trim().slice(0, 500), b.allowParents ? 1 : 0, typeof b.horoscope === 'boolean' ? Number(b.horoscope) : null, home, t.id, home, t.id, home).run();
   return r.meta.changes ? reply(env, { ok: true }) : reply(env, { error: 'That person is not in the tree.' }, 400);
 }
 

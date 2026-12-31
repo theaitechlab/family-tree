@@ -2,7 +2,7 @@
 export let P=[], BY={};
 export function setPeople(list){P=list;BY=Object.fromEntries(P.map(p=>[p.id,p]))}
 /* only the owner can open a tree for now, so years are shown */
-const adminYears=p=>[p.born!=null?'Born '+p.born:'',p.died!=null?'Died '+p.died:''].filter(Boolean).join(' · ');
+const adminYears=p=>[p.born!=null&&p.showBorn!==false?'Born '+p.born:'',p.died!=null?'Died '+p.died:''].filter(Boolean).join(' · ');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kids=id=>P.filter(c=>c.parents.includes(id));
 const isAdopted=p=>!!p.adoptedBy?.length;

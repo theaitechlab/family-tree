@@ -1,4 +1,5 @@
 /* edit, delete and link people already in the tree. Owner only: every query is limited to the signed-in user's own tree. */
+import { birth } from './birth.js';
 import { names } from './names.js';
 import { reply } from './http.js';
 import { myTree } from './trees.js';
@@ -56,6 +57,8 @@ export async function editPerson(env, req, user) {
   /* only what was changed is checked, so older entries can still be edited */
   const newBorn = born !== (p.born ?? null), newDied = died !== (p.died ?? null);
   if ((newBorn || newDied) && born != null && died != null && died < born) return no('The year of death can’t be before the year of birth.');
+  const extra = birth(b, born, !!t.horoscope);
+  if (extra.error) return no(extra.error);
   const others = [...all.values()].filter(o => o.id !== p.id);
   if (newBorn) {
     const me = { born };
@@ -67,8 +70,8 @@ export async function editPerson(env, req, user) {
     pair.delete(p.id);
     if ([...pair].some(i => all.get(i)?.g === b.g)) return no('A husband and wife, or two parents, must be a man and a woman. Check the gender.');
   }
-  const r = await env.DB.prepare(`UPDATE people SET data = json_set(data, '$.name', ?, '$.first', ?, '$.family', ?, '$.inName', json(?), '$.g', ?, '$.born', json(?), '$.died', json(?), '$.deceased', json(?), '$.bio', ?) WHERE tree_id = ? AND id = ? AND ${SIG} = ?`)
-    .bind(name, who.first ?? null, who.family ?? null, JSON.stringify(who.inName ?? null), b.g, JSON.stringify(born), JSON.stringify(died), String(deceased), String(b.bio || '').trim().slice(0, 4000), t.id, p.id, t.id, sig).run();
+  const r = await env.DB.prepare(`UPDATE people SET data = json_patch(json_set(data, '$.name', ?, '$.first', ?, '$.family', ?, '$.inName', json(?), '$.g', ?, '$.born', json(?), '$.died', json(?), '$.deceased', json(?), '$.bio', ?), ?) WHERE tree_id = ? AND id = ? AND ${SIG} = ?`)
+    .bind(name, who.first ?? null, who.family ?? null, JSON.stringify(who.inName ?? null), b.g, JSON.stringify(born), JSON.stringify(died), String(deceased), String(b.bio || '').trim().slice(0, 4000), JSON.stringify(extra.data), t.id, p.id, t.id, sig).run();
   return r.meta.changes ? reply(env, { ok: true }) : no(STALE, 409);
 }
 

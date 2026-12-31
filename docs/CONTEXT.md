@@ -30,6 +30,8 @@ The iPhone scrolling fix for the menu and other windows is built, not yet checke
 
 The “Signed in as” line in the ⋮ menu is built, not yet checked on the live site; it changes the page files only, not the Worker.
 
+Birth details are built, not yet checked live. An existing database needs, before the Worker is deployed: ALTER TABLE trees ADD COLUMN horoscope INTEGER NOT NULL DEFAULT 0;
+
 ## Stages
 
 1. Plan and documents (done).

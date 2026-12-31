@@ -37,7 +37,7 @@ export async function viewTree(env, req) {
   const t = await env.DB.prepare('SELECT t.id, t.name, t.home, t.allow_parents, l.edit, l.guest FROM (SELECT tree_id, token, exp, 0 AS edit, 0 AS guest FROM links UNION ALL SELECT tree_id, token, exp, 1, 0 FROM edit_links UNION ALL SELECT tree_id, token, exp, 0, 1 FROM guest_links) l JOIN trees t ON t.id = l.tree_id WHERE l.token = ? AND (l.exp IS NULL OR l.exp > ?) AND NOT EXISTS (SELECT 1 FROM suspended WHERE tree_id = t.id)')
     .bind(String(b?.token || ''), Date.now()).first();
   if (!t) return reply(env, { error: DEAD }, 410);
-  const { results } = await env.DB.prepare("SELECT json_remove(data, '$.born', '$.died', '$.added') AS data FROM people WHERE tree_id = ? ORDER BY json_extract(data, '$.born') IS NULL, json_extract(data, '$.born')").bind(t.id).all();
+  const { results } = await env.DB.prepare("SELECT json_remove(data, '$.born', '$.died', '$.added', '$.bday', '$.bmonth', '$.btime', '$.bapprox', '$.bplace', '$.showBorn') AS data FROM people WHERE tree_id = ? ORDER BY json_extract(data, '$.born') IS NULL, json_extract(data, '$.born')").bind(t.id).all();
   /* IDs only, newest first: the dates stay on the server */
   const since = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
   const added = await env.DB.prepare("SELECT id FROM people WHERE tree_id = ? AND json_extract(data, '$.added') >= ? ORDER BY json_extract(data, '$.added') DESC, rowid DESC LIMIT 50").bind(t.id, since).all();

@@ -1,6 +1,7 @@
 /* the form for adding a person */
 import { api } from './api.js';
 import { P, BY } from './view.js';
+import { birthFields, showBornField, readBirth } from './birth.js';
 import { nameFields, readName, missing, bindName } from './name.js';
 import { approvalNote, senderLine, bindSender, sendChange } from './propose.js';
 
@@ -45,7 +46,8 @@ export function openAdd(rel, to, done, ask) {
       <p class="linknote" id="aOk" role="status"></p>
       ${nameFields(null)}
       ${genderFixed ? `<p class="linknote">${g === 'm' ? 'Male' : 'Female'}</p>` : seg('g', rel === 'parent' ? 'Father or mother' : 'Gender', rel === 'parent' ? [['m', 'Father'], ['f', 'Mother']] : [['m', 'Male'], ['f', 'Female']])}
-      <div class="fld"><label for="aBorn">Year of birth (optional)</label><input id="aBorn" type="number" inputmode="numeric"></div>
+      ${ask ? '' : birthFields(null)}
+      <div class="fld"><label for="aBorn">Year of birth (optional)</label><input id="aBorn" type="number" inputmode="numeric"></div>${ask ? '' : showBornField(null)}
       ${seg('st', 'Living or passed away', [['live', 'Living'], ['gone', 'Passed away']], 'live')}
       <div class="fld" id="aDiedWrap" hidden><label for="aDied">Year of death (optional)</label><input id="aDied" type="number" inputmode="numeric"></div>
       ${extra}
@@ -84,7 +86,7 @@ export function openAdd(rel, to, done, ask) {
       let res;
       if (ask) await sendChange(ask, form, { person: to.id, kind: 'add', relation: rel, other: otherId, share,
         data: { ...who, g: sex, born, deceased: gone, died, bio } });
-      else res = await api('/tree/person', { relation: rel, to: to?.id, ...who, g: sex, born, deceased: gone, died, bio, other: otherId, share });
+      else res = await api('/tree/person', { relation: rel, to: to?.id, ...who, ...readBirth(form), g: sex, born, deceased: gone, died, bio, other: otherId, share });
       if (!again) dlg.close();
       await done(res?.id, name);
       if (again) {

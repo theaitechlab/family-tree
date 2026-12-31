@@ -1,6 +1,7 @@
 /* edit and delete people in the tree */
 import { api } from './api.js';
 import { P, BY, listRel } from './view.js';
+import { birthFields, showBornField, readBirth } from './birth.js';
 import { nameFields, readName, missing, bindName } from './name.js';
 import { approvalNote, senderLine, bindSender, sendChange } from './propose.js';
 
@@ -42,7 +43,8 @@ export function openEdit(p, done, onDelete, ask) {
   const hint = ask ? ' placeholder="Leave empty to keep it as it is"' : '';
   const body = `${ask ? approvalNote() : ''}${nameFields(p)}
     <div class="fld"><span class="lbl">Gender</span><div class="seg" role="radiogroup" aria-label="Gender">${radio('g', 'm', 'Male', p.g === 'm')}${radio('g', 'f', 'Female', p.g === 'f')}</div></div>
-    <div class="fld"><label for="eBorn">Year of birth (optional)</label><input id="eBorn" type="number" inputmode="numeric" value="${p.born ?? ''}"${hint}></div>
+    ${ask ? '' : birthFields(p)}
+    <div class="fld"><label for="eBorn">Year of birth (optional)</label><input id="eBorn" type="number" inputmode="numeric" value="${p.born ?? ''}"${hint}></div>${ask ? '' : showBornField(p)}
     <div class="fld"><span class="lbl">Living or passed away</span><div class="seg" role="radiogroup" aria-label="Living or passed away">${radio('st', 'live', 'Living', !p.deceased)}${radio('st', 'gone', 'Passed away', p.deceased)}</div></div>
     <div class="fld" id="eDiedWrap"${p.deceased ? '' : ' hidden'}><label for="eDied">Year of death (optional)</label><input id="eDied" type="number" inputmode="numeric" value="${p.died ?? ''}"${hint}></div>
     <div class="fld"><label for="eBio">Bio (optional)</label><textarea id="eBio" maxlength="4000">${esc(p.bio)}</textarea></div>`;
@@ -63,7 +65,7 @@ export function openEdit(p, done, onDelete, ask) {
       await sendChange(ask, f, { person: p.id, kind: 'edit', data });
       return 'Sent for approval.';
     }
-    await api('/tree/person/edit', { id: p.id, ...who, g: picked('g'), born: year($('#eBorn').value),
+    await api('/tree/person/edit', { id: p.id, ...who, ...readBirth(f), g: picked('g'), born: year($('#eBorn').value),
       deceased, died: deceased ? year($('#eDied').value) : null, bio: $('#eBio').value });
     return 'Changes saved.';
   }, done, ask ? '' : '<button class="btn danger" type="button" id="del">Delete</button>', ask ? senderLine() : '');

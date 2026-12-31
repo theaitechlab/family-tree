@@ -1,4 +1,5 @@
 /* add one person: yourself, a spouse, a son or daughter, or a parent. Owner only. */
+import { birth, filled } from './birth.js';
 import { names } from './names.js';
 import { reply } from './http.js';
 import { peopleLimit } from './limits.js';
@@ -23,7 +24,9 @@ export async function addPerson(env, req, user) {
   const born = b.born ?? null, deceased = b.deceased === true, died = deceased ? b.died ?? null : null;
   if (badYear(born) || badYear(died)) return no('Enter the year as four digits, not in the future, or leave it empty.');
   if (born != null && died != null && died < born) return no('The year of death can’t be before the year of birth.');
-  const p = { id: crypto.randomUUID(), ...who, g: b.g, born, died, deceased, bio: String(b.bio || '').trim().slice(0, 4000),
+  const extra = birth(b, born, !!t.horoscope);
+  if (extra.error) return no(extra.error);
+  const p = { id: crypto.randomUUID(), ...filled(extra.data), ...who, g: b.g, born, died, deceased, bio: String(b.bio || '').trim().slice(0, 4000),
     parents: [], spouses: [], added: new Date().toISOString().slice(0, 10) };
 
   const get = async id => {

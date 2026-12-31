@@ -32,6 +32,7 @@ export function openSettings({ tree, people, home }, saved) {
         <div class="fld"><label for="sAbout">Description</label><textarea id="sAbout" maxlength="500" placeholder="Write something about the tree">${esc(tree.description)}</textarea></div>
         ${people.length ? `<div class="fld"><label for="sHome">Home person</label><input id="sHome" type="search" placeholder="${esc(BY[home]?.name || 'Search by name')}" autocomplete="off"><div id="sHomeList" class="homelist"></div><small id="sHomeNote">The tree opens on this person. Type a name to change it.</small></div>` : ''}
         <div class="fld"><label class="chk"><input type="checkbox" id="sParents"${tree.allowParents ? ' checked' : ''}> Allow adding parents</label></div>
+        <div class="fld"><label class="chk"><input type="checkbox" id="sHoro"${tree.horoscope ? ' checked' : ''}> Keep time and place of birth (for horoscopes)</label><p class="linknote">Only you and editors can see them. Ask people before adding their details.</p></div>
         <button class="btn primary wide" type="submit">Save settings</button>
       </form>
       <p class="err" id="sErr" role="alert"></p>
@@ -94,7 +95,7 @@ export function openSettings({ tree, people, home }, saved) {
     run($('#sErr'), async () => {
       const name = $('#sName').value.trim(), picked = chosen;
       if (!name) throw new Error('Enter a name for the tree.');
-      await api('/tree/settings', { name, description: $('#sAbout').value, allowParents: $('#sParents').checked, home: picked && picked !== home ? picked : null });
+      await api('/tree/settings', { name, description: $('#sAbout').value, allowParents: $('#sParents').checked, horoscope: $('#sHoro').checked, home: picked && picked !== home ? picked : null });
       dlg.close();
       await saved('Settings saved.');
     });
