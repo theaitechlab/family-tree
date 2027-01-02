@@ -21,6 +21,8 @@ label+input,label+select{margin-top:6px}
 .hero .invite{padding:15px 18px;border-radius:18px;background:rgba(255,255,255,.14)}
 .hero .invite b{display:block;font:700 1.1rem 'Bricolage Grotesque',sans-serif}
 .hero a{color:#fff}
+.hero .fine{font-size:.75rem;color:#FFD9B0}
+.hero .fine a{color:inherit}
 .hero form label{display:block;text-align:left;font-weight:600}
 .hero input,.hero textarea{color:#2E1A12}
 .hero textarea{display:block;width:100%;min-height:110px;margin-top:6px;padding:12px 14px;font:inherit;font-size:1rem;background:#fff;border:1.5px solid #EBD6C6;border-radius:14px;resize:vertical}
