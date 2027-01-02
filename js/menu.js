@@ -80,6 +80,12 @@ async function showSuggestions(c) {
   try { draw((await api('/tree/suggestions')).suggestions); } catch (e) { body.textContent = e.message; }
 }
 
+const THEMES = { light: 'Light', dark: 'Dark', auto: 'Same as phone' };
+function chooseTheme() {
+  const d = box('Theme', Object.entries(THEMES).map(([v, l]) => `<p><button class="btn ${v === window.theme.get() ? 'primary' : 'ghost'}" type="button" data-theme-pick="${v}" aria-pressed="${v === window.theme.get()}">${l}</button></p>`).join(''));
+  d.querySelectorAll('[data-theme-pick]').forEach(b => { b.onclick = () => { window.theme.set(b.dataset.themePick); d.close(); }; });
+}
+
 async function signOut() {
   try { await api('/auth/signout', {}); } catch (e) {}
   session.set('');
@@ -117,6 +123,7 @@ export function openMenu(c) {
     ['Explore', [['me', 'Find myself'], ['rel', 'How are we related?'], ['recent', 'Recently added people']]],
     ['From your family', [!c.key && ['inbox', 'Messages'], !c.key && ['review', 'Changes to approve']]],
     ['Manage', [!c.key && ['trees', 'My trees'], !c.key && ['guest', 'Guest link'], c.settings && ['settings', 'Settings']]],
+    ['Appearance', [['theme', 'Theme: ' + THEMES[window.theme.get()]]]],
     ['', [c.key && !c.guest && ['suggest', 'Make a suggestion'], !installed() && ['app', 'Save as an app'], !c.key ? ['out', 'Sign out'] : session.get() ? ['trees', 'My trees'] : ['in', 'Sign in']]]
   ];
   $id('menuItems').innerHTML = groups.map(([title, items]) => {
@@ -127,7 +134,7 @@ export function openMenu(c) {
     const a = e.target.dataset.menuItem;
     if (!a) return;
     menu.close();
-    ({ app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, guest: openGuest, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: c.signIn, out: signOut })[a](c);
+    ({ theme: chooseTheme, app: saveApp, trees: () => location.assign('trees.html'), settings: c.settings, guest: openGuest, recent: showRecent, me: findMyself, rel: c.related, suggest: makeSuggestion, inbox: showSuggestions, review: openReview, in: c.signIn, out: signOut })[a](c);
   };
   $id('menuClose').onclick = () => menu.close();
   showWho();

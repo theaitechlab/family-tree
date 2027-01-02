@@ -1,0 +1,29 @@
+/* dark theme: switched on by js/theme.js, loaded after the other styles */
+:root{color-scheme:dark;--mist:#1C100B;--paper:#2E1A12;--ink:#F8EFE8;--soft:#EBD6C6;--line:#80655A;--deep-2:#F2A22E;--danger:#FF8A80}
+
+/* tree and person page */
+.topbar,.detail-pane{background:#7C230A}
+.detail-pane .hero{background:linear-gradient(165deg,#7C230A,#A53410)}
+.detail-pane .hero .av .dot{border-color:#A53410}
+.btn.primary:hover{background:#A53410}
+.row:hover{background:var(--paper)}
+.group{background:transparent}
+.addbar{background:linear-gradient(transparent,var(--mist) 35%)}
+.note,.rel-ans{background:#2E1A12;color:#FFE3B8}
+.ft-couple{background:rgba(242,162,46,.12);border-color:#80655A}
+.ft-node.sp{background:rgba(242,162,46,.25)}
+.ft-node.sp:hover{background:rgba(242,162,46,.35)}
+.ft-node .tag{color:#FFE3B8}
+.ft-birth{background:var(--paper)}
+.newtag{color:#2E1A12}
+#toast{color:#2E1A12}
+
+/* welcome, My trees, terms and owner pages */
+body.hero{background:var(--mist)}
+.hero li .tree small{color:var(--soft)}
+.hero .menu{background:var(--paper)}
+.hero .menu button{background:var(--paper);color:var(--ink)}
+.hero input:not([type=checkbox]),.hero textarea,.hero select{background:var(--paper);color:var(--ink)}
+.hero .dclose{background:var(--paper)}
+header{background:#7C230A}
+.doc a{color:#F2A22E}

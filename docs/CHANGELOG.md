@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Dark theme. “Theme” in the ⋮ menu: Light (default), Dark or Same as phone.
+- “My trees”: tree cards are cream, so they stand out from the background.
+- Welcome page: the Terms and Privacy Notice lines are in smaller, quieter text.
 - The owner and admins get their full menu when a tree opens from a share link, such as from a saved app.
 - Swiping in an open window no longer scrolls the page behind it.
 - Menu: the signed-in line is ready before the menu opens, to stop the menu sometimes not scrolling on iPhone.
