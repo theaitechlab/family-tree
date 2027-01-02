@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The owner and admins get their full menu when a tree opens from a share link, such as from a saved app.
 - Swiping in an open window no longer scrolls the page behind it.
 - Menu: the signed-in line is ready before the menu opens, to stop the menu sometimes not scrolling on iPhone.
 - Owner and editors can save day and month of birth, and untick “Show year of birth”. A tree setting adds time and place of birth for horoscopes.

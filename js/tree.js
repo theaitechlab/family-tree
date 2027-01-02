@@ -10,7 +10,7 @@ import { openMenu, myId } from './menu.js';
 import { checkAlerts } from './alerts.js';
 import { openRelation } from './relation.js';
 import { setHoroscope } from './birth.js';
-import { keepForLater, opened, comeBack, clearComeBack } from './shared.js';
+import { address, keepForLater, opened, comeBack, clearComeBack } from './shared.js';
 
 const key = new URLSearchParams(location.search).get('k');   /* set for viewers with a share link */
 const $ = id => document.getElementById(id);
@@ -91,6 +91,12 @@ function openAddMenu(p) {
 }
 $('amClose').onclick = () => $('addMenu').close();
 
+/* the owner or an admin who arrives by a share link, such as from a saved app, gets their own rights */
+async function runsTree(id) {
+  try { return (await api('/trees')).trees.some(t => t.id === id && !t.suspended); }
+  catch (e) { return false; }
+}
+
 async function load() {
   clearComeBack();   /* sign-in was started and then left */
   if (!key && !session.get()) return location.replace('./');
@@ -102,6 +108,7 @@ async function load() {
     if (!tree) return location.replace('trees.html');
     people = data.people;
     recent = data.recent;
+    if (key && !data.guest && session.get() && await runsTree(tree.id)) return location.replace(address({ t: tree.id }, location.hash));
     if (session.get()) opened(tree.id, key);
     else if (key) keepForLater(key);
     if (key) { isGuest = data.guest; shareKey = data.viewToken; suggestRights = data.canSuggest && { key, allowParents: data.allowParents, toast }; }

@@ -51,6 +51,7 @@ The Worker enforces all limits. The page only shows them.
 
 ## Save as an app
 
+- A signed-in owner or admin who opens a view-only or suggest-changes link goes to the tree with their own rights. A guest link stays view-only.
 - The saved app reopens the link it was saved from. It stops working if that link expires, is replaced or is turned off.
 - The button is hidden inside the saved app, and in Chrome and Edge once the app is saved.
 
