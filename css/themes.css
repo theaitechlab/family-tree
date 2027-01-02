@@ -1,6 +1,6 @@
 /* the two Kashmir themes. js/theme.js sets data-theme on <html>; each theme is only a list of colours */
 :root[data-theme="dal"]{--mist:#EAF4F4;--paper:#FFFFFF;--ink:#0F2E33;--soft:#47666B;--line:#5F8D93;--deep:#0F6B73;--deep-2:#0B555C;--chinar:#0F6B73;--sun:#E8A33D;--bar:#0B4F57;--tint:#E3F0F1;--spouse:#C9E5E7}
-:root[data-theme="saffron"]{--mist:#FAF4FB;--paper:#FFFFFF;--ink:#2A1533;--soft:#6B5373;--line:#93749F;--deep:#6A2C7A;--deep-2:#552163;--chinar:#6A2C7A;--sun:#E8890C;--bar:#4B1D59;--tint:#FFF1DC;--spouse:#FFDFA8}
+:root[data-theme="saffron"]{--mist:#FAF4FB;--paper:#FFFFFF;--ink:#2A1533;--soft:#6B5373;--line:#93749F;--deep:#9150A3;--deep-2:#6E3280;--chinar:#9150A3;--sun:#E8890C;--bar:#7E3F90;--tint:#FFF1DC;--spouse:#FFDFA8}
 
 /* tree and person page */
 :root[data-theme] .topbar{background:var(--bar)}
