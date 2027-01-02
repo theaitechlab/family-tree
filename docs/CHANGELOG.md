@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Dark theme. “Theme” in the ⋮ menu: Light (default), Dark or Same as phone.
+- Dark theme. “Theme” in the ⋮ menu: Chinar (default), Dal Lake, Saffron, Dark or Same as phone.
 - “My trees”: tree cards are cream, so they stand out from the background.
 - Welcome page: the Terms and Privacy Notice lines are in smaller, quieter text.
 - The owner and admins get their full menu when a tree opens from a share link, such as from a saved app.

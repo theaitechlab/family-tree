@@ -1,0 +1,23 @@
+/* the two Kashmir themes. js/theme.js sets data-theme on <html>; each theme is only a list of colours */
+:root[data-theme="dal"]{--mist:#EAF4F4;--paper:#FFFFFF;--ink:#0F2E33;--soft:#47666B;--line:#5F8D93;--deep:#0F6B73;--deep-2:#0B555C;--chinar:#0F6B73;--sun:#E8A33D;--bar:#0B4F57;--tint:#E3F0F1;--spouse:#C9E5E7}
+:root[data-theme="saffron"]{--mist:#FAF4FB;--paper:#FFFFFF;--ink:#2A1533;--soft:#6B5373;--line:#93749F;--deep:#6A2C7A;--deep-2:#552163;--chinar:#6A2C7A;--sun:#E8890C;--bar:#4B1D59;--tint:#FFF1DC;--spouse:#FFDFA8}
+
+/* tree and person page */
+:root[data-theme] .topbar{background:var(--bar)}
+:root[data-theme] .detail-pane{background:var(--deep)}
+:root[data-theme] .detail-pane .hero{background:linear-gradient(165deg,var(--bar),var(--deep))}
+:root[data-theme] .detail-pane .hero .av .dot{border-color:var(--deep)}
+:root[data-theme] .btn.daily:hover{background:var(--deep-2)}
+:root[data-theme] .addbar{background:linear-gradient(transparent,var(--mist) 35%)}
+:root[data-theme] .ft-couple{background:var(--tint);border-color:var(--line)}
+:root[data-theme] .ft-node.sp,:root[data-theme] .ft-node.sp:hover{background:var(--spouse)}
+:root[data-theme] .ft-node .tag{background:var(--paper);color:var(--ink)}
+:root[data-theme] #editor label.chk input{accent-color:var(--deep)}
+:root[data-theme] input:focus,:root[data-theme] select:focus{border-color:var(--deep)}
+
+/* welcome, My trees, terms and owner pages */
+:root[data-theme] body.hero{background:linear-gradient(var(--deep),var(--bar)) fixed var(--bar)}
+:root[data-theme] body.hero li .tree small{color:var(--soft)}
+:root[data-theme] body.hero li a:not(.tree),:root[data-theme] body.hero button:not(.dots){color:var(--deep-2)}
+:root[data-theme] .doc a{color:var(--deep-2)}
+:root[data-theme] header{background:var(--bar)}

@@ -80,7 +80,7 @@ async function showSuggestions(c) {
   try { draw((await api('/tree/suggestions')).suggestions); } catch (e) { body.textContent = e.message; }
 }
 
-const THEMES = { light: 'Light', dark: 'Dark', auto: 'Same as phone' };
+const THEMES = { light: 'Chinar (default)', dal: 'Dal Lake', saffron: 'Saffron', dark: 'Dark', auto: 'Same as phone' };
 function chooseTheme() {
   const d = box('Theme', Object.entries(THEMES).map(([v, l]) => `<p><button class="btn ${v === window.theme.get() ? 'primary' : 'ghost'}" type="button" data-theme-pick="${v}" aria-pressed="${v === window.theme.get()}">${l}</button></p>`).join(''));
   d.querySelectorAll('[data-theme-pick]').forEach(b => { b.onclick = () => { window.theme.set(b.dataset.themePick); d.close(); }; });

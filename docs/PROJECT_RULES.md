@@ -90,7 +90,7 @@ The Worker enforces all limits. The page only shows them.
 
 ## Display
 
-- Light and dark themes. “Theme” in the ⋮ menu: Light (default), Dark or Same as phone, saved on the device.
+- Chinar is the default theme and is marked “(default)”. “Theme” in the ⋮ menu: Chinar, Dal Lake, Saffron, Dark or Same as phone, saved on the device.
 - The tree and person page look and behave as in the existing family tree app, using its stylesheet.
 - Phone first. Only the family tree box may scroll sideways.
 - Parents, brothers and sisters, spouses and children appear only in the tree, each tappable.
